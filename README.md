@@ -8,6 +8,7 @@ Angular 22, página única pré-renderizada (o build gera HTML estático) e anim
 npm install
 npm start        # http://localhost:4200
 npm run build    # gera dist/faya-lab/browser: suba essa pasta em qualquer hospedagem estática
+npm test         # build + servidor local + checagem das respostas (home 200, rota inexistente 404)
 ```
 
 ## Onde mexer

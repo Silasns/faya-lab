@@ -1,0 +1,33 @@
+{
+  "skills": {
+    "agent-browser": {
+      "commit": "d0f06133e8e30f699c6ac7d435e4dd04c899beea",
+      "computedHash": "a0dfac7503f69bcf529b2660fc79964064c4f179eb65695904ddc45fc0d99d20",
+      "skillPath": "skills/agent-browser/SKILL.md",
+      "source": "vercel-labs/agent-browser",
+      "sourceType": "github"
+    },
+    "angular-best-practices": {
+      "commit": "a499a4786182097a500dd2fb6ddc2489caee3854",
+      "computedHash": "c9fdf17b708b7990e0af9236e147d0ea317c6d7394473954973d8a193355214f",
+      "skillPath": "skills/angular-best-practices/SKILL.md",
+      "source": "alfredoperez/angular-best-practices",
+      "sourceType": "github"
+    },
+    "angular-developer": {
+      "commit": "f3dde8798978a34da9be845953b8ccac88d9842b",
+      "computedHash": "66c997bf604f471bc99a1c2fdf47b4ec180d612114d9c33bb63eedfbb772327c",
+      "skillPath": "skills/dev-skills/angular-developer/SKILL.md",
+      "source": "angular/angular",
+      "sourceType": "github"
+    },
+    "ui-taste": {
+      "computedHash": "85da37a788dc4b5b63411e5681403d930b1077604a20497739fa05c8d21f01fc",
+      "source": "uizze.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://uizze.sh/",
+      "wellKnownDigest": "sha256:f26d607ceb3f3a6fa8c98f8dbcb2b1aeb0392de1953e826bb8893d9e49983bf9"
+    }
+  },
+  "version": 2
+}

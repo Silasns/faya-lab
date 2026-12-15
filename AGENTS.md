@@ -28,6 +28,21 @@ As cores e fontes oficiais vêm do arquivo de marca da FAYA no Figma ("FAYA LAB 
 - **Cores:** Roxo Movimento, Bege Base, Preto Grafite, Azul FAYA, Amarelo Pulso e Vermelho Endorfina.
 - **Fontes:** Anton para títulos e chamadas, Outfit para subtítulos e Manrope para textos corridos.
 
+## Assets gráficos da marca
+
+O mesmo arquivo do Figma traz, na página Graphic Assets, o repertório visual da marca. Os arquivos exportados ficam em `public/img`.
+
+- **Grafismos de contorno e de massa:** formas abstratas de movimento, usadas como elemento decorativo. Cada grafismo existe em uma versão por cor da paleta, com a cor no nome do arquivo. Escolha a versão da cor desejada em vez de recolorir por CSS, e não crie cores fora da paleta.
+- **Personagens:** ilustrações autorais, em versão colorida e em preenchimento sólido.
+- **Ícones ilustrados:** câmera, filmadora, tênis e claquete.
+
+Regras:
+
+- Exporte sempre do Figma em SVG, nunca redesenhe nem aproxime à mão.
+- Use só as camadas vetoriais do desenho. Exportar uma tela inteira traz junto o fundo do Figma.
+- Não deforme os assets: mantenha a proporção original.
+- Assets decorativos entram com `alt=""` e `aria-hidden`; só descreva a imagem quando ela carregar informação.
+
 ## Idioma
 
 Todo o conteúdo do site é em **português do Brasil**. Mantenha o tom simples, próximo e direto.

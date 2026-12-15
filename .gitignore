@@ -42,3 +42,10 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+
+# Skills de agentes (reinstaláveis pelo skills-lock.json)
+/.agents/skills/
+/.claude/skills/
+
+# Configuração local do Claude Code
+/.claude/settings.local.json

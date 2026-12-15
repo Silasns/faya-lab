@@ -94,6 +94,16 @@ section {
 }
 
 /* Topo: no celular mostra só o logo (os CTAs ficam no hero e na barra) */
+.selo {
+  display: inline-block;
+  margin-bottom: 1rem;
+  padding: 0.25rem 0.75rem;
+  background: var(--amarelo-pulso);
+  color: var(--preto-grafite);
+  font: 400 1rem/1.4 var(--fonte-display);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
 .topo {
   position: absolute;
   inset: 0 0 auto;

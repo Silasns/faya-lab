@@ -51,6 +51,6 @@ Todo o conteúdo do site é em **português do Brasil**. Mantenha o tom simples,
 
 - Leia o `README.md` para comandos e detalhes atualizados do projeto.
 - Siga as configurações de formatação e estilo já presentes no repositório.
-- Antes de concluir uma tarefa, rode `npm run lint` e `npm run format` e resolva os problemas apontados. Use `npm run format:check` para só verificar a formatação, sem alterar arquivos.
+- Antes de concluir uma tarefa, rode `npm run lint` e `npm run format` e resolva os problemas apontados. Use `npm run format:check` para só verificar a formatação, sem alterar arquivos. `npm test` faz o build, sobe um servidor local, confere as respostas do site (home e página inexistente) e desliga o servidor no fim.
 - Prefira mudanças pequenas e coerentes com o que já existe, em vez de introduzir novas bibliotecas ou padrões.
 - Não invente dados reais (números, depoimentos, contatos): use os marcadores existentes até que o conteúdo real seja fornecido.

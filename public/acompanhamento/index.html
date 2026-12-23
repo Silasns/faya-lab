@@ -178,6 +178,33 @@
         height: 100%;
         background: var(--fill);
       }
+      .etapas dl {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px 24px;
+        margin: 14px 0 4px;
+      }
+      .etapas dl div {
+        display: flex;
+        flex-direction: column-reverse;
+        justify-content: flex-end;
+      }
+      .etapas dt {
+        color: var(--sub);
+        font-size: 15px;
+        line-height: 1.35;
+      }
+      .etapas dd {
+        margin: 0 0 6px;
+        color: var(--fill);
+        font: 400 clamp(44px, 7vw, 68px) / 1 Anton, Impact, sans-serif;
+      }
+      @media (max-width: 640px) {
+        .etapas dl {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
       .etapas .st {
         font-weight: 700;
         font-size: 15px;
@@ -191,6 +218,46 @@
       }
     </style>
     <main>
+      <section class="band">
+        <div class="in">
+          <h2>O que já foi feito</h2>
+          <ul class="feito" id="feito"></ul>
+        </div>
+      </section>
+      <style>
+        .feito {
+          list-style: none;
+          margin: 28px 0 0;
+          padding: 0;
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+          gap: 22px 40px;
+        }
+        .feito li {
+          position: relative;
+          padding-left: 40px;
+          color: var(--sub);
+        }
+        .feito b {
+          display: block;
+          color: var(--ink);
+          font:
+            700 18px/1.3 Outfit,
+            system-ui,
+            sans-serif;
+        }
+        .feito li::before {
+          content: '';
+          position: absolute;
+          left: 8px;
+          top: 1px;
+          width: 9px;
+          height: 17px;
+          border: solid var(--fill);
+          border-width: 0 4px 4px 0;
+          transform: rotate(42deg);
+        }
+      </style>
       <section class="band">
         <div class="in">
           <h2>As etapas</h2>
@@ -292,12 +359,43 @@
         // Para atualizar a página, mude só este bloco e faça o deploy.
         const D = {
           data: '23/12/2026',
-          titulo: 'O site está na largada',
+          titulo: 'Planejamento concluído',
           resumo:
-            'O planejamento está pronto: todas as páginas foram definidas. O próximo passo é construir a base do site.',
+            'Todas as páginas estão definidas, o trabalho está organizado e o site de teste está no ar. Agora começa a construção.',
+          feito: [
+            ['Briefing e pesquisa', 'Públicos, objetivos e sites de referência.'],
+            ['Alinhamento com a Mundana', 'O papel da marca no site e os materiais no Figma.'],
+            ['Escolha da tecnologia', 'Um site leve, rápido e pronto para crescer.'],
+            ['Projeto base', 'Primeira versão da página inicial, com testes automáticos.'],
+            ['Início da marca no site', 'Cores, fontes, grafismos e os primeiros ícones.'],
+            ['Site de teste no ar', 'Para acompanhar a construção de perto.'],
+            ['Refinamento das páginas', 'O que cada página mostra e para onde leva.'],
+            ['Divisão em etapas', 'Seis etapas até o lançamento, na ordem certa.'],
+            ['Detalhamento do trabalho', '30 histórias e 135 requisitos, prontos para construir.'],
+          ],
           // feitas = partes prontas; fazendo = true quando a etapa está em andamento
           etapas: [
-            ['Base do site', 'Menu, rodapé, navegação e as peças visuais da marca.', 0, 5, false],
+            [
+              'Planejamento e organização',
+              'Briefing, marca, tecnologia, projeto base e site de teste.',
+              6,
+              6,
+              false,
+            ],
+            [
+              'Refinamento e histórias',
+              'Definição de cada página, divisão em etapas e detalhamento do que construir.',
+              3,
+              3,
+              false,
+              [
+                [6, 'páginas definidas'],
+                [6, 'etapas até o lançamento'],
+                [30, 'histórias escritas'],
+                [135, 'requisitos detalhados'],
+              ],
+            ],
+            ['Base do site', 'Marca vinda do Figma, menu, rodapé e navegação.', 0, 6, false],
             [
               'Eventos',
               'Últimos eventos, busca por cidade e modalidade, e a página de cada prova.',
@@ -340,11 +438,11 @@
         for (const k of ['data', 'titulo', 'resumo']) $(k).textContent = D[k];
         $('etapas').innerHTML = D.etapas
           .map(
-            ([n, t, f, q, a]) =>
-              `<li><div><h3>${n}</h3><p>${t}</p></div><div><div class="st">${f === q ? 'Pronta' : a || f ? `Em andamento, ${f} de ${q} partes prontas` : `A fazer, ${q} partes`}</div><div class="barra"><i style="width:${(f / q) * 100}%"></i></div></div></li>`,
+            ([n, t, f, q, a, nums = []]) =>
+              `<li><div><h3>${n}</h3><p>${t}</p></div><div><div class="st">${f === q ? 'Pronta' : a || f ? `Em andamento, ${f} de ${q} partes prontas` : `A fazer, ${q} partes`}</div><div class="barra"><i style="width:${(f / q) * 100}%"></i></div></div>${nums.length ? `<dl>${nums.map(([v, r]) => `<div><dt>${r}</dt><dd>${v}</dd></div>`).join('')}</dl>` : ''}</li>`,
           )
           .join('');
-        for (const k of ['essencial', 'depois'])
+        for (const k of ['feito', 'essencial', 'depois'])
           $(k).innerHTML = D[k].map(([n, t]) => `<li><b>${n}</b>${t}</li>`).join('');
       }
     </script>

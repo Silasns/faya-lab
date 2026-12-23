@@ -2,11 +2,13 @@ import { inject } from '@angular/core';
 import { RedirectCommand, ResolveFn, Router } from '@angular/router';
 import { Apoiador } from './modelos/apoiador';
 import { Configuracoes } from './modelos/configuracoes';
+import { Depoimento } from './modelos/depoimento';
 import { Evento } from './modelos/evento';
 import { ConteudoHome } from './modelos/home';
 import { Menu } from './modelos/menu';
 import { ApoiadoresRepository } from './repositorios/apoiadores.repository';
 import { ConfiguracoesRepository } from './repositorios/configuracoes.repository';
+import { DepoimentosRepository } from './repositorios/depoimentos.repository';
 import { EventosRepository } from './repositorios/eventos.repository';
 import { HomeRepository } from './repositorios/home.repository';
 import { MenuRepository } from './repositorios/menu.repository';
@@ -19,6 +21,8 @@ export const resolverMenu: ResolveFn<Menu> = () => inject(MenuRepository).obter(
 export const resolverHome: ResolveFn<ConteudoHome> = () => inject(HomeRepository).obter();
 export const resolverApoiadores: ResolveFn<Apoiador[]> = () =>
   inject(ApoiadoresRepository).listar();
+export const resolverDepoimentos: ResolveFn<Depoimento[]> = () =>
+  inject(DepoimentosRepository).listar();
 export const resolverEventos: ResolveFn<Evento[]> = () => inject(EventosRepository).listar();
 
 /** Carrega o evento do endereço (/eventos/<slug>). Endereço sem evento vai para a página de erro. */

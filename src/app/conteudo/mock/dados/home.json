@@ -66,22 +66,12 @@
   },
   "depoimentos": {
     "titulo": "Quem já contou com a FAYA.",
-    "itens": [
-      {
-        "texto": "Depoimento curto de um cliente sobre o trabalho da FAYA.",
-        "nome": "Nome do cliente",
-        "cargo": "Cargo, empresa"
-      },
-      {
-        "texto": "Outro depoimento curto, de preferência com um resultado concreto.",
-        "nome": "Nome do cliente",
-        "cargo": "Cargo, empresa"
-      }
-    ]
+    "tipos": { "atleta": "Atleta", "contratante": "Contratante" }
   },
-  "contato": {
+  "faixaFinal": {
     "titulo": "Tem uma história para contar?",
     "texto": "Conte sobre o seu evento ou projeto. A gente responde pelo WhatsApp.",
-    "botao": "Falar com a FAYA"
+    "botaoPrincipal": "Falar com a FAYA LAB",
+    "botaoSecundario": "Conheça a FAYA LAB"
   }
 }

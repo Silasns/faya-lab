@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import {
   resolverConfiguracoes,
+  resolverDepoimentos,
   resolverApoiadores,
   resolverEvento,
   resolverEventos,
@@ -29,7 +30,11 @@ export const routes: Routes = [
       {
         path: '',
         title: 'FAYA LAB · Foto e vídeo para eventos esportivos e marcas',
-        resolve: { conteudo: resolverHome, eventos: resolverEventos },
+        resolve: {
+          conteudo: resolverHome,
+          eventos: resolverEventos,
+          depoimentos: resolverDepoimentos,
+        },
         loadComponent: () => import('./features/home/home').then((m) => m.Home),
       },
       {

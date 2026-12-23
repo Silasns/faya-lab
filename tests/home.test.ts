@@ -1,5 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, inject, it } from 'vitest';
+import { destinoNoMenu } from '../src/app/conteudo/menu';
+import { MockMenuRepository } from '../src/app/conteudo/mock/mock-repositorios';
 import {
   MockConfiguracoesRepository,
   MockHomeRepository,
@@ -112,5 +114,49 @@ describe('Nossos serviços', () => {
     expect(posicoes.every((p) => p > -1)).toBe(true);
     expect(posicoes).toEqual([...posicoes].sort((a, b) => a - b));
     expect(html).toContain('href="/#servicos"');
+  });
+});
+
+describe('Faixa final', () => {
+  async function faixa(): Promise<string> {
+    const html = await home();
+    const inicio = html.indexOf('class="contato"');
+    return html.slice(inicio, html.indexOf('</section>', inicio));
+  }
+
+  it('pergunta "Tem uma história para contar?" e tem o botão principal "Falar com a FAYA LAB" (WhatsApp)', async () => {
+    const { contato } = await new MockConfiguracoesRepository().obter();
+    const trecho = await faixa();
+    expect(trecho).toContain('Tem uma história para contar?');
+    const tags = [...trecho.matchAll(/<a\b[^>]*>/g)].map((m) => m[0]);
+    const principal = tags[0];
+    expect(principal).toContain('botao--claro');
+    expect(principal).toContain('target="_blank"');
+    const href = principal.match(/href="([^"]+)"/)![1].replaceAll('&amp;', '&');
+    expect(href.startsWith(`https://wa.me/${contato.whatsapp}?text=`)).toBe(true);
+    expect(decodeURIComponent(href.split('text=')[1])).toBe(contato.mensagem);
+    expect(trecho).toMatch(/>\s*Falar com a FAYA LAB\s*</);
+  });
+
+  it('"Conheça a FAYA LAB" fica ao lado e leva à página Sobre, quando ela está no menu', async () => {
+    const trecho = await faixa();
+    expect(trecho).toMatch(/>\s*Conheça a FAYA LAB\s*</);
+    const botoes = [...trecho.matchAll(/<a\b[^>]*>/g)].map((m) => m[0]);
+    expect(botoes).toHaveLength(2);
+    expect(botoes[1]).toContain('href="/sobre"');
+    expect(trecho.indexOf('Falar com a FAYA LAB')).toBeLessThan(
+      trecho.indexOf('Conheça a FAYA LAB'),
+    );
+  });
+
+  it('o botão secundário depende de a página Sobre estar no menu', async () => {
+    const menu = await new MockMenuRepository().obter();
+    expect(destinoNoMenu(menu, '/sobre')).toBe(true);
+    const semSobre = {
+      ...menu,
+      itens: menu.itens.map((i) => (i.destino === '/sobre' ? { ...i, visivel: false } : i)),
+    };
+    expect(destinoNoMenu(semSobre, '/sobre')).toBe(false);
+    expect(destinoNoMenu(menu, '/nao-existe')).toBe(false);
   });
 });

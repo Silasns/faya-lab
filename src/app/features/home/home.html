@@ -109,23 +109,45 @@
     </div>
   </section>
 
-  <!-- 5. Depoimentos -->
-  <section>
-    <h2 appTituloPalavras>{{ c.depoimentos.titulo }}</h2>
-    <div class="depoimentos">
-      @for (d of c.depoimentos.itens; track $index) {
-        <blockquote appRevelar>
-          <p>“{{ d.texto }}”</p>
-          <footer>{{ d.nome }} · {{ d.cargo }}</footer>
-        </blockquote>
+  <!-- 5. Depoimentos: de atletas e de contratantes. Sem nenhum, a seção some -->
+  @if (depoimentosDaHome().length) {
+    <section id="depoimentos">
+      <h2 appTituloPalavras>{{ c.depoimentos.titulo }}</h2>
+      <div class="depoimentos">
+        @for (d of depoimentosDaHome(); track $index) {
+          <blockquote class="depoimento" appRevelar>
+            <p class="depoimento__tipo">{{ c.depoimentos.tipos[d.tipo] }}</p>
+            <p class="depoimento__texto">“{{ d.texto }}”</p>
+            <footer>
+              @if (d.foto) {
+                <img class="depoimento__foto" [src]="d.foto" [alt]="d.nome" />
+              }
+              <div>
+                <cite>{{ d.nome }}</cite>
+                <span>{{ identificacao(d) }}</span>
+              </div>
+            </footer>
+          </blockquote>
+        }
+      </div>
+    </section>
+  }
+
+  <!-- 6. Faixa final: o contato por WhatsApp é o caminho principal -->
+  <section class="contato">
+    <h2 appTituloPalavras>{{ c.faixaFinal.titulo }}</h2>
+    <p>{{ c.faixaFinal.texto }}</p>
+    <div class="ctas">
+      <a appBotao="claro" [href]="whatsapp()" target="_blank" rel="noopener">
+        {{ c.faixaFinal.botaoPrincipal }}
+        <img class="botao__seta" [src]="menu().setas.escura" alt="" aria-hidden="true" />
+      </a>
+      @if (mostrarSobre()) {
+        <a appBotao routerLink="/sobre">
+          {{ c.faixaFinal.botaoSecundario }}
+          <img class="botao__seta" [src]="menu().setas.clara" alt="" aria-hidden="true" />
+        </a>
       }
     </div>
-  </section>
-
-  <!-- 6. Contato -->
-  <section class="contato">
-    <h2 appTituloPalavras>{{ c.contato.titulo }}</h2>
-    <p>{{ c.contato.texto }}</p>
-    <a appBotao="claro" [href]="whatsapp()" target="_blank" rel="noopener">{{ c.contato.botao }}</a>
   </section>
 </main>

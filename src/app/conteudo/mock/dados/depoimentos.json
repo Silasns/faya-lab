@@ -1,0 +1,22 @@
+[
+  {
+    "tipo": "atleta",
+    "texto": "Achei minha foto no mesmo dia e revivi a chegada inteira.",
+    "nome": "Atleta Exemplo",
+    "prova": "Corrida Exemplo",
+    "cargo": "",
+    "empresa": "",
+    "foto": "",
+    "exemplo": true
+  },
+  {
+    "tipo": "contratante",
+    "texto": "A equipe entendeu o clima da prova e entregou fotos que usamos o ano todo.",
+    "nome": "Contratante Exemplo",
+    "prova": "",
+    "cargo": "Organização",
+    "empresa": "Evento Exemplo",
+    "foto": "",
+    "exemplo": true
+  }
+]

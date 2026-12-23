@@ -663,25 +663,72 @@ section {
   transform: translate(0.25rem, -0.25rem);
 }
 
-/* 4. Depoimentos */
+/* 5. Depoimentos: cards de atletas e de contratantes */
 .depoimentos {
   display: grid;
-  gap: 2rem;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
 }
-blockquote p {
-  margin-bottom: 1rem;
-  font: italic 600 1.4rem/1.3 var(--titulo);
+.depoimento {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+  margin: 0;
+  padding: 1.5rem;
+  border: 2px solid var(--preto-grafite);
+  border-radius: 1rem;
+}
+.depoimento__tipo {
+  justify-self: start;
+  margin: 0;
+  padding: 0.15rem 0.6rem;
+  background: var(--amarelo-pulso);
+  font: 700 0.8rem var(--titulo);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.depoimento__texto {
+  margin: 0;
+  font: italic 600 1.35rem/1.3 var(--titulo);
+}
+.depoimento footer {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+.depoimento footer div {
+  display: grid;
+}
+.depoimento cite {
+  font-style: normal;
+  font-weight: 700;
+}
+.depoimento footer span {
+  font-size: 0.95rem;
+}
+.depoimento__foto {
+  flex: none;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 50%;
+  object-fit: cover;
 }
 
-/* 5. Contato */
+/* 6. Faixa final */
 .contato {
   display: grid;
   justify-items: center;
   gap: 1.5rem;
   background: var(--vermelho);
-  color: #fff;
+  color: var(--bege-base);
   text-align: center;
+}
+.contato .ctas {
+  justify-content: center;
+}
+/* O botão preto sobre o fundo vermelho não pode ficar vermelho no hover: vira roxo */
+.contato .botao:not(.botao--claro) {
+  --botao-fundo-hover: var(--roxo-movimento);
 }
 .contato h2 {
   margin: 0;

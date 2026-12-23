@@ -1,10 +1,12 @@
 import { Apoiador } from '../modelos/apoiador';
 import { Configuracoes } from '../modelos/configuracoes';
+import { Depoimento } from '../modelos/depoimento';
 import { Evento } from '../modelos/evento';
 import { ConteudoHome } from '../modelos/home';
 import { Menu } from '../modelos/menu';
 import { ApoiadoresRepository } from '../repositorios/apoiadores.repository';
 import { ConfiguracoesRepository } from '../repositorios/configuracoes.repository';
+import { DepoimentosRepository } from '../repositorios/depoimentos.repository';
 import { EventosRepository } from '../repositorios/eventos.repository';
 import { HomeRepository } from '../repositorios/home.repository';
 import { MenuRepository } from '../repositorios/menu.repository';
@@ -42,5 +44,11 @@ export class MockEventosRepository extends EventosRepository {
 export class MockApoiadoresRepository extends ApoiadoresRepository {
   override async listar(): Promise<Apoiador[]> {
     return (await import('./dados/apoiadores.json')).default as Apoiador[];
+  }
+}
+
+export class MockDepoimentosRepository extends DepoimentosRepository {
+  override async listar(): Promise<Depoimento[]> {
+    return (await import('./dados/depoimentos.json')).default as Depoimento[];
   }
 }

@@ -55,6 +55,8 @@ Componentes digitais do Figma (página 03 — Digital Components), para a histó
 - Não há cards nem etiquetas no Figma.
 - O botão "Ver galerias" usa o vermelho `#EE0121`, que não é o Vermelho Endorfina (`#FF1B1B`, usado no botão de contato). É um erro do Figma, a ser corrigido pela Mundana: ao construir o botão, use `--vermelho-endorfina`.
 
+Peças prontas em `src/app/shared/ui`: botão inclinado (`appBotao`: preto, vermelho e claro), `<app-grafismo>` e as diretivas `appTituloPalavras` e `appRevelar`. Use essas peças em vez de recriar botões, grafismos ou animações nas telas.
+
 Regras:
 
 - Exporte sempre do Figma em SVG, nunca redesenhe nem aproxime à mão.

@@ -13,16 +13,16 @@ npm test         # build + servidor local + checagem das respostas (home e /even
 
 ## Onde mexer
 
-| O quê                                                 | Arquivo                       |
-| ----------------------------------------------------- | ----------------------------- |
-| Textos, links, menu, projetos, serviços e depoimentos | `src/app/conteudo/mock/dados` |
-| Tipos do conteúdo e fonte dos dados (repositories)    | `src/app/conteudo`            |
-| Endereços (rotas) do site                             | `src/app/app.routes.ts`       |
-| Home: estrutura, animações e barra de CTAs do celular | `src/app/features/home`       |
-| Página de eventos (casca)                             | `src/app/features/eventos`    |
-| Página de erro (404) e peças compartilhadas           | `src/app/shared/ui`           |
-| Cores, fontes e layout                                | `src/styles.css`              |
-| Fotos e vídeos                                        | `public/img` e `public/video` |
+| O quê                                                              | Arquivo                       |
+| ------------------------------------------------------------------ | ----------------------------- |
+| Textos, links, menu, projetos, serviços e depoimentos              | `src/app/conteudo/mock/dados` |
+| Tipos do conteúdo e fonte dos dados (repositories)                 | `src/app/conteudo`            |
+| Endereços (rotas) do site                                          | `src/app/app.routes.ts`       |
+| Home: estrutura, animações e barra de CTAs do celular              | `src/app/features/home`       |
+| Página de eventos (casca)                                          | `src/app/features/eventos`    |
+| Página de erro (404) e peças da marca (botão, grafismo, animações) | `src/app/shared/ui`           |
+| Cores, fontes e layout                                             | `src/styles.css`              |
+| Fotos e vídeos                                                     | `public/img` e `public/video` |
 
 ## Antes de publicar
 
@@ -38,10 +38,10 @@ npm test         # build + servidor local + checagem das respostas (home e /even
 - **Pré-renderização:** `"outputMode": "static"` no `angular.json` gera o HTML pronto de cada rota (`/`, `/eventos` e `/404`). Não precisa de servidor.
 - **Rotas por feature:** cada página fica em `src/app/features/<nome>` e é carregada sob demanda. As pastas `portfolio` e `sobre` já existem e ganham suas rotas nos Épicos 4 e 5.
 - **Página de erro:** `/404` sai do build como `404/index.html`. Na hospedagem, configure essa página como "documento de erro" para os endereços que não existem.
-- **GSAP** roda dentro de `afterNextRender`, que só executa no navegador. Os títulos (`h2`) entram palavra por palavra com SplitText; blocos com `data-reveal` sobem ao aparecer na tela.
+- **GSAP** só roda no navegador (dentro de `afterNextRender`). Os títulos entram palavra por palavra com `appTituloPalavras` e os blocos sobem ao aparecer na tela com `appRevelar` (`shared/ui/animacao`). Quem ativa "reduzir movimento" no sistema vê tudo pronto, sem animação.
+- **Peças da marca** (`shared/ui`): botão inclinado `appBotao` (preto, `appBotao="vermelho"` ou `"claro"`, com hover e foco visível) e `<app-grafismo tipo cor numero>`, que usa os SVGs de `public/img/grafismos`.
 - **Barra do celular:** quando o hero sai da tela, o ScrollTrigger liga um signal e a barra entra/sai com `animate.enter`/`animate.leave`. No computador ela fica escondida, porque o topo fixo já tem os CTAs.
 - **Vídeos** usam `preload="none"`: só baixam quando alguém passa o mouse no card.
 - **Fontes** Outfit e Manrope vêm do npm (`@fontsource`), sem depender do Google Fonts.
-- Quem ativa "reduzir movimento" no sistema vê a página sem animações.
 - **Conteúdo por repository:** as telas não leem JSON direto. Cada rota carrega o conteúdo por um repository assíncrono (`src/app/conteudo/repositorios`), e hoje o adaptador de mock lê os JSON de `conteudo/mock/dados`. Para usar o CMS ou a Fotop, crie os adaptadores e troque só `provideConteudo()` no `app.config.ts`. Os feature toggles ficam em `configuracoes.json`, cada um com valor padrão.
 - Toda mudança nos JSON do conteúdo precisa de novo build e deploy.

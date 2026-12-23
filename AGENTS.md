@@ -52,5 +52,6 @@ Todo o conteúdo do site é em **português do Brasil**. Mantenha o tom simples,
 - Leia o `README.md` para comandos e detalhes atualizados do projeto.
 - Siga as configurações de formatação e estilo já presentes no repositório.
 - Antes de concluir uma tarefa, rode `npm run lint` e `npm run format` e resolva os problemas apontados. Use `npm run format:check` para só verificar a formatação, sem alterar arquivos. `npm test` faz o build, sobe um servidor local, confere as respostas do site (home e página inexistente) e desliga o servidor no fim.
+- Antes de abrir um PR ou fazer deploy, atualize a página de acompanhamento do cliente (`public/acompanhamento/index.html`) com a skill `atualizar-acompanhamento-faya`. Sem a skill, altere só o bloco `const D` da página, a partir do status dos cartões em `C:\Users\silas\Documents\faya\Histórias`, e mostre o que mudou antes do commit. Esta regra sai junto com a página, na história 6.8.
 - Prefira mudanças pequenas e coerentes com o que já existe, em vez de introduzir novas bibliotecas ou padrões.
 - Não invente dados reais (números, depoimentos, contatos): use os marcadores existentes até que o conteúdo real seja fornecido.

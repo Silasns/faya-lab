@@ -10,6 +10,7 @@ import { ConfiguracoesRepository } from '../src/app/conteudo/repositorios/config
 import { EventosRepository } from '../src/app/conteudo/repositorios/eventos.repository';
 import { HomeRepository } from '../src/app/conteudo/repositorios/home.repository';
 import { MenuRepository } from '../src/app/conteudo/repositorios/menu.repository';
+import { comEndereco } from '../src/app/conteudo/links';
 import { urlWhatsapp } from '../src/app/conteudo/whatsapp';
 
 /** Junta todos os textos de um objeto, para conferir que nenhum ficou vazio. */
@@ -50,6 +51,20 @@ describe('conteúdo (mock)', () => {
     const { textos } = await new MockMenuRepository().obter();
     expect(textosVazios(textos)).toEqual([]);
     expect(textos.botaoCelular).toBe('Encontre sua foto');
+  });
+
+  it('rede e link legal sem endereço não aparecem; com endereço, aparecem', () => {
+    const lista = [
+      { nome: 'A', url: '' },
+      { nome: 'B', url: '   ' },
+      { nome: 'C', url: 'https://exemplo.com' },
+    ];
+    expect(comEndereco(lista).map((i) => i.nome)).toEqual(['C']);
+  });
+
+  it('os links legais do mock ainda não têm endereço', async () => {
+    const { linksLegais } = await new MockConfiguracoesRepository().obter();
+    expect(comEndereco(linksLegais)).toEqual([]);
   });
 
   it('a home não tem nenhum texto vazio (o vídeo é opcional)', async () => {

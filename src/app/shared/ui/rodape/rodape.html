@@ -1,0 +1,49 @@
+@let cfg = configuracoes();
+
+<footer class="rodape">
+  <div class="rodape__topo">
+    <img
+      class="rodape__logo"
+      [src]="cfg.marca.logoClaro"
+      [alt]="cfg.marca.nome"
+      width="428"
+      height="230"
+    />
+
+    <nav class="rodape__links" [attr.aria-label]="menu().textos.navegacao">
+      <ul>
+        @for (item of links(); track item.rotulo) {
+          <li><app-link-menu [item]="item" [whatsapp]="whatsapp()" /></li>
+        }
+        @if (destaque(); as botao) {
+          <li>
+            <app-link-menu [item]="botao" [whatsapp]="whatsapp()" classe="botao botao--claro" />
+          </li>
+        }
+      </ul>
+    </nav>
+
+    @if (redes().length) {
+      <ul class="rodape__redes">
+        @for (rede of redes(); track rede.nome) {
+          <li>
+            <a [href]="rede.url" target="_blank" rel="noopener">{{ rede.nome }}</a>
+          </li>
+        }
+      </ul>
+    }
+  </div>
+
+  <div class="rodape__base">
+    <p>© {{ ano }} {{ cfg.marca.nome }}. {{ cfg.textos.direitosReservados }}</p>
+    @if (linksLegais().length) {
+      <ul class="rodape__legais">
+        @for (link of linksLegais(); track link.rotulo) {
+          <li>
+            <a [href]="link.url" target="_blank" rel="noopener">{{ link.rotulo }}</a>
+          </li>
+        }
+      </ul>
+    }
+  </div>
+</footer>

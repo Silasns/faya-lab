@@ -380,12 +380,51 @@ blockquote p {
   margin: 0;
 }
 
-/* 6. Rodapé (espaço embaixo para a barra do celular não cobrir os links) */
+/* Rodapé: fundo preto. No celular sobra espaço embaixo para a barra de baixo não cobrir os links */
 .rodape {
+  display: grid;
+  gap: 2rem;
+  padding: 3rem 5vw 6rem;
+  background: var(--preto-grafite);
+  color: var(--bege-base);
+  font-size: 0.95rem;
+}
+.rodape ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rodape p {
+  margin: 0;
+}
+.rodape__topo {
+  display: grid;
+  gap: 2rem;
+}
+.rodape__logo {
+  width: auto;
+  height: 5rem;
+}
+.rodape__links ul,
+.rodape__redes,
+.rodape__legais {
   display: flex;
-  gap: 1.5rem;
-  padding: 2rem 5vw 6rem;
-  font-size: 0.9rem;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+}
+.rodape a:not(.botao):hover {
+  text-decoration: underline;
+}
+.rodape a:not(.botao):focus-visible {
+  outline: 3px solid var(--amarelo-pulso);
+  outline-offset: 3px;
+}
+.rodape__base {
+  display: grid;
+  gap: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgb(246 237 225 / 25%);
 }
 
 /* Barra do celular: só o botão em destaque; entra e sai com animate.enter / animate.leave */
@@ -424,6 +463,21 @@ blockquote p {
   }
   .logo img {
     height: 2.5rem;
+  }
+  .rodape {
+    padding-bottom: 3rem;
+  }
+  .rodape__topo {
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 3rem;
+  }
+  .rodape__links ul {
+    justify-content: center;
+  }
+  .rodape__base {
+    grid-template-columns: 1fr auto;
+    align-items: center;
   }
   .hero {
     grid-template-columns: 1.2fr 1fr;

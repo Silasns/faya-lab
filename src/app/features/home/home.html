@@ -88,11 +88,3 @@
     <a appBotao="claro" [href]="whatsapp()" target="_blank" rel="noopener">{{ c.contato.botao }}</a>
   </section>
 </main>
-
-<!-- 6. Rodapé (a versão final vem na história 1.4) -->
-<footer class="rodape">
-  <span>© {{ ano }} {{ cfg.marca.nome }}. {{ cfg.textos.direitosReservados }}</span>
-  @for (rede of redes(); track rede.nome) {
-    <a [href]="rede.url" target="_blank" rel="noopener">{{ rede.nome }}</a>
-  }
-</footer>

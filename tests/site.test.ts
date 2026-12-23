@@ -38,6 +38,28 @@ describe('site buildado', () => {
     expect(html).toMatch(/href="https:\/\/wa\.me\/\d+\?text=[^"]+"[^>]*>Contato</);
   });
 
+  it('o rodapé aparece em todas as páginas, com logo claro, links do menu, redes e o ano atual', async () => {
+    const ano = new Date().getFullYear();
+    for (const caminho of ['/', '/eventos', '/404']) {
+      const html = await (await fetch(`${baseUrl}${caminho}`)).text();
+      const inicio = html.indexOf('<footer class="rodape"');
+      const rodape = html.slice(inicio, html.indexOf('</footer>', inicio));
+      expect(inicio, caminho).toBeGreaterThan(-1);
+      expect(rodape, caminho).toContain('img/logo/logo-horizontal-claro.svg');
+      for (const link of ['Serviços', 'Eventos', 'Contato', 'Encontre sua foto aqui']) {
+        expect(rodape, caminho).toContain(`>${link}</a>`);
+      }
+      expect(rodape, caminho).toContain('>Instagram</a>');
+      expect(rodape, caminho).toContain(`© ${ano} FAYA LAB. Todos os direitos reservados.`);
+    }
+  });
+
+  it('links legais sem endereço cadastrado não aparecem no rodapé', async () => {
+    const html = await (await fetch(`${baseUrl}/`)).text();
+    expect(html).not.toContain('Política de privacidade');
+    expect(html).not.toContain('Termos de uso');
+  });
+
   it('/eventos retorna 200 com e sem a barra final', async () => {
     for (const caminho of ['/eventos', '/eventos/']) {
       const resposta = await fetch(`${baseUrl}${caminho}`);

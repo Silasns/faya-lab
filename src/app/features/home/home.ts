@@ -19,6 +19,4 @@ export class Home {
   readonly conteudo = input.required<ConteudoHome>();
 
   protected readonly whatsapp = computed(() => urlWhatsapp(this.configuracoes().contato));
-  protected readonly redes = computed(() => this.configuracoes().redes.filter((r) => r.url));
-  protected readonly ano = new Date().getFullYear();
 }

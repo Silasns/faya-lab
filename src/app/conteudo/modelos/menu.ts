@@ -1,6 +1,15 @@
 export interface Menu {
   itens: ItemMenu[];
   textos: TextosMenu;
+  setas: SetasMenu;
+}
+
+/** Seta ↗ do botão em destaque. Cada cor é um arquivo do Figma (não se recolore por CSS). */
+export interface SetasMenu {
+  /** Seta clara, para botões escuros ou vermelhos. */
+  clara: string;
+  /** Seta escura, para o botão claro. */
+  escura: string;
 }
 
 export interface TextosMenu {

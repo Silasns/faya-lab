@@ -2,6 +2,9 @@ import { describe, expect, inject, it } from 'vitest';
 
 const baseUrl = inject('baseUrl');
 
+/** Procura um link pelo texto, sem depender dos espaços, da seta e dos marcadores do Angular. */
+const link = (texto: string) => new RegExp(`>\\s*${texto}\\s*(<img[^>]*>)?\\s*(<!---->)*\\s*</a>`);
+
 describe('site buildado', () => {
   it('a home retorna 200 e mostra "Em Construção"', async () => {
     const resposta = await fetch(`${baseUrl}/`);
@@ -14,10 +17,11 @@ describe('site buildado', () => {
     expect(html).toContain('O movimento merece ser contado.');
     expect(html).toContain('Histórias em movimento.');
     for (const visivel of ['Serviços', 'Eventos', 'Encontre sua foto aqui']) {
-      expect(html).toContain(`>${visivel}</a>`);
+      expect(html).toMatch(link(visivel));
     }
-    for (const oculto of ['>Sobre</a>', '>Projetos</a>', '>Portfólio</a>', '>Contato</a>'])
-      expect(html).not.toContain(oculto);
+    for (const oculto of ['Sobre', 'Projetos', 'Portfólio', 'Contato']) {
+      expect(html).not.toMatch(link(oculto));
+    }
   });
 
   it('o menu aparece em todas as páginas, com o hambúrguer fechado e sem a barra de baixo', async () => {
@@ -27,8 +31,8 @@ describe('site buildado', () => {
       expect(html, caminho).toContain('img/logo/logo-compacto-preto.svg');
       expect(html, caminho).toContain('aria-expanded="false"');
       expect(html, caminho).toContain('aria-controls="menu-celular"');
-      expect(html, caminho).toContain('>Encontre sua foto aqui</a>');
-      expect(html, caminho).toContain('>Encontre sua foto</a>'); // versão curta do celular
+      expect(html, caminho).toMatch(link('Encontre sua foto aqui'));
+      expect(html, caminho).toMatch(link('Encontre sua foto')); // versão curta do celular
       expect(html, caminho).not.toContain('class="barra"'); // só aparece depois de rolar
     }
   });
@@ -36,7 +40,17 @@ describe('site buildado', () => {
   it('o item Serviços leva à seção da home e o botão em destaque leva aos eventos', async () => {
     const html = await (await fetch(`${baseUrl}/eventos`)).text();
     expect(html).toContain('href="/#servicos"');
-    expect(html).toMatch(/href="\/eventos"[^>]*>Encontre sua foto aqui</);
+    expect(html).toMatch(/href="\/eventos"[^>]*>\s*Encontre sua foto aqui/);
+  });
+
+  it('o botão "Encontre sua foto" tem a seta ↗: clara no menu e escura no rodapé', async () => {
+    const html = await (await fetch(`${baseUrl}/`)).text();
+    const inicio = html.indexOf('<footer class="rodape"');
+    const menu = html.slice(0, inicio);
+    const rodape = html.slice(inicio);
+    expect(menu).toContain('img/componentes/seta-diagonal-bege.svg');
+    expect(menu).not.toContain('seta-diagonal-preto.svg');
+    expect(rodape).toContain('img/componentes/seta-diagonal-preto.svg');
   });
 
   it('o rodapé aparece em todas as páginas, com logo claro, links do menu, redes e o ano atual', async () => {
@@ -47,10 +61,10 @@ describe('site buildado', () => {
       const rodape = html.slice(inicio, html.indexOf('</footer>', inicio));
       expect(inicio, caminho).toBeGreaterThan(-1);
       expect(rodape, caminho).toContain('img/logo/logo-horizontal-claro.svg');
-      for (const link of ['Serviços', 'Eventos', 'Encontre sua foto aqui']) {
-        expect(rodape, caminho).toContain(`>${link}</a>`);
+      for (const item of ['Serviços', 'Eventos', 'Encontre sua foto aqui']) {
+        expect(rodape, caminho).toMatch(link(item));
       }
-      expect(rodape, caminho).toContain('>Instagram</a>');
+      expect(rodape, caminho).toMatch(link('Instagram'));
       expect(rodape, caminho).toContain(`© ${ano} FAYA LAB. Todos os direitos reservados.`);
     }
   });

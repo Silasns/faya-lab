@@ -105,6 +105,12 @@ section {
     color 0.2s,
     transform 0.2s;
 }
+/* Seta ↗ do botão: um arquivo SVG por cor (clara ou escura) */
+.botao .botao__seta {
+  flex: none;
+  width: 0.85em;
+  height: 0.85em;
+}
 .botao::before {
   content: '';
   position: absolute;

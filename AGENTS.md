@@ -51,6 +51,7 @@ Componentes digitais do Figma (página 03 — Digital Components), para a histó
 
 - **CTA "Conheça a FAYA LAB"** (preto) e **CTA "Ver galerias"** (vermelho): botões inclinados (paralelogramo de cantos arredondados), texto em itálico negrito e seta diagonal ↗ à direita.
 - **Navegação:** seta para a esquerda em círculo só com contorno, seta para a direita em círculo preenchido de preto (servem de controle de carrossel) e seta diagonal ↗ dentro de um paralelogramo com contorno.
+- **Seta ↗** (`seta-diagonal-preto.svg` e `seta-diagonal-bege.svg`): vai depois do texto dos botões "Encontre sua foto". Clara nos botões vermelhos, escura no botão claro.
 - **Botão de contato "Entre em contato":** botão vermelho inclinado com ícone de balão de conversa.
 - Não há cards nem etiquetas no Figma.
 - Os textos dos botões no Figma usam uma fonte que parece fora da trinca Anton/Outfit/Manrope. O vermelho de "Ver galerias" é diferente do vermelho de "Entre em contato", e o primeiro não parece ser o Vermelho Endorfina. Confirmar com o Silas antes de copiar.

@@ -5,6 +5,10 @@
     "fecharMenu": "Fechar menu",
     "botaoCelular": "Encontre sua foto"
   },
+  "setas": {
+    "clara": "img/componentes/seta-diagonal-bege.svg",
+    "escura": "img/componentes/seta-diagonal-preto.svg"
+  },
   "itens": [
     { "rotulo": "Sobre", "tipo": "rota", "destino": "/sobre", "destaque": false, "visivel": false },
     {

@@ -14,7 +14,12 @@
       }
       @if (destaque(); as botao) {
         <li>
-          <app-link-menu [item]="botao" [whatsapp]="whatsapp()" classe="botao botao--vermelho" />
+          <app-link-menu
+            [item]="botao"
+            [whatsapp]="whatsapp()"
+            [seta]="menu().setas.clara"
+            classe="botao botao--vermelho"
+          />
         </li>
       }
     </ul>
@@ -27,6 +32,7 @@
         [item]="botao"
         [whatsapp]="whatsapp()"
         [rotulo]="textos.botaoCelular"
+        [seta]="menu().setas.clara"
         classe="botao botao--vermelho"
         (escolhido)="fechar()"
       />
@@ -69,6 +75,7 @@
       [item]="botao"
       [whatsapp]="whatsapp()"
       [rotulo]="textos.botaoCelular"
+      [seta]="menu().setas.clara"
       classe="botao botao--vermelho"
     />
   </nav>

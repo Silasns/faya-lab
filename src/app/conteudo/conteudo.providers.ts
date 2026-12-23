@@ -1,0 +1,24 @@
+import { Provider } from '@angular/core';
+import { ConfiguracoesRepository } from './repositorios/configuracoes.repository';
+import { EventosRepository } from './repositorios/eventos.repository';
+import { HomeRepository } from './repositorios/home.repository';
+import { MenuRepository } from './repositorios/menu.repository';
+import {
+  MockConfiguracoesRepository,
+  MockEventosRepository,
+  MockHomeRepository,
+  MockMenuRepository,
+} from './mock/mock-repositorios';
+
+/**
+ * Fonte do conteúdo. Hoje é o mock (JSON). Para trocar pelo CMS ou pela Fotop, crie os
+ * adaptadores e troque só esta lista (ela é usada no `app.config.ts`).
+ */
+export function provideConteudo(): Provider[] {
+  return [
+    { provide: ConfiguracoesRepository, useFactory: () => new MockConfiguracoesRepository() },
+    { provide: MenuRepository, useFactory: () => new MockMenuRepository() },
+    { provide: HomeRepository, useFactory: () => new MockHomeRepository() },
+    { provide: EventosRepository, useFactory: () => new MockEventosRepository() },
+  ];
+}

@@ -1,0 +1,34 @@
+{
+  "marca": {
+    "nome": "FAYA LAB",
+    "logoEscuro": "img/logo/logo-horizontal-preto.svg",
+    "logoClaro": "img/logo/logo-horizontal-claro.svg"
+  },
+  "contato": {
+    "whatsapp": "5500000000000",
+    "mensagem": "Olá, FAYA! Quero um orçamento para o meu evento.",
+    "fotop": "https://www.fotop.com.br"
+  },
+  "redes": [{ "nome": "Instagram", "url": "https://www.instagram.com/" }],
+  "linksLegais": [
+    { "rotulo": "Política de privacidade", "url": "" },
+    { "rotulo": "Termos de uso", "url": "" }
+  ],
+  "featureToggles": {
+    "apoiadoresGeraisNoEvento": false
+  },
+  "textos": {
+    "direitosReservados": "Todos os direitos reservados.",
+    "eventos": {
+      "titulo": "Eventos realizados",
+      "texto": "Em breve você encontra aqui as fotos dos eventos da FAYA LAB.",
+      "voltar": "Voltar para a home"
+    },
+    "naoEncontrada": {
+      "titulo": "Página não encontrada",
+      "texto": "O endereço que você abriu não existe ou mudou de lugar.",
+      "irParaHome": "Ir para a home",
+      "verEventos": "Ver os eventos"
+    }
+  }
+}

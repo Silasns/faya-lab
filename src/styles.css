@@ -218,7 +218,6 @@ section {
   text-transform: uppercase;
 }
 .apoiadores__lista {
-  flex: none;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -240,14 +239,13 @@ section {
   overflow: hidden;
   mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
 }
-.apoiadores__trilho {
-  display: flex;
-}
 .apoiadores--rolando .apoiadores__trilho {
+  display: flex;
   width: max-content;
   animation: apoiadores-correr var(--duracao, 40s) linear infinite;
 }
 .apoiadores--rolando .apoiadores__lista {
+  flex: none;
   flex-wrap: nowrap;
   padding-right: 1.25rem;
 }

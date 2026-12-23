@@ -1,4 +1,4 @@
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, inject, it } from 'vitest';
 import {
   LOGOS_PARA_ROLAR,
@@ -152,5 +152,28 @@ describe('faixa de apoiadores da home', () => {
     );
     expect(posicoes.every((p) => p > -1)).toBe(true);
     expect(posicoes).toEqual([...posicoes].sort((a, b) => a - b));
+  });
+});
+
+describe('CSS da faixa de apoiadores', () => {
+  const pasta = 'dist/faya-lab/browser';
+  const css = readdirSync(pasta)
+    .filter((a) => a.endsWith('.css'))
+    .map((a) => readFileSync(`${pasta}/${a}`, 'utf8'))
+    .join('');
+
+  it('a faixa parada quebra de linha (sem rolagem horizontal no celular)', () => {
+    const regra = css.match(/\.apoiadores__lista\{[^}]*\}/)?.[0] ?? '';
+    expect(regra).toContain('flex-wrap:wrap');
+    expect(regra).not.toContain('flex:none'); // só a faixa que corre pode ter largura fixa
+  });
+
+  it('só a faixa que corre tem a animação, e ela pausa no hover e no foco', () => {
+    expect(css).toMatch(
+      /\.apoiadores--rolando \.apoiadores__trilho\{[^}]*animation:apoiadores-correr/,
+    );
+    expect(css).toContain('.apoiadores--rolando:hover .apoiadores__trilho');
+    expect(css).toContain('.apoiadores--rolando:focus-within .apoiadores__trilho');
+    expect(css).toContain('animation-play-state:paused');
   });
 });

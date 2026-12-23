@@ -680,8 +680,15 @@ blockquote p {
   justify-items: center;
   gap: 1.5rem;
   background: var(--vermelho);
-  color: #fff;
+  color: var(--bege-base);
   text-align: center;
+}
+.contato .ctas {
+  justify-content: center;
+}
+/* O botão preto sobre o fundo vermelho não pode ficar vermelho no hover: vira roxo */
+.contato .botao:not(.botao--claro) {
+  --botao-fundo-hover: var(--roxo-movimento);
 }
 .contato h2 {
   margin: 0;

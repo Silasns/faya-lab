@@ -7,7 +7,7 @@ export interface ConteudoHome {
   projetos: Secao<Projeto>;
   servicos: Secao<Servico>;
   depoimentos: Secao<Depoimento>;
-  contato: FaixaContato;
+  faixaFinal: FaixaFinal;
 }
 
 export interface Hero {
@@ -56,8 +56,11 @@ export interface Depoimento {
   cargo: string;
 }
 
-export interface FaixaContato {
+export interface FaixaFinal {
   titulo: string;
   texto: string;
-  botao: string;
+  /** Botão principal: abre o WhatsApp com a mensagem pronta. */
+  botaoPrincipal: string;
+  /** Leva à página Sobre; só aparece quando a página Sobre está no menu. */
+  botaoSecundario: string;
 }

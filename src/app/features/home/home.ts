@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { NgOptimizedImage } from '@angular/common';
 import { Configuracoes } from '../../conteudo/modelos/configuracoes';
 import { ultimosEventos } from '../../conteudo/eventos';
+import { destinoNoMenu } from '../../conteudo/menu';
 import { Evento } from '../../conteudo/modelos/evento';
 import { Menu } from '../../conteudo/modelos/menu';
 import { ConteudoHome } from '../../conteudo/modelos/home';
@@ -38,6 +39,8 @@ export class Home {
 
   /** Os 5 eventos mais recentes. Sem nenhum evento, a seção some. */
   protected readonly ultimos = computed(() => ultimosEventos(this.eventos()));
+  /** "Conheça a FAYA LAB" só aparece quando a página Sobre está no menu (ou seja, já existe). */
+  protected readonly mostrarSobre = computed(() => destinoNoMenu(this.menu(), '/sobre'));
   protected readonly whatsapp = computed(() => urlWhatsapp(this.configuracoes().contato));
 
   /** Link do WhatsApp com a mensagem pronta de um serviço. */

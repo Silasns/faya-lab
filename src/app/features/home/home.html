@@ -122,10 +122,21 @@
     </div>
   </section>
 
-  <!-- 6. Contato -->
+  <!-- 6. Faixa final: o contato por WhatsApp é o caminho principal -->
   <section class="contato">
-    <h2 appTituloPalavras>{{ c.contato.titulo }}</h2>
-    <p>{{ c.contato.texto }}</p>
-    <a appBotao="claro" [href]="whatsapp()" target="_blank" rel="noopener">{{ c.contato.botao }}</a>
+    <h2 appTituloPalavras>{{ c.faixaFinal.titulo }}</h2>
+    <p>{{ c.faixaFinal.texto }}</p>
+    <div class="ctas">
+      <a appBotao="claro" [href]="whatsapp()" target="_blank" rel="noopener">
+        {{ c.faixaFinal.botaoPrincipal }}
+        <img class="botao__seta" [src]="menu().setas.escura" alt="" aria-hidden="true" />
+      </a>
+      @if (mostrarSobre()) {
+        <a appBotao routerLink="/sobre">
+          {{ c.faixaFinal.botaoSecundario }}
+          <img class="botao__seta" [src]="menu().setas.clara" alt="" aria-hidden="true" />
+        </a>
+      }
+    </div>
   </section>
 </main>

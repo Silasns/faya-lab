@@ -1,0 +1,75 @@
+@let marca = configuracoes().marca;
+@let textos = menu().textos;
+
+<header class="topo">
+  <a class="logo" routerLink="/" (click)="fechar()">
+    <img [src]="marca.logoCompactoEscuro" [alt]="marca.nome" width="518" height="165" />
+  </a>
+
+  <!-- Computador -->
+  <nav class="topo__lista" [attr.aria-label]="textos.navegacao">
+    <ul>
+      @for (item of links(); track item.rotulo) {
+        <li><app-link-menu [item]="item" [whatsapp]="whatsapp()" /></li>
+      }
+      @if (destaque(); as botao) {
+        <li>
+          <app-link-menu [item]="botao" [whatsapp]="whatsapp()" classe="botao botao--vermelho" />
+        </li>
+      }
+    </ul>
+  </nav>
+
+  <!-- Celular: botão em destaque sempre à vista e o resto no hambúrguer -->
+  <div class="topo__celular">
+    @if (destaque(); as botao) {
+      <app-link-menu
+        [item]="botao"
+        [whatsapp]="whatsapp()"
+        [rotulo]="textos.botaoCelular"
+        classe="botao botao--vermelho"
+        (escolhido)="fechar()"
+      />
+    }
+    <button
+      type="button"
+      class="hamburguer"
+      [class.hamburguer--aberto]="aberto()"
+      [attr.aria-expanded]="aberto()"
+      aria-controls="menu-celular"
+      [attr.aria-label]="aberto() ? textos.fecharMenu : textos.abrirMenu"
+      (click)="alternar()"
+    >
+      <span></span>
+    </button>
+  </div>
+
+  @if (aberto()) {
+    <nav id="menu-celular" class="painel" [attr.aria-label]="textos.navegacao">
+      <ul>
+        @for (item of links(); track item.rotulo) {
+          <li>
+            <app-link-menu [item]="item" [whatsapp]="whatsapp()" (escolhido)="fechar()" />
+          </li>
+        }
+      </ul>
+    </nav>
+  }
+</header>
+
+<!-- Barra fixa do celular: aparece depois que o hero sai da tela -->
+@if (mostrarBarra() && destaque(); as botao) {
+  <nav
+    class="barra"
+    animate.enter="entrar"
+    animate.leave="sair"
+    [attr.aria-label]="textos.navegacao"
+  >
+    <app-link-menu
+      [item]="botao"
+      [whatsapp]="whatsapp()"
+      [rotulo]="textos.botaoCelular"
+      classe="botao botao--vermelho"
+    />
+  </nav>
+}

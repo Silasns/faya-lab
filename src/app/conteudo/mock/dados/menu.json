@@ -1,4 +1,10 @@
 {
+  "textos": {
+    "navegacao": "Principal",
+    "abrirMenu": "Abrir menu",
+    "fecharMenu": "Fechar menu",
+    "botaoCelular": "Encontre sua foto"
+  },
   "itens": [
     { "rotulo": "Sobre", "tipo": "rota", "destino": "/sobre", "destaque": false, "visivel": false },
     {

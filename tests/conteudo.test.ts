@@ -46,6 +46,12 @@ describe('conteúdo (mock)', () => {
     expect(itens.find((i) => i.rotulo === 'Contato')?.tipo).toBe('whatsapp');
   });
 
+  it('o menu traz os textos de acessibilidade e o botão curto do celular', async () => {
+    const { textos } = await new MockMenuRepository().obter();
+    expect(textosVazios(textos)).toEqual([]);
+    expect(textos.botaoCelular).toBe('Encontre sua foto');
+  });
+
   it('a home não tem nenhum texto vazio (o vídeo é opcional)', async () => {
     const home = await new MockHomeRepository().obter();
     const vazios = textosVazios(home).filter((c) => !c.endsWith('.video'));

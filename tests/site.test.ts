@@ -19,6 +19,25 @@ describe('site buildado', () => {
     for (const oculto of ['>Sobre</a>', '>Portfólio</a>']) expect(html).not.toContain(oculto);
   });
 
+  it('o menu aparece em todas as páginas, com o hambúrguer fechado e sem a barra de baixo', async () => {
+    for (const caminho of ['/', '/eventos', '/404']) {
+      const html = await (await fetch(`${baseUrl}${caminho}`)).text();
+      expect(html, caminho).toContain('class="topo"');
+      expect(html, caminho).toContain('img/logo/logo-compacto-preto.svg');
+      expect(html, caminho).toContain('aria-expanded="false"');
+      expect(html, caminho).toContain('aria-controls="menu-celular"');
+      expect(html, caminho).toContain('>Encontre sua foto aqui</a>');
+      expect(html, caminho).toContain('>Encontre sua foto</a>'); // versão curta do celular
+      expect(html, caminho).not.toContain('class="barra"'); // só aparece depois de rolar
+    }
+  });
+
+  it('o item Serviços leva à seção da home e Contato abre o WhatsApp', async () => {
+    const html = await (await fetch(`${baseUrl}/eventos`)).text();
+    expect(html).toContain('href="/#servicos"');
+    expect(html).toMatch(/href="https:\/\/wa\.me\/\d+\?text=[^"]+"[^>]*>Contato</);
+  });
+
   it('/eventos retorna 200 com e sem a barra final', async () => {
     for (const caminho of ['/eventos', '/eventos/']) {
       const resposta = await fetch(`${baseUrl}${caminho}`);

@@ -27,6 +27,8 @@ As cores e fontes oficiais vêm do arquivo de marca da FAYA no Figma ("FAYA LAB 
 
 - **Cores:** Roxo Movimento, Bege Base, Preto Grafite, Azul FAYA, Amarelo Pulso e Vermelho Endorfina.
 - **Fontes:** Anton para títulos e chamadas, Outfit para subtítulos e Manrope para textos corridos.
+- **Onde ficam:** as variáveis estão no bloco `:root` de `src/styles.css`. Cores: `--roxo-movimento`, `--bege-base`, `--preto-grafite`, `--azul-faya`, `--amarelo-pulso` e `--vermelho-endorfina`. Fontes: `--fonte-display` (Anton), `--titulo` (Outfit) e `--fonte-texto` (Manrope).
+- **O que o Figma não define:** espaçamentos, cantos, bordas e sombras. Não há valores oficiais; não invente: combine com o Silas antes de criar variáveis para eles.
 
 ## Assets gráficos da marca
 
@@ -35,6 +37,22 @@ O mesmo arquivo do Figma traz, na página Graphic Assets, o repertório visual d
 - **Grafismos de contorno e de massa:** formas abstratas de movimento, usadas como elemento decorativo. Cada grafismo existe em uma versão por cor da paleta, com a cor no nome do arquivo. Escolha a versão da cor desejada em vez de recolorir por CSS, e não crie cores fora da paleta.
 - **Personagens:** ilustrações autorais, em versão colorida e em preenchimento sólido.
 - **Ícones ilustrados:** câmera, filmadora, tênis e claquete.
+
+Pastas em `public/img`:
+
+- `grafismos/`: contorno e massa, um arquivo por cor.
+- `personagens/`: ilustrações coloridas (`personagem-NN-colorido.svg`). O personagem 04 (preenchimento sólido) ainda não foi exportado: o export está quebrado no Figma. O 03 pesa cerca de 2,9 MB: avalie antes de usar na página.
+- `icones/`: câmera, filmadora, tênis e claquete.
+- `logo/`: logo horizontal em preto (`logo-horizontal-preto.svg`) e em claro (`logo-horizontal-claro.svg`). As versões compactas existem no Figma, mas ainda não foram exportadas.
+- `favicon.svg` e `favicon.ico` (em `public`) vêm do logo horizontal preto sobre o Bege Base.
+
+Componentes digitais do Figma (página 03 — Digital Components), para a história "Peças visuais da marca". O Figma mostra uma variação de cada, sem estados (hover, foco, desabilitado); defina-os no projeto:
+
+- **CTA "Conheça a FAYA LAB"** (preto) e **CTA "Ver galerias"** (vermelho): botões inclinados (paralelogramo de cantos arredondados), texto em itálico negrito e seta diagonal ↗ à direita.
+- **Navegação:** seta para a esquerda em círculo só com contorno, seta para a direita em círculo preenchido de preto (servem de controle de carrossel) e seta diagonal ↗ dentro de um paralelogramo com contorno.
+- **Botão de contato "Entre em contato":** botão vermelho inclinado com ícone de balão de conversa.
+- Não há cards nem etiquetas no Figma.
+- Os textos dos botões no Figma usam uma fonte que parece fora da trinca Anton/Outfit/Manrope, e o vermelho dos botões pode não ser exatamente o Vermelho Endorfina. Confirmar com o Silas antes de copiar.
 
 Regras:
 

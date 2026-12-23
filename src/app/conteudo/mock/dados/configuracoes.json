@@ -28,7 +28,19 @@
     "eventos": {
       "titulo": "Eventos realizados",
       "texto": "Em breve você encontra aqui as fotos dos eventos da FAYA LAB.",
-      "voltar": "Voltar para a home"
+      "voltar": "Voltar para a home",
+      "busca": { "rotulo": "Buscar pelo nome do evento", "dica": "Ex.: corrida, trail, judô" },
+      "filtros": {
+        "estado": "Estado",
+        "cidade": "Cidade",
+        "modalidade": "Modalidade",
+        "todosEstados": "Todos os estados",
+        "todasCidades": "Todas as cidades",
+        "todasModalidades": "Todas as modalidades"
+      },
+      "resultados": { "um": "1 evento encontrado", "varios": "{n} eventos encontrados" },
+      "semResultado": "Nenhum evento encontrado com essa busca. Tente outros filtros.",
+      "limparFiltros": "Limpar filtros"
     },
     "sobre": {
       "titulo": "Sobre a FAYA LAB",

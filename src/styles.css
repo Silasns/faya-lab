@@ -73,7 +73,85 @@ section {
   scroll-margin-top: 4rem;
 }
 
-/* Páginas simples (eventos, erro): conteúdo na altura da tela */
+/* Eventos realizados: busca, filtros e lista */
+.eventos {
+  display: grid;
+  gap: 1.5rem;
+  padding: 3rem 5vw 5rem;
+}
+.filtros {
+  display: grid;
+  gap: 1rem;
+}
+.campo {
+  display: grid;
+  gap: 0.35rem;
+}
+.campo label {
+  font: 700 0.85rem var(--titulo);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.campo input,
+.campo select {
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  border: 2px solid var(--preto-grafite);
+  border-radius: 0.5rem;
+  background: var(--bege-base);
+  color: var(--preto-grafite);
+  font: inherit;
+}
+.campo input:focus-visible,
+.campo select:focus-visible {
+  outline: 3px solid var(--azul-faya);
+  outline-offset: 2px;
+}
+.eventos__resumo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.eventos__contagem {
+  margin: 0;
+  font-weight: 700;
+}
+.eventos__limpar {
+  padding: 0.25rem 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+.eventos__limpar:focus-visible {
+  outline: 3px solid var(--azul-faya);
+  outline-offset: 3px;
+}
+.eventos__lista {
+  display: grid;
+  gap: 2rem 1.5rem;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.eventos__vazio {
+  display: grid;
+  justify-items: start;
+  gap: 1.25rem;
+  padding: 2rem 0;
+}
+.eventos__vazio p {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+/* Páginas simples (Sobre, Projetos, erro): conteúdo na altura da tela */
 .pagina {
   display: grid;
   justify-items: start;
@@ -537,6 +615,10 @@ blockquote p {
 
 /* Computador: links no topo e sem hambúrguer nem barra de baixo */
 @media (min-width: 768px) {
+  .filtros {
+    grid-template-columns: 2fr 1fr 1.4fr 1.4fr;
+    align-items: end;
+  }
   .carrossel__faixa > * {
     width: 20rem;
   }

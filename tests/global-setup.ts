@@ -23,27 +23,38 @@ const TIPOS: Record<string, string> = {
   '.woff2': 'font/woff2',
 };
 
-/** Resolve a URL para um arquivo do build. Retorna null se não existir (vira 404). */
+function ehArquivo(alvo: string): boolean {
+  return alvo.startsWith(PASTA_BUILD) && existsSync(alvo) && statSync(alvo).isFile();
+}
+
+/**
+ * Resolve a URL para um arquivo do build, como uma hospedagem estática faz:
+ * `/eventos` e `/eventos/` abrem `eventos/index.html`. Retorna null se não existir (vira 404).
+ */
 function arquivoDaUrl(url: string): string | null {
   const caminho = decodeURIComponent(new URL(url, 'http://localhost').pathname);
-  const alvo = normalize(
-    join(PASTA_BUILD, caminho.endsWith('/') ? `${caminho}index.html` : caminho),
-  );
-  if (!alvo.startsWith(PASTA_BUILD)) return null;
-  if (existsSync(alvo) && statSync(alvo).isFile()) return alvo;
+  const candidatos = caminho.endsWith('/')
+    ? [`${caminho}index.html`]
+    : [caminho, `${caminho}/index.html`];
+  for (const candidato of candidatos) {
+    const alvo = normalize(join(PASTA_BUILD, candidato));
+    if (ehArquivo(alvo)) return alvo;
+  }
   return null;
 }
 
 function criarServidor(): Server {
   return createServer((req, res) => {
     const arquivo = req.url ? arquivoDaUrl(req.url) : null;
-    if (!arquivo) {
-      res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
-      res.end('Não encontrado');
+    if (arquivo) {
+      res.writeHead(200, { 'Content-Type': TIPOS[extname(arquivo)] ?? 'application/octet-stream' });
+      res.end(readFileSync(arquivo));
       return;
     }
-    res.writeHead(200, { 'Content-Type': TIPOS[extname(arquivo)] ?? 'application/octet-stream' });
-    res.end(readFileSync(arquivo));
+    // Endereço inexistente: status 404 com a página de erro do site, se o build a gerou.
+    const pagina404 = join(PASTA_BUILD, '404', 'index.html');
+    res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
+    res.end(ehArquivo(pagina404) ? readFileSync(pagina404) : 'Não encontrado');
   });
 }
 

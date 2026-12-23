@@ -1,0 +1,83 @@
+@let t = configuracoes().textos.eventos;
+@let f = filtros();
+
+<main class="eventos">
+  <h1>{{ t.titulo }}</h1>
+
+  @if (eventos().length) {
+    <form class="filtros" role="search" (submit)="$event.preventDefault()">
+      <div class="campo campo--busca">
+        <label for="busca">{{ t.busca.rotulo }}</label>
+        <input
+          #campoBusca
+          id="busca"
+          type="search"
+          autocomplete="off"
+          [placeholder]="t.busca.dica"
+          (input)="buscar(campoBusca.value)"
+        />
+      </div>
+
+      <div class="campo">
+        <label for="estado">{{ t.filtros.estado }}</label>
+        <select #selectEstado id="estado" (change)="escolherEstado(selectEstado.value)">
+          <option value="" [selected]="!f.estado">{{ t.filtros.todosEstados }}</option>
+          @for (estado of opcoes().estados; track estado) {
+            <option [value]="estado" [selected]="estado === f.estado">{{ estado }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="campo">
+        <label for="cidade">{{ t.filtros.cidade }}</label>
+        <select #selectCidade id="cidade" (change)="escolherCidade(selectCidade.value)">
+          <option value="" [selected]="!f.cidade">{{ t.filtros.todasCidades }}</option>
+          @for (cidade of opcoes().cidades; track cidade) {
+            <option [value]="cidade" [selected]="cidade === f.cidade">{{ cidade }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="campo">
+        <label for="modalidade">{{ t.filtros.modalidade }}</label>
+        <select
+          #selectModalidade
+          id="modalidade"
+          (change)="escolherModalidade(selectModalidade.value)"
+        >
+          <option value="" [selected]="!f.modalidade">{{ t.filtros.todasModalidades }}</option>
+          @for (modalidade of opcoes().modalidades; track modalidade) {
+            <option [value]="modalidade" [selected]="modalidade === f.modalidade">
+              {{ modalidade }}
+            </option>
+          }
+        </select>
+      </div>
+    </form>
+
+    <div class="eventos__resumo">
+      <p role="status" class="eventos__contagem">{{ contagem() }}</p>
+      @if (comFiltro()) {
+        <button type="button" class="eventos__limpar" (click)="limpar()">
+          {{ t.limparFiltros }}
+        </button>
+      }
+    </div>
+
+    @if (encontrados().length) {
+      <ul class="eventos__lista">
+        @for (evento of encontrados(); track evento.slug) {
+          <li><app-card-evento [evento]="evento" /></li>
+        }
+      </ul>
+    } @else {
+      <div class="eventos__vazio">
+        <p>{{ t.semResultado }}</p>
+        <button appBotao type="button" (click)="limpar()">{{ t.limparFiltros }}</button>
+      </div>
+    }
+  } @else {
+    <p>{{ t.texto }}</p>
+    <a appBotao routerLink="/">{{ t.voltar }}</a>
+  }
+</main>

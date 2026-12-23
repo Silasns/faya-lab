@@ -40,6 +40,27 @@ export interface LinkLegal {
   url: string;
 }
 
+/** Textos da página de eventos (busca, filtros, contagem e mensagens). */
+export interface TextosEventos {
+  titulo: string;
+  /** Aviso quando ainda não há nenhum evento cadastrado. */
+  texto: string;
+  voltar: string;
+  busca: { rotulo: string; dica: string };
+  filtros: {
+    estado: string;
+    cidade: string;
+    modalidade: string;
+    todosEstados: string;
+    todasCidades: string;
+    todasModalidades: string;
+  };
+  /** `{n}` vira o número de eventos encontrados. */
+  resultados: { um: string; varios: string };
+  semResultado: string;
+  limparFiltros: string;
+}
+
 /** Textos de uma página que ainda é só uma casca. */
 export interface TextosPaginaSimples {
   titulo: string;
@@ -56,7 +77,7 @@ export interface FeatureToggles {
 export interface TextosGerais {
   direitosReservados: string;
   carrossel: { anterior: string; proximo: string };
-  eventos: TextosPaginaSimples;
+  eventos: TextosEventos;
   sobre: TextosPaginaSimples;
   projetos: TextosPaginaSimples;
   naoEncontrada: { titulo: string; texto: string; irParaHome: string; verEventos: string };

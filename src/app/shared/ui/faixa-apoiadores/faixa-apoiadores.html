@@ -1,18 +1,38 @@
 @if (apoiadores().length) {
-  <div class="apoiadores" role="group" [attr.aria-label]="titulo()">
+  <div
+    class="apoiadores"
+    [class.apoiadores--rolando]="rolar()"
+    role="group"
+    [attr.aria-label]="titulo()"
+  >
     <p class="apoiadores__titulo" aria-hidden="true">{{ titulo() }}</p>
-    <ul class="apoiadores__lista">
-      @for (apoiador of apoiadores(); track apoiador.nome) {
-        <li>
-          @if (apoiador.link) {
-            <a [href]="apoiador.link" target="_blank" rel="noopener sponsored">
-              <img [src]="apoiador.logo" [alt]="apoiador.nome" />
-            </a>
-          } @else {
-            <img [src]="apoiador.logo" [alt]="apoiador.nome" />
-          }
-        </li>
-      }
-    </ul>
+    <div class="apoiadores__janela">
+      <div class="apoiadores__trilho" [style.--duracao]="duracao()">
+        @for (copia of copias(); track copia) {
+          <ul
+            class="apoiadores__lista"
+            [class.apoiadores__copia]="copia"
+            [attr.aria-hidden]="copia ? 'true' : null"
+          >
+            @for (apoiador of apoiadores(); track apoiador.nome) {
+              <li>
+                @if (apoiador.link) {
+                  <a
+                    [href]="apoiador.link"
+                    target="_blank"
+                    rel="noopener sponsored"
+                    [attr.tabindex]="copia ? -1 : null"
+                  >
+                    <img [src]="apoiador.logo" [alt]="apoiador.nome" />
+                  </a>
+                } @else {
+                  <img [src]="apoiador.logo" [alt]="apoiador.nome" />
+                }
+              </li>
+            }
+          </ul>
+        }
+      </div>
+    </div>
   </div>
 }

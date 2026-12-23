@@ -1,9 +1,11 @@
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, inject, it } from 'vitest';
 import {
+  LOGOS_PARA_ROLAR,
   apoiadoresDoEvento,
   apoiadoresGerais,
   apoiadoresParaEvento,
+  deveRolar,
 } from '../src/app/conteudo/apoiadores';
 import {
   MockApoiadoresRepository,
@@ -114,5 +116,64 @@ describe('faixa de apoiadores na página do evento', () => {
     expect(await faixa('corrida-noturna')).toBe('');
     const html = await (await fetch(`${baseUrl}/eventos/copa-de-judo`)).text();
     expect(html).not.toContain('apoiadores__titulo');
+  });
+});
+
+describe('faixa de apoiadores da home', () => {
+  it('só corre sozinha com logos suficientes; com poucos, fica parada', () => {
+    expect(LOGOS_PARA_ROLAR).toBe(5);
+    for (const quantidade of [0, 1, 2, 4])
+      expect(deveRolar(quantidade), String(quantidade)).toBe(false);
+    for (const quantidade of [5, 6, 12])
+      expect(deveRolar(quantidade), String(quantidade)).toBe(true);
+  });
+
+  it('sem apoiadores gerais, a faixa da home some', () => {
+    expect(apoiadoresGerais([])).toEqual([]);
+    expect(apoiadoresGerais(apoiadores.map((a) => ({ ...a, apareceNaHome: false })))).toEqual([]);
+  });
+
+  it('com os apoiadores de exemplo (só 2 gerais) a faixa da home aparece parada', async () => {
+    const html = await (await fetch(`${baseUrl}/`)).text();
+    const inicio = html.indexOf('id="apoiadores"');
+    expect(inicio).toBeGreaterThan(-1);
+    const secao = html.slice(inicio, html.indexOf('</section>', inicio));
+    const logos = [...secao.matchAll(/src="(img\/apoiadores\/[^"]+)"/g)].map((m) => m[1]);
+    expect(logos).toEqual(['img/apoiadores/exemplo-01.svg', 'img/apoiadores/exemplo-02.svg']);
+    expect(secao).not.toContain('apoiadores--rolando'); // parada
+    expect(secao).not.toContain('apoiadores__copia'); // sem a cópia do ciclo
+    expect(secao).toContain('aria-label="Apoio"');
+  });
+
+  it('fica entre os projetos e o fim da página, depois dos serviços', async () => {
+    const html = await (await fetch(`${baseUrl}/`)).text();
+    const posicoes = ['id="servicos"', 'id="projetos"', 'id="apoiadores"', 'class="contato"'].map(
+      (t) => html.indexOf(t),
+    );
+    expect(posicoes.every((p) => p > -1)).toBe(true);
+    expect(posicoes).toEqual([...posicoes].sort((a, b) => a - b));
+  });
+});
+
+describe('CSS da faixa de apoiadores', () => {
+  const pasta = 'dist/faya-lab/browser';
+  const css = readdirSync(pasta)
+    .filter((a) => a.endsWith('.css'))
+    .map((a) => readFileSync(`${pasta}/${a}`, 'utf8'))
+    .join('');
+
+  it('a faixa parada quebra de linha (sem rolagem horizontal no celular)', () => {
+    const regra = css.match(/\.apoiadores__lista\{[^}]*\}/)?.[0] ?? '';
+    expect(regra).toContain('flex-wrap:wrap');
+    expect(regra).not.toContain('flex:none'); // só a faixa que corre pode ter largura fixa
+  });
+
+  it('só a faixa que corre tem a animação, e ela pausa no hover e no foco', () => {
+    expect(css).toMatch(
+      /\.apoiadores--rolando \.apoiadores__trilho\{[^}]*animation:apoiadores-correr/,
+    );
+    expect(css).toContain('.apoiadores--rolando:hover .apoiadores__trilho');
+    expect(css).toContain('.apoiadores--rolando:focus-within .apoiadores__trilho');
+    expect(css).toContain('animation-play-state:paused');
   });
 });

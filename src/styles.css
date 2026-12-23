@@ -103,6 +103,10 @@ section {
   font: 400 1rem/1.4 var(--fonte-display);
   letter-spacing: 0.05em;
   text-transform: uppercase;
+  text-decoration: none;
+}
+.selo:hover {
+  text-decoration: underline;
 }
 .topo {
   position: absolute;

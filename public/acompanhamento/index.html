@@ -1,0 +1,352 @@
+<!doctype html>
+<!-- Página temporária para o cliente acompanhar a obra. Remover na história 6.8. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Andamento do site FAYA</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" href="/favicon.ico" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;700&family=Outfit:wght@600;700&display=swap"
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: light-dark(#f6ede1, #0d0d0d);
+        --ink: light-dark(#0d0d0d, #f6ede1);
+        --sub: light-dark(#4d463d, #c4bbae);
+        --line: light-dark(#d9ccba, #38332d);
+        --fill: light-dark(#0024ff, #7387ff);
+      }
+      :root[data-theme='light'] {
+        color-scheme: light;
+      }
+      :root[data-theme='dark'] {
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.55 Manrope,
+          system-ui,
+          sans-serif;
+        overflow-x: clip;
+      }
+      h1,
+      h2 {
+        font-family: Anton, Impact, sans-serif;
+        font-weight: 400;
+        line-height: 1.08;
+        text-transform: uppercase;
+        margin: 0;
+        text-wrap: balance;
+      }
+      h2 {
+        font-size: clamp(32px, 5vw, 46px);
+      }
+      h3 {
+        font:
+          700 20px/1.25 Outfit,
+          system-ui,
+          sans-serif;
+        margin: 0;
+      }
+      p {
+        margin: 0;
+        max-width: 66ch;
+      }
+      .band {
+        padding: clamp(36px, 6vw, 72px) max(5vw, 16px);
+      }
+      .in {
+        max-width: 1120px;
+        margin: auto;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <style>
+      .hero {
+        position: relative;
+        overflow: hidden;
+        background: #0024ff;
+        color: #fff;
+        min-height: 440px;
+        display: grid;
+        align-items: center;
+      }
+      .hero .in {
+        width: 100%;
+        position: relative;
+      }
+      .hero h1 {
+        font-size: clamp(40px, 7.5vw, 76px);
+        max-width: 11ch;
+      }
+      .hero p {
+        margin-top: 18px;
+        max-width: 40ch;
+        font-size: 18px;
+      }
+      .hero small {
+        display: block;
+        margin-top: 22px;
+        font-size: 14px;
+      }
+      .hero svg {
+        position: absolute;
+        right: -4%;
+        top: 50%;
+        width: min(52%, 620px);
+        transform: translateY(-50%);
+      }
+      @media (max-width: 640px) {
+        .hero {
+          padding-bottom: 58vw;
+        }
+        .hero svg {
+          top: auto;
+          bottom: -34px;
+          right: -10%;
+          width: 92%;
+          transform: none;
+        }
+      }
+    </style>
+    <header class="hero band">
+      <svg viewBox="0 0 460 290" aria-hidden="true" fill="none">
+        <path
+          transform="translate(30 12)"
+          fill="#ffc700"
+          d="M0 135C79.4118 90.0001 203.824 26.4707 267.353 29.1178C328.235 26.4707 341.471 58.2354 296.471 103.235C262.059 137.647 211.765 174.706 222.353 187.941C232.941 201.177 325.588 156.177 410.294 124.412V148.235C315 182.647 232.941 222.353 174.706 270H97.9412C129.706 219.706 174.706 169.412 198.529 135C232.941 82.059 111.176 132.353 0 193.235V135Z"
+        />
+        <path
+          transform="translate(0 14)"
+          stroke="#ff1b1b"
+          stroke-width="12.88"
+          stroke-linecap="round"
+          d="M196.267 12.2667C257.6 9.20002 279.067 42.9334 337.334 49.0667C414 55.2 444.667 73.6 444.667 110.4C447.734 171.733 352.667 223.867 251.467 242.267C141.067 263.733 33.7336 239.2 30.6669 162.533C24.5336 85.8667 107.334 21.4667 196.267 12.2667Z"
+        />
+      </svg>
+      <div class="in">
+        <h1 id="titulo">Andamento do site</h1>
+        <p id="resumo"></p>
+        <small>FAYA LAB, novo site. Atualizado em <span id="data"></span>.</small>
+      </div>
+    </header>
+
+    <style>
+      .etapas {
+        list-style: none;
+        margin: 28px 0 0;
+        padding: 0;
+      }
+      .etapas li {
+        display: grid;
+        grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+        gap: 6px 32px;
+        align-items: center;
+        padding: 18px 0;
+        border-top: 1px solid var(--line);
+      }
+      .etapas p {
+        color: var(--sub);
+        margin-top: 4px;
+      }
+      .barra {
+        height: 14px;
+        border-radius: 7px;
+        background: var(--line);
+        overflow: hidden;
+      }
+      .barra i {
+        display: block;
+        height: 100%;
+        background: var(--fill);
+      }
+      .etapas .st {
+        font-weight: 700;
+        font-size: 15px;
+        margin-bottom: 8px;
+      }
+      @media (max-width: 640px) {
+        .etapas li {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 12px;
+        }
+      }
+    </style>
+    <main>
+      <section class="band">
+        <div class="in">
+          <h2>As etapas</h2>
+          <ol class="etapas" id="etapas"></ol>
+        </div>
+      </section>
+
+      <style>
+        .falta {
+          background: #ffc700;
+          color: #0d0d0d;
+        }
+        .falta .g {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 36px 56px;
+          margin-top: 28px;
+        }
+        .falta ul {
+          list-style: none;
+          margin: 10px 0 0;
+          padding: 0;
+        }
+        .falta li {
+          padding: 12px 0;
+          border-top: 1px solid #0d0d0d40;
+        }
+        .falta b {
+          display: block;
+        }
+        @media (max-width: 640px) {
+          .falta .g {
+            grid-template-columns: minmax(0, 1fr);
+          }
+        }
+      </style>
+      <section class="band falta">
+        <div class="in">
+          <h2>O que falta você enviar</h2>
+          <div class="g">
+            <div>
+              <h3>Necessário para lançar</h3>
+              <ul id="essencial"></ul>
+            </div>
+            <div>
+              <h3>Pode vir depois</h3>
+              <ul id="depois"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <style>
+        .dec {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+          gap: 24px 48px;
+          margin-top: 28px;
+        }
+        .dec p {
+          color: var(--sub);
+          margin-top: 6px;
+        }
+      </style>
+      <section class="band">
+        <div class="in">
+          <h2>Como o site vai funcionar</h2>
+          <div class="dec">
+            <div>
+              <h3>O atleta em primeiro lugar</h3>
+              <p>
+                A home leva direto aos eventos. Cada evento tem sua página, com um botão para
+                comprar as fotos na Fotop.
+              </p>
+            </div>
+            <div>
+              <h3>Quem contrata fala no WhatsApp</h3>
+              <p>
+                Cada serviço e cada projeto do portfólio abre a conversa com o assunto já escrito.
+              </p>
+            </div>
+            <div>
+              <h3>Apoiadores em destaque</h3>
+              <p>As marcas aparecem na home e na página do evento, junto de quem procura a foto.</p>
+            </div>
+            <div>
+              <h3>Fácil de achar no Google</h3>
+              <p>
+                As páginas são pensadas para buscas como "fotos da corrida" mais o nome da prova.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      {
+        // Para atualizar a página, mude só este bloco e faça o deploy.
+        const D = {
+          data: '23/12/2026',
+          titulo: 'O site está na largada',
+          resumo:
+            'O planejamento está pronto: todas as páginas foram definidas. O próximo passo é construir a base do site.',
+          // feitas = partes prontas; fazendo = true quando a etapa está em andamento
+          etapas: [
+            ['Base do site', 'Menu, rodapé, navegação e as peças visuais da marca.', 0, 5, false],
+            [
+              'Eventos',
+              'Últimos eventos, busca por cidade e modalidade, e a página de cada prova.',
+              0,
+              4,
+              false,
+            ],
+            [
+              'Página inicial',
+              'Abertura, serviços, depoimentos, apoiadores e contato.',
+              0,
+              5,
+              false,
+            ],
+            ['Portfólio', 'Os melhores trabalhos, com uma página para cada um.', 0, 5, false],
+            ['Sobre a FAYA', 'Quem é a FAYA e onde ela atende.', 0, 3, false],
+            ['Publicação', 'Site no endereço oficial, Google e medição de visitas.', 0, 7, false],
+          ],
+          essencial: [
+            ['Foto de abertura', 'Um fotógrafo da equipe em ação.'],
+            [
+              'WhatsApp e redes sociais',
+              'O número que vai receber os contatos e os links dos perfis.',
+            ],
+            [
+              'Quatro projetos do portfólio',
+              'Fotos, um texto curto e a autorização de uso das imagens.',
+            ],
+            ['Fotos e texto sobre a FAYA', 'Um parágrafo contando quem é a FAYA e três fotos.'],
+            ['Política de privacidade e termos', 'Necessários para medir as visitas do site.'],
+          ],
+          depois: [
+            ['Depoimentos', 'De atletas e de quem já contratou, com nome e autorização.'],
+            ['Logos dos apoiadores', 'Com o link de cada marca e os eventos que ela apoia.'],
+            ['Vídeos', 'Trechos curtos dos trabalhos do portfólio.'],
+            ['Perfil no Google Empresas', 'Criado com uma conta Google da FAYA.'],
+          ],
+        };
+        const $ = (i) => document.getElementById(i);
+        for (const k of ['data', 'titulo', 'resumo']) $(k).textContent = D[k];
+        $('etapas').innerHTML = D.etapas
+          .map(
+            ([n, t, f, q, a]) =>
+              `<li><div><h3>${n}</h3><p>${t}</p></div><div><div class="st">${f === q ? 'Pronta' : a || f ? `Em andamento, ${f} de ${q} partes prontas` : `A fazer, ${q} partes`}</div><div class="barra"><i style="width:${(f / q) * 100}%"></i></div></div></li>`,
+          )
+          .join('');
+        for (const k of ['essencial', 'depois'])
+          $(k).innerHTML = D[k].map(([n, t]) => `<li><b>${n}</b>${t}</li>`).join('');
+      }
+    </script>
+  </body>
+</html>

@@ -13,10 +13,11 @@ describe('site buildado', () => {
     const html = await (await fetch(`${baseUrl}/`)).text();
     expect(html).toContain('O movimento merece ser contado.');
     expect(html).toContain('Histórias em movimento.');
-    for (const visivel of ['Serviços', 'Eventos', 'Contato', 'Encontre sua foto aqui']) {
+    for (const visivel of ['Serviços', 'Eventos', 'Encontre sua foto aqui']) {
       expect(html).toContain(`>${visivel}</a>`);
     }
-    for (const oculto of ['>Sobre</a>', '>Portfólio</a>']) expect(html).not.toContain(oculto);
+    for (const oculto of ['>Sobre</a>', '>Projetos</a>', '>Portfólio</a>', '>Contato</a>'])
+      expect(html).not.toContain(oculto);
   });
 
   it('o menu aparece em todas as páginas, com o hambúrguer fechado e sem a barra de baixo', async () => {
@@ -32,10 +33,10 @@ describe('site buildado', () => {
     }
   });
 
-  it('o item Serviços leva à seção da home e Contato abre o WhatsApp', async () => {
+  it('o item Serviços leva à seção da home e o botão em destaque leva aos eventos', async () => {
     const html = await (await fetch(`${baseUrl}/eventos`)).text();
     expect(html).toContain('href="/#servicos"');
-    expect(html).toMatch(/href="https:\/\/wa\.me\/\d+\?text=[^"]+"[^>]*>Contato</);
+    expect(html).toMatch(/href="\/eventos"[^>]*>Encontre sua foto aqui</);
   });
 
   it('o rodapé aparece em todas as páginas, com logo claro, links do menu, redes e o ano atual', async () => {
@@ -46,7 +47,7 @@ describe('site buildado', () => {
       const rodape = html.slice(inicio, html.indexOf('</footer>', inicio));
       expect(inicio, caminho).toBeGreaterThan(-1);
       expect(rodape, caminho).toContain('img/logo/logo-horizontal-claro.svg');
-      for (const link of ['Serviços', 'Eventos', 'Contato', 'Encontre sua foto aqui']) {
+      for (const link of ['Serviços', 'Eventos', 'Encontre sua foto aqui']) {
         expect(rodape, caminho).toContain(`>${link}</a>`);
       }
       expect(rodape, caminho).toContain('>Instagram</a>');

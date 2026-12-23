@@ -37,7 +37,7 @@ export class MenuPrincipal {
   private readonly injector = inject(Injector);
 
   protected readonly whatsapp = computed(() => urlWhatsapp(this.configuracoes().contato));
-  /** Itens ocultos (por exemplo Sobre e Portfólio, até as páginas existirem) não aparecem. */
+  /** Itens ocultos (por exemplo Sobre e Projetos, até as páginas existirem) não aparecem. */
   private readonly visiveis = computed(() => this.menu().itens.filter((item) => item.visivel));
   protected readonly links = computed(() => this.visiveis().filter((item) => !item.destaque));
   protected readonly destaque = computed(() => this.visiveis().find((item) => item.destaque));

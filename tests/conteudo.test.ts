@@ -37,14 +37,20 @@ describe('conteúdo (mock)', () => {
     expect(decodeURIComponent(url)).toContain(contato.mensagem);
   });
 
-  it('o menu esconde Sobre e Portfólio e destaca só "Encontre sua foto aqui"', async () => {
+  it('o menu tem Sobre, Serviços, Projetos e Eventos (Sobre e Projetos ocultos até as páginas existirem) e destaca só "Encontre sua foto aqui"', async () => {
     const { itens } = await new MockMenuRepository().obter();
     const ocultos = itens.filter((i) => !i.visivel).map((i) => i.rotulo);
-    expect(ocultos.sort()).toEqual(['Portfólio', 'Sobre']);
+    expect(ocultos.sort()).toEqual(['Projetos', 'Sobre']);
+    expect(itens.filter((i) => !i.destaque).map((i) => i.rotulo)).toEqual([
+      'Sobre',
+      'Serviços',
+      'Projetos',
+      'Eventos',
+    ]);
+    expect(itens.find((i) => i.rotulo === 'Projetos')?.destino).toBe('/portfolio');
     expect(itens.filter((i) => i.destaque).map((i) => i.rotulo)).toEqual([
       'Encontre sua foto aqui',
     ]);
-    expect(itens.find((i) => i.rotulo === 'Contato')?.tipo).toBe('whatsapp');
   });
 
   it('o menu traz os textos de acessibilidade e o botão curto do celular', async () => {

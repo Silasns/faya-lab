@@ -15,7 +15,7 @@
       "visivel": true
     },
     {
-      "rotulo": "Portfólio",
+      "rotulo": "Projetos",
       "tipo": "rota",
       "destino": "/portfolio",
       "destaque": false,
@@ -28,7 +28,6 @@
       "destaque": false,
       "visivel": true
     },
-    { "rotulo": "Contato", "tipo": "whatsapp", "destino": "", "destaque": false, "visivel": true },
     {
       "rotulo": "Encontre sua foto aqui",
       "tipo": "rota",

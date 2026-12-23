@@ -1,0 +1,18 @@
+@if (apoiadores().length) {
+  <div class="apoiadores" role="group" [attr.aria-label]="titulo()">
+    <p class="apoiadores__titulo" aria-hidden="true">{{ titulo() }}</p>
+    <ul class="apoiadores__lista">
+      @for (apoiador of apoiadores(); track apoiador.nome) {
+        <li>
+          @if (apoiador.link) {
+            <a [href]="apoiador.link" target="_blank" rel="noopener sponsored">
+              <img [src]="apoiador.logo" [alt]="apoiador.nome" />
+            </a>
+          } @else {
+            <img [src]="apoiador.logo" [alt]="apoiador.nome" />
+          }
+        </li>
+      }
+    </ul>
+  </div>
+}

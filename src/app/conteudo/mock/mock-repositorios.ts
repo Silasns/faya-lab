@@ -1,7 +1,9 @@
+import { Apoiador } from '../modelos/apoiador';
 import { Configuracoes } from '../modelos/configuracoes';
 import { Evento } from '../modelos/evento';
 import { ConteudoHome } from '../modelos/home';
 import { Menu } from '../modelos/menu';
+import { ApoiadoresRepository } from '../repositorios/apoiadores.repository';
 import { ConfiguracoesRepository } from '../repositorios/configuracoes.repository';
 import { EventosRepository } from '../repositorios/eventos.repository';
 import { HomeRepository } from '../repositorios/home.repository';
@@ -34,5 +36,11 @@ export class MockEventosRepository extends EventosRepository {
 
   override async buscarPorSlug(slug: string): Promise<Evento | undefined> {
     return (await this.listar()).find((evento) => evento.slug === slug);
+  }
+}
+
+export class MockApoiadoresRepository extends ApoiadoresRepository {
+  override async listar(): Promise<Apoiador[]> {
+    return (await import('./dados/apoiadores.json')).default as Apoiador[];
   }
 }

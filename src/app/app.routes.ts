@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import {
   resolverConfiguracoes,
+  resolverApoiadores,
   resolverEvento,
   resolverEventos,
   resolverHome,
@@ -40,7 +41,7 @@ export const routes: Routes = [
       {
         path: 'eventos/:slug',
         title: tituloDoEvento,
-        resolve: { evento: resolverEvento },
+        resolve: { evento: resolverEvento, apoiadores: resolverApoiadores },
         loadComponent: () => import('./features/eventos/pagina-evento').then((m) => m.PaginaEvento),
       },
       {

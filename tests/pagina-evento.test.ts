@@ -1,9 +1,13 @@
 import { describe, expect, inject, it } from 'vitest';
 import { formatarData } from '../src/app/conteudo/eventos';
-import { MockEventosRepository } from '../src/app/conteudo/mock/mock-repositorios';
+import {
+  MockApoiadoresRepository,
+  MockEventosRepository,
+} from '../src/app/conteudo/mock/mock-repositorios';
 
 const baseUrl = inject('baseUrl');
 const eventos = await new MockEventosRepository().listar();
+const logosDeApoiadores = (await new MockApoiadoresRepository().listar()).map((a) => a.logo);
 const pagina = async (slug: string) => (await fetch(`${baseUrl}/eventos/${slug}`)).text();
 
 /** Valor de uma meta tag do <head> (property ou name). */
@@ -72,7 +76,7 @@ describe('página do evento', () => {
       const inicio = html.indexOf('<main class="evento"');
       const principal = html.slice(inicio, html.indexOf('</main>', inicio));
       const imagens = [...principal.matchAll(/<img[^>]*\ssrc="([^"]+)"/g)].map((m) => m[1]);
-      const permitidas = [e.capa, 'img/componentes/seta-diagonal-bege.svg'];
+      const permitidas = [e.capa, 'img/componentes/seta-diagonal-bege.svg', ...logosDeApoiadores];
       expect(
         imagens.filter((src) => !permitidas.includes(src)),
         e.slug,

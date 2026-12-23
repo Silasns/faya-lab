@@ -1,0 +1,34 @@
+[
+  {
+    "nome": "Apoiador de exemplo 1",
+    "logo": "img/apoiadores/exemplo-01.svg",
+    "link": "https://www.exemplo.com.br/apoiador-1",
+    "ordem": 1,
+    "eventos": ["corrida-da-orla", "trail-do-vale", "meia-maratona-da-cidade"],
+    "apareceNaHome": true
+  },
+  {
+    "nome": "Apoiador de exemplo 2",
+    "logo": "img/apoiadores/exemplo-02.svg",
+    "link": "https://www.exemplo.com.br/apoiador-2",
+    "ordem": 2,
+    "eventos": ["corrida-da-orla", "torneio-beach-tennis", "open-de-beach-tennis"],
+    "apareceNaHome": true
+  },
+  {
+    "nome": "Apoiador de exemplo 3",
+    "logo": "img/apoiadores/exemplo-03.svg",
+    "link": "",
+    "ordem": 3,
+    "eventos": ["corrida-da-orla", "trail-do-vale", "pedal-da-primavera"],
+    "apareceNaHome": false
+  },
+  {
+    "nome": "Apoiador de exemplo 4",
+    "logo": "img/apoiadores/exemplo-04.svg",
+    "link": "https://www.exemplo.com.br/apoiador-4",
+    "ordem": 4,
+    "eventos": ["pedal-da-primavera"],
+    "apareceNaHome": false
+  }
+]

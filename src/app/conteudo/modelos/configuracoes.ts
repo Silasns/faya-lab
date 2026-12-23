@@ -91,6 +91,8 @@ export interface FeatureToggles {
 export interface TextosGerais {
   direitosReservados: string;
   carrossel: { anterior: string; proximo: string };
+  /** Rótulo da faixa de logos dos apoiadores. */
+  apoiadores: { titulo: string };
   eventos: TextosEventos;
   evento: TextosEvento;
   sobre: TextosPaginaSimples;

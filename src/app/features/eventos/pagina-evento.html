@@ -29,6 +29,11 @@
         <p class="evento__em-breve">{{ t.fotosEmBreve }}</p>
       }
 
+      <app-faixa-apoiadores
+        [apoiadores]="faixa()"
+        [titulo]="configuracoes().textos.apoiadores.titulo"
+      />
+
       <p class="evento__texto">{{ e.textoCurto }}</p>
     </div>
   </article>

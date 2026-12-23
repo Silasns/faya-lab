@@ -24,6 +24,9 @@
   },
   "textos": {
     "direitosReservados": "Todos os direitos reservados.",
+    "apoiadores": {
+      "titulo": "Apoio"
+    },
     "carrossel": {
       "anterior": "Mostrar os eventos anteriores",
       "proximo": "Mostrar os próximos eventos"

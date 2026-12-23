@@ -40,8 +40,8 @@ O mesmo arquivo do Figma traz, na página Graphic Assets, o repertório visual d
 
 Pastas em `public/img`:
 
-- `grafismos/`: contorno e massa, um arquivo por cor.
-- `personagens/`: ilustrações coloridas (`personagem-NN-colorido.svg`). O personagem 04 (preenchimento sólido) ainda não foi exportado: o export está quebrado no Figma. O 03 pesa cerca de 2,9 MB: avalie antes de usar na página.
+- `grafismos/`: contornos 01 a 06 e massas 01 a 05, um arquivo por cor (todos os que o Figma traz).
+- `personagens/`: ilustrações coloridas (`personagem-NN-colorido.svg`). O personagem 04 (preenchimento sólido) ainda não existe no Figma: a página só traz o aviso de problema de exportação, sem desenho. Peça o arquivo à Mundana. O 03 pesa cerca de 2,9 MB: avalie antes de usar na página.
 - `icones/`: câmera, filmadora, tênis e claquete.
 - `logo/`: logo horizontal em preto (`logo-horizontal-preto.svg`) e em claro (`logo-horizontal-claro.svg`). As versões compactas existem no Figma, mas ainda não foram exportadas.
 - `favicon.svg` e `favicon.ico` (em `public`) vêm do logo horizontal preto sobre o Bege Base.

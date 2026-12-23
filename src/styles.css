@@ -74,6 +74,16 @@ section {
   scroll-margin-top: 4rem;
 }
 
+/* Páginas simples (eventos, erro): conteúdo na altura da tela */
+.pagina {
+  display: grid;
+  justify-items: start;
+  align-content: center;
+  gap: 1.5rem;
+  min-height: 100vh;
+  padding: 5rem 5vw;
+}
+
 /* Botão inclinado da marca */
 .btn {
   display: inline-block;

@@ -50,11 +50,12 @@ describe('seta do botão', () => {
 });
 
 describe('botão inclinado', () => {
-  it('a home usa as três versões do botão', async () => {
-    const html = await (await fetch(`${baseUrl}/`)).text();
-    expect(html).toMatch(/class="botao"/); // preto (hero)
-    expect(html).toMatch(/class="botao botao--claro"/); // faixa de contato
-    expect(html).toMatch(/class="[^"]*botao--vermelho"/); // botão de destaque do menu
+  it('as três versões do botão estão em uso no site', async () => {
+    const home = await (await fetch(`${baseUrl}/`)).text();
+    expect(home).toMatch(/class="botao botao--claro"/); // faixa de contato
+    expect(home).toMatch(/class="[^"]*botao--vermelho"/); // hero e botão de destaque do menu
+    const sobre = await (await fetch(`${baseUrl}/sobre`)).text();
+    expect(sobre).toMatch(/class="botao"/); // preto (voltar para a home)
   });
 
   it('o CSS tem hover, foco visível e respeita "reduzir movimento"', () => {

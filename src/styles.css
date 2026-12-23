@@ -448,47 +448,68 @@ section {
   text-decoration: none;
 }
 
-/* 1. Hero */
+/* 1. Hero: cerca de 70% da tela no celular e metade no computador. Se o texto não couber, cresce */
 .hero {
-  display: grid;
-  gap: 3rem;
-  align-items: center;
-  padding-top: 3rem;
-}
-.hero > div {
+  position: relative;
   display: grid;
   gap: 1.5rem;
+  align-items: center;
+  min-height: 70svh;
+  padding: 1.5rem 5vw 2rem;
+  overflow: hidden;
+}
+.hero__texto {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: start;
+  gap: 1.1rem;
   animation: subir 0.8s ease-out both;
 }
-.kicker {
-  color: var(--vermelho);
-  font-size: 0.85rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+.hero__texto h1 {
+  font-size: clamp(2.5rem, 10vw, 3.25rem);
+}
+.hero__texto p {
+  max-width: 34rem;
+  margin: 0;
+  font-size: 1.15rem;
+}
+.hero__arte {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+}
+.hero__foto {
+  width: auto;
+  max-width: 100%;
+  height: clamp(10rem, 24svh, 20rem);
+  aspect-ratio: 4 / 5;
+  border-radius: 1.5rem;
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+.hero__grafismo {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+}
+/* A massa tem bordas retas de propósito: ela encosta na borda de baixo do hero, atrás da foto */
+.hero__grafismo--massa {
+  bottom: 0;
+  left: 0;
+  width: 100%;
+}
+.hero__grafismo--contorno {
+  bottom: 10%;
+  left: -8%;
+  width: min(50vw, 22rem);
 }
 .ctas {
   display: flex;
   flex-wrap: wrap;
   gap: 1.5rem;
   align-items: center;
-}
-.numeros {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem 2rem;
-  padding: 0;
-  list-style: none;
-  font-size: 0.9rem;
-  line-height: 1.3;
-}
-.numeros strong {
-  display: block;
-  font: 700 clamp(1.5rem, 5vw, 2rem) var(--titulo);
-  white-space: nowrap;
-}
-.hero img {
-  border-radius: 1.5rem;
 }
 
 /* 2. Projetos */
@@ -792,7 +813,27 @@ blockquote p {
   }
   .hero {
     grid-template-columns: 1.2fr 1fr;
-    min-height: 100vh;
+    gap: 3rem;
+    min-height: 50svh;
+    padding-top: 2rem;
+  }
+  .hero__texto h1 {
+    font-size: clamp(3rem, 5.2vw, 5rem);
+  }
+  .hero__foto {
+    height: min(42svh, 26rem);
+  }
+  .hero__grafismo--massa {
+    left: auto;
+    right: 0;
+    width: min(48vw, 40rem);
+  }
+  .hero__grafismo--contorno {
+    top: 6%;
+    right: 3%;
+    bottom: auto;
+    left: auto;
+    width: min(30vw, 24rem);
   }
 }
 

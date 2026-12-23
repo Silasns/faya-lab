@@ -218,6 +218,7 @@ section {
   text-transform: uppercase;
 }
 .apoiadores__lista {
+  flex: none;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -229,6 +230,35 @@ section {
 .apoiadores__lista img {
   width: auto;
   height: 3rem;
+}
+/* Faixa da home: os logos correm devagar, em ciclo, e pausam no hover e no foco */
+.secao-faixa {
+  padding-block: 2.5rem;
+}
+/* A janela corta o que sai da faixa e desvanece as pontas; o título fica de fora dela */
+.apoiadores--rolando .apoiadores__janela {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+.apoiadores__trilho {
+  display: flex;
+}
+.apoiadores--rolando .apoiadores__trilho {
+  width: max-content;
+  animation: apoiadores-correr var(--duracao, 40s) linear infinite;
+}
+.apoiadores--rolando .apoiadores__lista {
+  flex-wrap: nowrap;
+  padding-right: 1.25rem;
+}
+.apoiadores--rolando:hover .apoiadores__trilho,
+.apoiadores--rolando:focus-within .apoiadores__trilho {
+  animation-play-state: paused;
+}
+@keyframes apoiadores-correr {
+  to {
+    transform: translateX(-50%);
+  }
 }
 .apoiadores__lista a {
   display: block;
@@ -921,6 +951,20 @@ section {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  /* A faixa de apoiadores fica parada: sem a cópia do ciclo, e os logos quebram de linha */
+  .apoiadores__copia {
+    display: none;
+  }
+  .apoiadores--rolando .apoiadores__janela {
+    overflow: visible;
+    mask-image: none;
+  }
+  .apoiadores--rolando .apoiadores__trilho {
+    width: auto;
+  }
+  .apoiadores--rolando .apoiadores__lista {
+    flex-wrap: wrap;
+  }
   html {
     scroll-behavior: auto;
   }

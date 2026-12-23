@@ -109,7 +109,18 @@
     </div>
   </section>
 
-  <!-- 5. Depoimentos: de atletas e de contratantes. Sem nenhum, a seção some -->
+  <!-- 5. Apoiadores: faixa de logos entre os projetos e os depoimentos. Sem apoiadores, some -->
+  @if (apoiadoresDaHome().length) {
+    <section id="apoiadores" class="secao-faixa">
+      <app-faixa-apoiadores
+        [apoiadores]="apoiadoresDaHome()"
+        [titulo]="cfg.textos.apoiadores.titulo"
+        [rolar]="rolarApoiadores()"
+      />
+    </section>
+  }
+
+  <!-- 6. Depoimentos: de atletas e de contratantes. Sem nenhum, a seção some -->
   @if (depoimentosDaHome().length) {
     <section id="depoimentos">
       <h2 appTituloPalavras>{{ c.depoimentos.titulo }}</h2>
@@ -133,7 +144,7 @@
     </section>
   }
 
-  <!-- 6. Faixa final: o contato por WhatsApp é o caminho principal -->
+  <!-- 7. Faixa final: o contato por WhatsApp é o caminho principal -->
   <section class="contato">
     <h2 appTituloPalavras>{{ c.faixaFinal.titulo }}</h2>
     <p>{{ c.faixaFinal.texto }}</p>

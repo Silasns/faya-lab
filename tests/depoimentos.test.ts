@@ -112,5 +112,11 @@ describe('home com e sem depoimentos', () => {
       expect(secao, texto).toContain(texto);
     }
     expect(secao).not.toContain('class="depoimento__foto"'); // sem foto cadastrada, sem imagem
+    // a faixa de apoiadores fica entre os projetos e os depoimentos
+    const ordem = ['id="projetos"', 'id="apoiadores"', 'id="depoimentos"'].map((t) =>
+      html.indexOf(t),
+    );
+    expect(ordem.every((p) => p > -1)).toBe(true);
+    expect(ordem).toEqual([...ordem].sort((a, b) => a - b));
   }, 240_000);
 });

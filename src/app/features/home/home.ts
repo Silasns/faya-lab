@@ -2,9 +2,11 @@ import { Component, computed, input, isDevMode } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { NgOptimizedImage } from '@angular/common';
 import { Configuracoes } from '../../conteudo/modelos/configuracoes';
+import { apoiadoresGerais, deveRolar } from '../../conteudo/apoiadores';
 import { depoimentosVisiveis, identificacao } from '../../conteudo/depoimentos';
 import { ultimosEventos } from '../../conteudo/eventos';
 import { destinoNoMenu } from '../../conteudo/menu';
+import { Apoiador } from '../../conteudo/modelos/apoiador';
 import { Depoimento } from '../../conteudo/modelos/depoimento';
 import { Evento } from '../../conteudo/modelos/evento';
 import { Menu } from '../../conteudo/modelos/menu';
@@ -14,6 +16,7 @@ import { Revelar } from '../../shared/ui/animacao/revelar';
 import { TituloPalavras } from '../../shared/ui/animacao/titulo-palavras';
 import { Botao } from '../../shared/ui/botao/botao';
 import { CardEvento } from '../../shared/ui/card-evento/card-evento';
+import { FaixaApoiadores } from '../../shared/ui/faixa-apoiadores/faixa-apoiadores';
 import { Carrossel } from '../../shared/ui/carrossel/carrossel';
 import { Grafismo } from '../../shared/ui/grafismo/grafismo';
 
@@ -28,6 +31,7 @@ import { Grafismo } from '../../shared/ui/grafismo/grafismo';
     Carrossel,
     CardEvento,
     Grafismo,
+    FaixaApoiadores,
   ],
   templateUrl: './home.html',
 })
@@ -39,9 +43,15 @@ export class Home {
   readonly conteudo = input.required<ConteudoHome>();
   readonly eventos = input.required<Evento[]>();
   readonly depoimentos = input.required<Depoimento[]>();
+  readonly apoiadores = input.required<Apoiador[]>();
 
   /** Os 5 eventos mais recentes. Sem nenhum evento, a seção some. */
   protected readonly ultimos = computed(() => ultimosEventos(this.eventos()));
+  /** Os apoiadores gerais da FAYA. Sem nenhum, a faixa some. */
+  protected readonly apoiadoresDaHome = computed(() => apoiadoresGerais(this.apoiadores()));
+  /** Poucos logos ficam parados; com logos suficientes a faixa corre devagar. */
+  protected readonly rolarApoiadores = computed(() => deveRolar(this.apoiadoresDaHome().length));
+
   /** Depoimentos de exemplo só aparecem no desenvolvimento; sem nenhum, a seção some. */
   protected readonly depoimentosDaHome = computed(() =>
     depoimentosVisiveis(this.depoimentos(), isDevMode()),

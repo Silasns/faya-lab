@@ -29,3 +29,10 @@ export function apoiadoresParaEvento(
   if (proprios.length) return proprios;
   return mostrarGeraisNoEvento ? apoiadoresGerais(apoiadores) : [];
 }
+
+/** A partir de quantos logos a faixa da home corre sozinha. Com menos, os logos ficam parados. */
+export const LOGOS_PARA_ROLAR = 5;
+
+export function deveRolar(quantidade: number): boolean {
+  return quantidade >= LOGOS_PARA_ROLAR;
+}

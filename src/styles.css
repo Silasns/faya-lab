@@ -206,6 +206,39 @@ section {
   font-size: 1.1rem;
 }
 
+/* Faixa de logos dos apoiadores (página do evento e home) */
+.apoiadores {
+  display: grid;
+  gap: 0.5rem;
+}
+.apoiadores__titulo {
+  margin: 0;
+  font: 700 0.8rem var(--titulo);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.apoiadores__lista {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.apoiadores__lista img {
+  width: auto;
+  height: 3rem;
+}
+.apoiadores__lista a {
+  display: block;
+  border-radius: 0.5rem;
+}
+.apoiadores__lista a:focus-visible {
+  outline: 3px solid var(--azul-faya);
+  outline-offset: 3px;
+}
+
 /* Páginas simples (Sobre, Projetos, erro): conteúdo na altura da tela */
 .pagina {
   display: grid;

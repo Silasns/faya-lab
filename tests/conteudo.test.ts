@@ -1,11 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { provideConteudo } from '../src/app/conteudo/conteudo.providers';
 import {
+  MockApoiadoresRepository,
   MockConfiguracoesRepository,
   MockEventosRepository,
   MockHomeRepository,
   MockMenuRepository,
 } from '../src/app/conteudo/mock/mock-repositorios';
+import { ApoiadoresRepository } from '../src/app/conteudo/repositorios/apoiadores.repository';
 import { ConfiguracoesRepository } from '../src/app/conteudo/repositorios/configuracoes.repository';
 import { EventosRepository } from '../src/app/conteudo/repositorios/eventos.repository';
 import { HomeRepository } from '../src/app/conteudo/repositorios/home.repository';
@@ -95,6 +97,7 @@ describe('conteúdo (mock)', () => {
       [MenuRepository, MockMenuRepository],
       [HomeRepository, MockHomeRepository],
       [EventosRepository, MockEventosRepository],
+      [ApoiadoresRepository, MockApoiadoresRepository],
     ]);
     expect(providers).toHaveLength(esperado.size);
     for (const { provide, useFactory } of providers) {

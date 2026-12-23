@@ -43,7 +43,8 @@ Pastas em `public/img`:
 - `grafismos/`: contornos 01 a 06 e massas 01 a 05, um arquivo por cor (todos os que o Figma traz).
 - `personagens/`: ilustrações coloridas (`personagem-NN-colorido.svg`). O personagem 04 (preenchimento sólido) ainda não existe no Figma: a página só traz o aviso de problema de exportação, sem desenho. Peça o arquivo à Mundana. O 03 pesa cerca de 2,9 MB: avalie antes de usar na página.
 - `icones/`: câmera, filmadora, tênis e claquete.
-- `logo/`: logo horizontal em preto (`logo-horizontal-preto.svg`) e em claro (`logo-horizontal-claro.svg`). As versões compactas existem no Figma, mas ainda não foram exportadas.
+- `logo/`: logos horizontal e compacto, cada um em preto (`-preto`) e em claro (`-claro`).
+- `componentes/`: os 6 componentes digitais do Figma em SVG (2 CTAs, 3 setas de navegação e o botão de contato). Nos botões o texto vem como curvas, então servem de referência visual: construa os botões em Angular, com texto real e acessível.
 - `favicon.svg` e `favicon.ico` (em `public`) vêm do logo horizontal preto sobre o Bege Base.
 
 Componentes digitais do Figma (página 03 — Digital Components), para a história "Peças visuais da marca". O Figma mostra uma variação de cada, sem estados (hover, foco, desabilitado); defina-os no projeto:
@@ -52,7 +53,7 @@ Componentes digitais do Figma (página 03 — Digital Components), para a histó
 - **Navegação:** seta para a esquerda em círculo só com contorno, seta para a direita em círculo preenchido de preto (servem de controle de carrossel) e seta diagonal ↗ dentro de um paralelogramo com contorno.
 - **Botão de contato "Entre em contato":** botão vermelho inclinado com ícone de balão de conversa.
 - Não há cards nem etiquetas no Figma.
-- Os textos dos botões no Figma usam uma fonte que parece fora da trinca Anton/Outfit/Manrope, e o vermelho dos botões pode não ser exatamente o Vermelho Endorfina. Confirmar com o Silas antes de copiar.
+- Os textos dos botões no Figma usam uma fonte que parece fora da trinca Anton/Outfit/Manrope. O vermelho de "Ver galerias" é diferente do vermelho de "Entre em contato", e o primeiro não parece ser o Vermelho Endorfina. Confirmar com o Silas antes de copiar.
 
 Regras:
 

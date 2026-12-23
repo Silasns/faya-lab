@@ -35,6 +35,16 @@ export const routes: Routes = [
         resolve: { eventos: resolverEventos },
         loadComponent: () => import('./features/eventos/eventos').then((m) => m.Eventos),
       },
+      {
+        path: 'sobre',
+        title: 'FAYA LAB · Sobre',
+        loadComponent: () => import('./features/sobre/sobre').then((m) => m.Sobre),
+      },
+      {
+        path: 'projetos',
+        title: 'FAYA LAB · Projetos',
+        loadComponent: () => import('./features/projetos/projetos').then((m) => m.Projetos),
+      },
       // `/404` sai do build como HTML pronto: é a página de erro que a hospedagem estática serve
       // quando o endereço não existe. A rota `**` cobre os endereços errados dentro do navegador.
       { path: '404', ...naoEncontrada },

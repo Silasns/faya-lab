@@ -40,6 +40,13 @@ export interface LinkLegal {
   url: string;
 }
 
+/** Textos de uma página que ainda é só uma casca. */
+export interface TextosPaginaSimples {
+  titulo: string;
+  texto: string;
+  voltar: string;
+}
+
 /** Cada toggle tem um valor padrão. Como o site é estático, mudar um toggle gera uma build nova. */
 export interface FeatureToggles {
   /** Mostra os apoiadores gerais no evento que não tem os próprios. */
@@ -48,6 +55,8 @@ export interface FeatureToggles {
 
 export interface TextosGerais {
   direitosReservados: string;
-  eventos: { titulo: string; texto: string; voltar: string };
+  eventos: TextosPaginaSimples;
+  sobre: TextosPaginaSimples;
+  projetos: TextosPaginaSimples;
   naoEncontrada: { titulo: string; texto: string; irParaHome: string; verEventos: string };
 }

@@ -26,6 +26,16 @@
       "texto": "Em breve você encontra aqui as fotos dos eventos da FAYA LAB.",
       "voltar": "Voltar para a home"
     },
+    "sobre": {
+      "titulo": "Sobre a FAYA LAB",
+      "texto": "Em breve você conhece melhor a FAYA LAB por aqui.",
+      "voltar": "Voltar para a home"
+    },
+    "projetos": {
+      "titulo": "Projetos",
+      "texto": "Em breve você vê aqui os melhores trabalhos da FAYA LAB.",
+      "voltar": "Voltar para a home"
+    },
     "naoEncontrada": {
       "titulo": "Página não encontrada",
       "texto": "O endereço que você abriu não existe ou mudou de lugar.",

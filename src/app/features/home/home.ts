@@ -1,18 +1,37 @@
-import { Component, DestroyRef, afterNextRender, inject, signal } from '@angular/core';
+import {
+  Component,
+  DestroyRef,
+  afterNextRender,
+  computed,
+  inject,
+  input,
+  signal,
+} from '@angular/core';
 import { NgOptimizedImage } from '@angular/common';
+import { RouterLink } from '@angular/router';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
-import site from '../../content.json';
+import { Configuracoes } from '../../conteudo/modelos/configuracoes';
+import { ConteudoHome } from '../../conteudo/modelos/home';
+import { Menu } from '../../conteudo/modelos/menu';
+import { urlWhatsapp } from '../../conteudo/whatsapp';
 
 @Component({
   selector: 'app-home',
-  imports: [NgOptimizedImage],
+  imports: [NgOptimizedImage, RouterLink],
   templateUrl: './home.html',
 })
 export class Home {
-  protected readonly site = site;
-  protected readonly whatsapp = `https://wa.me/${site.contato.whatsapp}?text=${encodeURIComponent(site.contato.mensagem)}`;
+  // Vêm da rota (ver `resolve` em app.routes.ts): a tela não sabe de onde o conteúdo vem.
+  readonly configuracoes = input.required<Configuracoes>();
+  readonly menu = input.required<Menu>();
+  readonly conteudo = input.required<ConteudoHome>();
+
+  protected readonly whatsapp = computed(() => urlWhatsapp(this.configuracoes().contato));
+  protected readonly itensMenu = computed(() => this.menu().itens.filter((item) => item.visivel));
+  protected readonly redes = computed(() => this.configuracoes().redes.filter((r) => r.url));
+  protected readonly ano = new Date().getFullYear();
   protected readonly mostrarBarra = signal(false);
 
   constructor() {

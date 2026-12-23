@@ -1,0 +1,78 @@
+{
+  "selo": "Em Construção",
+  "hero": {
+    "kicker": "Laboratório de foto e vídeo",
+    "titulo": "O movimento merece ser contado.",
+    "subtitulo": "Fotografia, audiovisual e cobertura para eventos esportivos e marcas que vivem o movimento.",
+    "botaoOrcamento": "Orçar meu evento",
+    "linkFoto": "Correu com a gente? Encontre sua foto ↗"
+  },
+  "numeros": [
+    { "valor": "+XX", "rotulo": "eventos cobertos" },
+    { "valor": "+XX mil", "rotulo": "fotos entregues" },
+    { "valor": "XX", "rotulo": "marcas atendidas" }
+  ],
+  "projetos": {
+    "titulo": "Histórias em movimento.",
+    "itens": [
+      {
+        "titulo": "Trail Run",
+        "tipo": "Cobertura de evento",
+        "capa": "img/trail-run.jpg",
+        "video": "video/trail-run.mp4"
+      },
+      { "titulo": "Judô", "tipo": "Série editorial", "capa": "img/judo.jpg", "video": "" },
+      {
+        "titulo": "Beach Tennis",
+        "tipo": "Conteúdo de marca",
+        "capa": "img/beach-tennis.jpg",
+        "video": ""
+      },
+      {
+        "titulo": "Corrida de Rua",
+        "tipo": "Minidoc",
+        "capa": "img/corrida-de-rua.jpg",
+        "video": ""
+      }
+    ]
+  },
+  "servicos": {
+    "titulo": "Nossos serviços.",
+    "itens": [
+      { "nome": "Fotografia", "descricao": "Coberturas, ensaios e registros editoriais." },
+      { "nome": "Audiovisual", "descricao": "Vídeos, minidocs e conteúdo de marca." },
+      {
+        "nome": "Cobertura de eventos",
+        "descricao": "Registro completo de corridas, treinos e experiências esportivas."
+      },
+      {
+        "nome": "Direção criativa",
+        "descricao": "Conceito, roteiro e produção para marcas, projetos e eventos."
+      }
+    ]
+  },
+  "depoimentos": {
+    "titulo": "Quem já contou com a FAYA.",
+    "itens": [
+      {
+        "texto": "Depoimento curto de um cliente sobre o trabalho da FAYA.",
+        "nome": "Nome do cliente",
+        "cargo": "Cargo, empresa"
+      },
+      {
+        "texto": "Outro depoimento curto, de preferência com um resultado concreto.",
+        "nome": "Nome do cliente",
+        "cargo": "Cargo, empresa"
+      }
+    ]
+  },
+  "contato": {
+    "titulo": "Tem uma história para contar?",
+    "texto": "Conte sobre o seu evento ou projeto. A gente responde pelo WhatsApp.",
+    "botao": "Falar com a FAYA"
+  },
+  "barraCelular": {
+    "foto": "Minhas fotos",
+    "orcamento": "Orçar meu evento"
+  }
+}

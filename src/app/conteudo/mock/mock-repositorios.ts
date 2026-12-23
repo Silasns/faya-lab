@@ -1,0 +1,38 @@
+import { Configuracoes } from '../modelos/configuracoes';
+import { Evento } from '../modelos/evento';
+import { ConteudoHome } from '../modelos/home';
+import { Menu } from '../modelos/menu';
+import { ConfiguracoesRepository } from '../repositorios/configuracoes.repository';
+import { EventosRepository } from '../repositorios/eventos.repository';
+import { HomeRepository } from '../repositorios/home.repository';
+import { MenuRepository } from '../repositorios/menu.repository';
+
+// Adaptadores de mock: leem os JSON de `dados/`. Cada JSON vira um pedaço carregado sob demanda.
+
+export class MockConfiguracoesRepository extends ConfiguracoesRepository {
+  override async obter(): Promise<Configuracoes> {
+    return (await import('./dados/configuracoes.json')).default as Configuracoes;
+  }
+}
+
+export class MockMenuRepository extends MenuRepository {
+  override async obter(): Promise<Menu> {
+    return (await import('./dados/menu.json')).default as Menu;
+  }
+}
+
+export class MockHomeRepository extends HomeRepository {
+  override async obter(): Promise<ConteudoHome> {
+    return (await import('./dados/home.json')).default as ConteudoHome;
+  }
+}
+
+export class MockEventosRepository extends EventosRepository {
+  override async listar(): Promise<Evento[]> {
+    return (await import('./dados/eventos.json')).default as Evento[];
+  }
+
+  override async buscarPorSlug(slug: string): Promise<Evento | undefined> {
+    return (await this.listar()).find((evento) => evento.slug === slug);
+  }
+}

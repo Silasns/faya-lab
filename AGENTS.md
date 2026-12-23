@@ -18,7 +18,7 @@ O objetivo do site é apresentar o trabalho da FAYA e levar o visitante a entrar
 - **Visual em primeiro lugar.** Fotos e vídeos são o centro da página; o texto é curto e direto.
 - **Movimento com moderação.** Animações reforçam a ideia de "movimento", mas respeitam a preferência do usuário por reduzir movimento.
 - **Mobile primeiro.** A maior parte do tráfego vem do celular; o contato precisa estar sempre ao alcance.
-- **Conteúdo separado do código.** Textos, links e dados editáveis ficam centralizados em um arquivo de conteúdo, para que possam ser alterados sem mexer na estrutura da página.
+- **Conteúdo separado do código.** Textos, links e dados editáveis ficam em `src/app/conteudo` (tipos, repositories e os JSON do mock), para que possam ser alterados sem mexer na estrutura da página. As telas recebem o conteúdo da rota e nunca guardam texto editável no HTML.
 - **Leve.** Evitar dependências desnecessárias e carregar mídia pesada só quando for preciso.
 
 ## Identidade visual

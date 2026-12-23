@@ -1,0 +1,34 @@
+{
+  "itens": [
+    { "rotulo": "Sobre", "tipo": "rota", "destino": "/sobre", "destaque": false, "visivel": false },
+    {
+      "rotulo": "Serviços",
+      "tipo": "secao",
+      "destino": "servicos",
+      "destaque": false,
+      "visivel": true
+    },
+    {
+      "rotulo": "Portfólio",
+      "tipo": "rota",
+      "destino": "/portfolio",
+      "destaque": false,
+      "visivel": false
+    },
+    {
+      "rotulo": "Eventos",
+      "tipo": "rota",
+      "destino": "/eventos",
+      "destaque": false,
+      "visivel": true
+    },
+    { "rotulo": "Contato", "tipo": "whatsapp", "destino": "", "destaque": false, "visivel": true },
+    {
+      "rotulo": "Encontre sua foto aqui",
+      "tipo": "rota",
+      "destino": "/eventos",
+      "destaque": true,
+      "visivel": true
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+export interface Menu {
+  itens: ItemMenu[];
+}
+
+/**
+ * - `rota`: página do site (destino `/eventos`).
+ * - `secao`: seção da home (destino é o id da seção, como `servicos`).
+ * - `whatsapp`: abre o WhatsApp com a mensagem pronta (sem destino).
+ */
+export type TipoDestino = 'rota' | 'secao' | 'whatsapp';
+
+export interface ItemMenu {
+  rotulo: string;
+  tipo: TipoDestino;
+  destino: string;
+  /** Item em forma de botão. */
+  destaque: boolean;
+  /** Item oculto não aparece (por exemplo, até a página existir). */
+  visivel: boolean;
+}

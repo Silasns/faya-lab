@@ -57,7 +57,31 @@
     </section>
   }
 
-  <!-- 3. Projetos: no computador, o vídeo toca ao passar o mouse -->
+  <!-- 3. Serviços: a linha inteira abre o WhatsApp com a mensagem daquele serviço -->
+  <section id="servicos">
+    <h2 appTituloPalavras>{{ c.servicos.titulo }}</h2>
+    <ul class="servicos">
+      @for (s of c.servicos.itens; track s.nome) {
+        <li appRevelar>
+          <a class="servico" [href]="linkServico(s.mensagem)" target="_blank" rel="noopener">
+            <img class="servico__icone" [src]="s.icone" alt="" aria-hidden="true" />
+            <div class="servico__texto">
+              <h3>{{ s.nome }}</h3>
+              <span>{{ s.descricao }}</span>
+            </div>
+            <img
+              class="servico__seta"
+              src="img/componentes/seta-diagonal-preto.svg"
+              alt=""
+              aria-hidden="true"
+            />
+          </a>
+        </li>
+      }
+    </ul>
+  </section>
+
+  <!-- 4. Projetos: no computador, o vídeo toca ao passar o mouse -->
   <section id="projetos">
     <h2 appTituloPalavras>{{ c.projetos.titulo }}</h2>
     <div class="projetos">
@@ -83,19 +107,6 @@
         </article>
       }
     </div>
-  </section>
-
-  <!-- 4. Serviços -->
-  <section id="servicos">
-    <h2 appTituloPalavras>{{ c.servicos.titulo }}</h2>
-    <ul class="servicos">
-      @for (s of c.servicos.itens; track s.nome) {
-        <li appRevelar>
-          <h3>{{ s.nome }}</h3>
-          <p>{{ s.descricao }}</p>
-        </li>
-      }
-    </ul>
   </section>
 
   <!-- 5. Depoimentos -->

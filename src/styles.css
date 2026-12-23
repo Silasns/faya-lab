@@ -349,6 +349,84 @@ section {
   opacity: 1;
 }
 
+/* Carrossel: rolagem horizontal com encaixe (celular arrasta; computador tem setas e barra) */
+.carrossel__faixa {
+  display: flex;
+  gap: 1.25rem;
+  margin-inline: -5vw;
+  padding: 0 5vw 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 5vw;
+  scrollbar-width: none;
+}
+.carrossel__faixa::-webkit-scrollbar {
+  display: none;
+}
+.carrossel__faixa > * {
+  flex: 0 0 auto;
+  width: min(72vw, 18rem);
+  scroll-snap-align: start;
+}
+.carrossel__controles {
+  display: none;
+}
+
+/* Card de evento (carrossel da home e lista de eventos) */
+.card-evento {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+.card-evento__capa {
+  overflow: hidden;
+  margin-bottom: 0.8rem;
+  border-radius: 1rem;
+}
+.card-evento__capa img {
+  transition: transform 0.3s;
+}
+.card-evento:hover .card-evento__capa img {
+  transform: scale(1.04);
+}
+.card-evento h3 {
+  margin-bottom: 0.25rem;
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+.card-evento p {
+  margin: 0;
+  font-size: 0.95rem;
+}
+.card-evento:focus-visible {
+  outline: 3px solid var(--azul-faya);
+  outline-offset: 4px;
+  border-radius: 1rem;
+}
+/* Último slide: leva a todos os eventos */
+.card-evento--mais {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  gap: 1rem;
+  aspect-ratio: 4 / 5;
+  border-radius: 1rem;
+  background: var(--preto-grafite);
+  color: var(--bege-base);
+  font: 400 clamp(1.8rem, 5vw, 2.4rem) / 1 var(--fonte-display);
+  text-transform: uppercase;
+  transition: background-color 0.2s;
+}
+.card-evento--mais img {
+  width: 2.25rem;
+  height: 2.25rem;
+}
+.card-evento--mais:hover {
+  background: var(--vermelho-endorfina);
+}
+
 /* 3. Serviços */
 .servicos {
   display: grid;
@@ -459,6 +537,50 @@ blockquote p {
 
 /* Computador: links no topo e sem hambúrguer nem barra de baixo */
 @media (min-width: 768px) {
+  .carrossel__faixa > * {
+    width: 20rem;
+  }
+  .carrossel__controles {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+  .carrossel__barra {
+    position: relative;
+    flex: 1;
+    height: 0.25rem;
+    border-radius: 0.25rem;
+    background: rgb(13 13 13 / 15%);
+  }
+  .carrossel__barra span {
+    position: absolute;
+    inset-block: 0;
+    border-radius: 0.25rem;
+    background: var(--preto-grafite);
+    transition: left 0.15s;
+  }
+  .carrossel__seta {
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+  .carrossel__seta img {
+    width: 100%;
+    height: 100%;
+  }
+  .carrossel__seta:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+  .carrossel__seta:focus-visible {
+    outline: 3px solid var(--azul-faya);
+    outline-offset: 3px;
+    border-radius: 50%;
+  }
   .topo__lista {
     display: block;
   }

@@ -7,6 +7,11 @@
     "botaoOrcamento": "Orçar meu evento",
     "linkFoto": "Correu com a gente? Encontre sua foto ↗"
   },
+  "ultimosEventos": {
+    "titulo": "Últimos eventos.",
+    "rotulo": "Últimos eventos",
+    "verMais": "Ver mais"
+  },
   "numeros": [
     { "valor": "+XX", "rotulo": "eventos cobertos" },
     { "valor": "+XX mil", "rotulo": "fotos entregues" },

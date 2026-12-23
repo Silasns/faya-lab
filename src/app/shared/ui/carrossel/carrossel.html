@@ -1,0 +1,32 @@
+<div class="carrossel" role="region" aria-roledescription="carrossel" [attr.aria-label]="rotulo()">
+  <div #faixa class="carrossel__faixa" (scroll)="atualizar()">
+    <ng-content />
+  </div>
+
+  <div class="carrossel__controles">
+    <div class="carrossel__barra" aria-hidden="true">
+      <span
+        [style.width.%]="tamanhoBarra() * 100"
+        [style.left.%]="posicaoBarra() * (1 - tamanhoBarra()) * 100"
+      ></span>
+    </div>
+    <button
+      type="button"
+      class="carrossel__seta"
+      [disabled]="noInicio()"
+      [attr.aria-label]="textos().anterior"
+      (click)="rolar(-1)"
+    >
+      <img src="img/componentes/nav-esquerda.svg" alt="" aria-hidden="true" />
+    </button>
+    <button
+      type="button"
+      class="carrossel__seta"
+      [disabled]="noFim()"
+      [attr.aria-label]="textos().proximo"
+      (click)="rolar(1)"
+    >
+      <img src="img/componentes/nav-direita.svg" alt="" aria-hidden="true" />
+    </button>
+  </div>
+</div>

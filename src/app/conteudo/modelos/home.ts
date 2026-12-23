@@ -3,6 +3,7 @@ export interface ConteudoHome {
   /** Selo temporário "Em Construção"; sai junto com a página de acompanhamento (história 6.8). */
   selo: string;
   hero: Hero;
+  ultimosEventos: UltimosEventos;
   numeros: Numero[];
   projetos: Secao<Projeto>;
   servicos: Secao<Servico>;
@@ -16,6 +17,14 @@ export interface Hero {
   subtitulo: string;
   botaoOrcamento: string;
   linkFoto: string;
+}
+
+export interface UltimosEventos {
+  titulo: string;
+  /** Nome do carrossel para leitores de tela. */
+  rotulo: string;
+  /** Texto do card final, que leva a todos os eventos. */
+  verMais: string;
 }
 
 export interface Numero {

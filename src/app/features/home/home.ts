@@ -1,15 +1,20 @@
 import { Component, computed, input } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { NgOptimizedImage } from '@angular/common';
 import { Configuracoes } from '../../conteudo/modelos/configuracoes';
+import { ultimosEventos } from '../../conteudo/eventos';
+import { Evento } from '../../conteudo/modelos/evento';
 import { ConteudoHome } from '../../conteudo/modelos/home';
 import { urlWhatsapp } from '../../conteudo/whatsapp';
 import { Revelar } from '../../shared/ui/animacao/revelar';
 import { TituloPalavras } from '../../shared/ui/animacao/titulo-palavras';
 import { Botao } from '../../shared/ui/botao/botao';
+import { CardEvento } from '../../shared/ui/card-evento/card-evento';
+import { Carrossel } from '../../shared/ui/carrossel/carrossel';
 
 @Component({
   selector: 'app-home',
-  imports: [NgOptimizedImage, Botao, TituloPalavras, Revelar],
+  imports: [NgOptimizedImage, RouterLink, Botao, TituloPalavras, Revelar, Carrossel, CardEvento],
   templateUrl: './home.html',
 })
 export class Home {
@@ -17,6 +22,9 @@ export class Home {
   // `configuracoes` chega do layout, que também carrega o menu.
   readonly configuracoes = input.required<Configuracoes>();
   readonly conteudo = input.required<ConteudoHome>();
+  readonly eventos = input.required<Evento[]>();
 
+  /** Os 5 eventos mais recentes. Sem nenhum evento, a seção some. */
+  protected readonly ultimos = computed(() => ultimosEventos(this.eventos()));
   protected readonly whatsapp = computed(() => urlWhatsapp(this.configuracoes().contato));
 }

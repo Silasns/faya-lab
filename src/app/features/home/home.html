@@ -27,7 +27,23 @@
     <img ngSrc="img/hero.jpg" width="1200" height="1500" priority [alt]="c.hero.titulo" />
   </section>
 
-  <!-- 2. Projetos: no computador, o vídeo toca ao passar o mouse -->
+  <!-- 2. Últimos eventos: o atleta acha a prova dele logo depois do hero -->
+  @if (ultimos().length) {
+    <section id="ultimos-eventos">
+      <h2 appTituloPalavras>{{ c.ultimosEventos.titulo }}</h2>
+      <app-carrossel [rotulo]="c.ultimosEventos.rotulo" [textos]="cfg.textos.carrossel">
+        @for (evento of ultimos(); track evento.slug) {
+          <app-card-evento [evento]="evento" />
+        }
+        <a class="card-evento card-evento--mais" routerLink="/eventos">
+          <span>{{ c.ultimosEventos.verMais }}</span>
+          <img src="img/componentes/seta-diagonal-bege.svg" alt="" aria-hidden="true" />
+        </a>
+      </app-carrossel>
+    </section>
+  }
+
+  <!-- 3. Projetos: no computador, o vídeo toca ao passar o mouse -->
   <section id="projetos">
     <h2 appTituloPalavras>{{ c.projetos.titulo }}</h2>
     <div class="projetos">
@@ -55,7 +71,7 @@
     </div>
   </section>
 
-  <!-- 3. Serviços -->
+  <!-- 4. Serviços -->
   <section id="servicos">
     <h2 appTituloPalavras>{{ c.servicos.titulo }}</h2>
     <ul class="servicos">
@@ -68,7 +84,7 @@
     </ul>
   </section>
 
-  <!-- 4. Depoimentos -->
+  <!-- 5. Depoimentos -->
   <section>
     <h2 appTituloPalavras>{{ c.depoimentos.titulo }}</h2>
     <div class="depoimentos">
@@ -81,7 +97,7 @@
     </div>
   </section>
 
-  <!-- 5. Contato -->
+  <!-- 6. Contato -->
   <section class="contato">
     <h2 appTituloPalavras>{{ c.contato.titulo }}</h2>
     <p>{{ c.contato.texto }}</p>

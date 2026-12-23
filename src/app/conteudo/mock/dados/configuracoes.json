@@ -21,6 +21,10 @@
   },
   "textos": {
     "direitosReservados": "Todos os direitos reservados.",
+    "carrossel": {
+      "anterior": "Mostrar os eventos anteriores",
+      "proximo": "Mostrar os próximos eventos"
+    },
     "eventos": {
       "titulo": "Eventos realizados",
       "texto": "Em breve você encontra aqui as fotos dos eventos da FAYA LAB.",

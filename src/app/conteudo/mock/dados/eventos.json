@@ -1,1 +1,90 @@
-[]
+[
+  {
+    "nome": "Corrida da Orla (exemplo)",
+    "slug": "corrida-da-orla",
+    "data": "2026-12-06",
+    "cidade": "Salvador",
+    "estado": "BA",
+    "modalidade": "Corrida de rua",
+    "textoCurto": "Uma manhã de corrida na orla de Salvador, com largada coletiva e chegada na praia. Encontre aqui as fotos do seu percurso.",
+    "capa": "img/corrida-de-rua.jpg",
+    "linkFotop": "https://www.fotop.com.br"
+  },
+  {
+    "nome": "Trail do Vale (exemplo)",
+    "slug": "trail-do-vale",
+    "data": "2026-11-22",
+    "cidade": "Feira de Santana",
+    "estado": "BA",
+    "modalidade": "Trail run",
+    "textoCurto": "Corrida em trilha, com subidas, pedras e muita lama. A FAYA LAB registrou a largada, os trechos mais duros e a chegada.",
+    "capa": "img/trail-run.jpg",
+    "linkFotop": "https://www.fotop.com.br"
+  },
+  {
+    "nome": "Torneio de Beach Tennis (exemplo)",
+    "slug": "torneio-beach-tennis",
+    "data": "2026-11-08",
+    "cidade": "Salvador",
+    "estado": "BA",
+    "modalidade": "Beach tennis",
+    "textoCurto": "Duplas de vários níveis na areia, em jogos o dia todo. Procure as fotos da sua dupla por quadra e horário.",
+    "capa": "img/beach-tennis.jpg",
+    "linkFotop": "https://www.fotop.com.br"
+  },
+  {
+    "nome": "Copa de Judô (exemplo)",
+    "slug": "copa-de-judo",
+    "data": "2026-10-18",
+    "cidade": "São Paulo",
+    "estado": "SP",
+    "modalidade": "Judô",
+    "textoCurto": "Campeonato com atletas de todas as faixas e categorias. As fotos deste evento ainda estão sendo organizadas.",
+    "capa": "img/judo.jpg",
+    "linkFotop": ""
+  },
+  {
+    "nome": "Meia Maratona da Cidade (exemplo)",
+    "slug": "meia-maratona-da-cidade",
+    "data": "2026-09-27",
+    "cidade": "São Paulo",
+    "estado": "SP",
+    "modalidade": "Corrida de rua",
+    "textoCurto": "Vinte e um quilômetros pelas ruas da cidade, com milhares de corredores. Veja suas fotos na largada, no meio do percurso e na chegada.",
+    "capa": "img/corrida-de-rua.jpg",
+    "linkFotop": "https://www.fotop.com.br"
+  },
+  {
+    "nome": "Pedal da Primavera (exemplo)",
+    "slug": "pedal-da-primavera",
+    "data": "2026-09-06",
+    "cidade": "Lauro de Freitas",
+    "estado": "BA",
+    "modalidade": "Ciclismo",
+    "textoCurto": "Passeio ciclístico em família pelas ruas da cidade. Encontre as fotos do grupo e dos pontos de apoio.",
+    "capa": "img/trail-run.jpg",
+    "linkFotop": "https://www.fotop.com.br"
+  },
+  {
+    "nome": "Open de Beach Tennis (exemplo)",
+    "slug": "open-de-beach-tennis",
+    "data": "2026-08-23",
+    "cidade": "São Paulo",
+    "estado": "SP",
+    "modalidade": "Beach tennis",
+    "textoCurto": "Torneio aberto com chaves por categoria, jogado em quadras de areia. As fotos mostram os melhores pontos de cada rodada.",
+    "capa": "img/beach-tennis.jpg",
+    "linkFotop": "https://www.fotop.com.br"
+  },
+  {
+    "nome": "Corrida Noturna (exemplo)",
+    "slug": "corrida-noturna",
+    "data": "2026-07-12",
+    "cidade": "Feira de Santana",
+    "estado": "BA",
+    "modalidade": "Corrida de rua",
+    "textoCurto": "Cinco quilômetros à noite, com percurso iluminado e clima de festa. Veja as fotos da largada e do pódio.",
+    "capa": "img/corrida-de-rua.jpg",
+    "linkFotop": "https://www.fotop.com.br"
+  }
+]

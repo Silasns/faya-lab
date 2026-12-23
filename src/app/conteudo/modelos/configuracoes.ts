@@ -1,11 +1,17 @@
 /** Configurações gerais do site: marca, contato, redes, links legais e feature toggles. */
 export interface Configuracoes {
+  site: Site;
   marca: Marca;
   contato: Contato;
   redes: Rede[];
   linksLegais: LinkLegal[];
   featureToggles: FeatureToggles;
   textos: TextosGerais;
+}
+
+export interface Site {
+  /** Endereço do site, sem a barra final. Usado nas prévias de compartilhamento (og:image, og:url). */
+  url: string;
 }
 
 export interface Marca {
@@ -61,6 +67,14 @@ export interface TextosEventos {
   limparFiltros: string;
 }
 
+/** Textos da página de um evento. */
+export interface TextosEvento {
+  botaoFotos: string;
+  /** Aparece no lugar do botão quando o evento ainda não tem link da Fotop. */
+  fotosEmBreve: string;
+  voltar: string;
+}
+
 /** Textos de uma página que ainda é só uma casca. */
 export interface TextosPaginaSimples {
   titulo: string;
@@ -78,6 +92,7 @@ export interface TextosGerais {
   direitosReservados: string;
   carrossel: { anterior: string; proximo: string };
   eventos: TextosEventos;
+  evento: TextosEvento;
   sobre: TextosPaginaSimples;
   projetos: TextosPaginaSimples;
   naoEncontrada: { titulo: string; texto: string; irParaHome: string; verEventos: string };

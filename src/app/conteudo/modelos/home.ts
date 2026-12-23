@@ -4,7 +4,6 @@ export interface ConteudoHome {
   selo: string;
   hero: Hero;
   ultimosEventos: UltimosEventos;
-  numeros: Numero[];
   projetos: Secao<Projeto>;
   servicos: Secao<Servico>;
   depoimentos: Secao<Depoimento>;
@@ -12,11 +11,12 @@ export interface ConteudoHome {
 }
 
 export interface Hero {
-  kicker: string;
   titulo: string;
   subtitulo: string;
-  botaoOrcamento: string;
-  linkFoto: string;
+  /** Botão que leva aos eventos (/eventos). */
+  botao: string;
+  /** Texto alternativo da foto de abertura. */
+  imagemAlt: string;
 }
 
 export interface UltimosEventos {
@@ -25,11 +25,6 @@ export interface UltimosEventos {
   rotulo: string;
   /** Texto do card final, que leva a todos os eventos. */
   verMais: string;
-}
-
-export interface Numero {
-  valor: string;
-  rotulo: string;
 }
 
 export interface Secao<T> {

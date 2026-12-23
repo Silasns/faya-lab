@@ -1,22 +1,16 @@
 {
   "selo": "Em Construção",
   "hero": {
-    "kicker": "Laboratório de foto e vídeo",
     "titulo": "O movimento merece ser contado.",
-    "subtitulo": "Fotografia, audiovisual e cobertura para eventos esportivos e marcas que vivem o movimento.",
-    "botaoOrcamento": "Orçar meu evento",
-    "linkFoto": "Correu com a gente? Encontre sua foto ↗"
+    "subtitulo": "Correu, lutou ou jogou com a gente? Sua foto está aqui.",
+    "botao": "Encontre sua foto",
+    "imagemAlt": "Foto de abertura da FAYA LAB"
   },
   "ultimosEventos": {
     "titulo": "Últimos eventos.",
     "rotulo": "Últimos eventos",
     "verMais": "Ver mais"
   },
-  "numeros": [
-    { "valor": "+XX", "rotulo": "eventos cobertos" },
-    { "valor": "+XX mil", "rotulo": "fotos entregues" },
-    { "valor": "XX", "rotulo": "marcas atendidas" }
-  ],
   "projetos": {
     "titulo": "Histórias em movimento.",
     "itens": [

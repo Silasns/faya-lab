@@ -2,29 +2,43 @@
 @let cfg = configuracoes();
 
 <main>
-  <!-- 1. Hero: o que a FAYA faz, para quem, e o caminho do atleta já na primeira tela -->
+  <!-- 1. Hero: o atleta entende na primeira tela que as fotos dele estão aqui -->
   <section class="hero">
-    <div>
+    <!-- Grafismos coloridos da marca: a massa apoia a foto na borda de baixo, o contorno fica ao lado dela -->
+    <app-grafismo
+      class="hero__grafismo hero__grafismo--massa"
+      tipo="massa"
+      [numero]="1"
+      cor="amarelo-pulso"
+    />
+    <app-grafismo
+      class="hero__grafismo hero__grafismo--contorno"
+      tipo="contorno"
+      [numero]="2"
+      cor="azul-faya"
+    />
+
+    <div class="hero__texto">
       <!-- Temporário: sai junto com public/acompanhamento (história 6.8) -->
       <a class="selo" href="/acompanhamento/index.html">{{ c.selo }}</a>
-      <p class="kicker">{{ c.hero.kicker }}</p>
       <h1>{{ c.hero.titulo }}</h1>
       <p>{{ c.hero.subtitulo }}</p>
-      <div class="ctas">
-        <a appBotao [href]="whatsapp()" target="_blank" rel="noopener">{{
-          c.hero.botaoOrcamento
-        }}</a>
-        <a [href]="cfg.contato.fotop" target="_blank" rel="noopener">{{ c.hero.linkFoto }}</a>
-      </div>
-      <ul class="numeros">
-        @for (n of c.numeros; track n.rotulo) {
-          <li>
-            <strong>{{ n.valor }}</strong>{{ n.rotulo }}
-          </li>
-        }
-      </ul>
+      <a appBotao="vermelho" routerLink="/eventos">
+        {{ c.hero.botao }}
+        <img class="botao__seta" [src]="menu().setas.clara" alt="" aria-hidden="true" />
+      </a>
     </div>
-    <img ngSrc="img/hero.jpg" width="1200" height="1500" priority [alt]="c.hero.titulo" />
+
+    <div class="hero__arte">
+      <img
+        class="hero__foto"
+        ngSrc="img/hero.jpg"
+        width="1200"
+        height="1500"
+        priority
+        [alt]="c.hero.imagemAlt"
+      />
+    </div>
   </section>
 
   <!-- 2. Últimos eventos: o atleta acha a prova dele logo depois do hero -->

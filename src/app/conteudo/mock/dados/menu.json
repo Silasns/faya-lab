@@ -10,7 +10,7 @@
     "escura": "img/componentes/seta-diagonal-preto.svg"
   },
   "itens": [
-    { "rotulo": "Sobre", "tipo": "rota", "destino": "/sobre", "destaque": false, "visivel": false },
+    { "rotulo": "Sobre", "tipo": "rota", "destino": "/sobre", "destaque": false, "visivel": true },
     {
       "rotulo": "Serviços",
       "tipo": "secao",
@@ -21,9 +21,9 @@
     {
       "rotulo": "Projetos",
       "tipo": "rota",
-      "destino": "/portfolio",
+      "destino": "/projetos",
       "destaque": false,
-      "visivel": false
+      "visivel": true
     },
     {
       "rotulo": "Eventos",

@@ -16,12 +16,13 @@ describe('site buildado', () => {
     const html = await (await fetch(`${baseUrl}/`)).text();
     expect(html).toContain('O movimento merece ser contado.');
     expect(html).toContain('Histórias em movimento.');
-    for (const visivel of ['Serviços', 'Eventos', 'Encontre sua foto aqui']) {
+    for (const visivel of ['Sobre', 'Serviços', 'Projetos', 'Eventos', 'Encontre sua foto aqui']) {
       expect(html).toMatch(link(visivel));
     }
-    for (const oculto of ['Sobre', 'Projetos', 'Portfólio', 'Contato']) {
-      expect(html).not.toMatch(link(oculto));
-    }
+    // ordem do menu: Sobre, Serviços, Projetos e Eventos
+    const ordem = ['Sobre', 'Serviços', 'Projetos', 'Eventos'].map((n) => html.search(link(n)));
+    expect(ordem).toEqual([...ordem].sort((a, b) => a - b));
+    expect(ordem.every((posicao) => posicao > -1)).toBe(true);
   });
 
   it('o menu aparece em todas as páginas, com o hambúrguer fechado e sem a barra de baixo', async () => {
@@ -61,7 +62,7 @@ describe('site buildado', () => {
       const rodape = html.slice(inicio, html.indexOf('</footer>', inicio));
       expect(inicio, caminho).toBeGreaterThan(-1);
       expect(rodape, caminho).toContain('img/logo/logo-horizontal-claro.svg');
-      for (const item of ['Serviços', 'Eventos', 'Encontre sua foto aqui']) {
+      for (const item of ['Sobre', 'Serviços', 'Projetos', 'Eventos', 'Encontre sua foto aqui']) {
         expect(rodape, caminho).toMatch(link(item));
       }
       expect(rodape, caminho).toMatch(link('Instagram'));
@@ -73,6 +74,28 @@ describe('site buildado', () => {
     const html = await (await fetch(`${baseUrl}/`)).text();
     expect(html).not.toContain('Política de privacidade');
     expect(html).not.toContain('Termos de uso');
+  });
+
+  it('o nome é Projetos (e nunca Portfólio) no menu, no rodapé e nas páginas', async () => {
+    for (const caminho of ['/', '/eventos', '/sobre', '/projetos', '/404']) {
+      const html = await (await fetch(`${baseUrl}${caminho}`)).text();
+      expect(html, caminho).toMatch(link('Projetos'));
+      expect(html, caminho).not.toMatch(/portf[oó]lio/i);
+    }
+    const pagina = await (await fetch(`${baseUrl}/projetos`)).text();
+    expect(pagina).toContain('<h1>Projetos</h1>');
+    expect(pagina).toContain('<title>FAYA LAB · Projetos</title>');
+  });
+
+  it('/sobre e /projetos existem (cascas) e abrem com título próprio', async () => {
+    for (const [caminho, titulo] of [
+      ['/sobre', 'Sobre a FAYA LAB'],
+      ['/projetos', 'Projetos'],
+    ]) {
+      const resposta = await fetch(`${baseUrl}${caminho}`);
+      expect(resposta.status, caminho).toBe(200);
+      expect(await resposta.text(), caminho).toContain(titulo);
+    }
   });
 
   it('/eventos retorna 200 com e sem a barra final', async () => {

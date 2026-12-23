@@ -4,7 +4,7 @@
 
 Site da **FAYA LAB**, um laboratório de fotografia e audiovisual focado em esporte e movimento: cobertura de eventos esportivos, conteúdo para marcas, séries editoriais e direção criativa.
 
-O site tem várias páginas (home, eventos realizados, portfólio e sobre). O objetivo nº 1 é levar o atleta até as fotos do seu evento, que ficam à venda na Fotop. Depois vêm apresentar o trabalho da FAYA e levar o visitante a entrar em contato (principalmente pelo WhatsApp) para pedir um orçamento.
+O site tem várias páginas (home, eventos realizados, projetos e sobre). O objetivo nº 1 é levar o atleta até as fotos do seu evento, que ficam à venda na Fotop. Depois vêm apresentar o trabalho da FAYA e levar o visitante a entrar em contato (principalmente pelo WhatsApp) para pedir um orçamento.
 
 ## Público
 

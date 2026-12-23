@@ -36,13 +36,13 @@ npm test         # build + servidor local + checagem das respostas (home e /even
 ## Como funciona
 
 - **Pré-renderização:** `"outputMode": "static"` no `angular.json` gera o HTML pronto de cada rota (`/`, `/eventos` e `/404`). Não precisa de servidor.
-- **Rotas por feature:** cada página fica em `src/app/features/<nome>` e é carregada sob demanda. As pastas `portfolio` e `sobre` já existem e ganham suas rotas nos Épicos 4 e 5.
+- **Rotas por feature:** cada página fica em `src/app/features/<nome>` e é carregada sob demanda. As páginas `projetos` e `sobre` hoje são cascas (título e aviso) e ganham o conteúdo nos Épicos 4 e 5.
 - **Página de erro:** `/404` sai do build como `404/index.html`. Na hospedagem, configure essa página como "documento de erro" para os endereços que não existem.
 - **GSAP** só roda no navegador (dentro de `afterNextRender`). Os títulos entram palavra por palavra com `appTituloPalavras` e os blocos sobem ao aparecer na tela com `appRevelar` (`shared/ui/animacao`). Quem ativa "reduzir movimento" no sistema vê tudo pronto, sem animação.
 - **Peças da marca** (`shared/ui`): botão inclinado `appBotao` (preto, `appBotao="vermelho"` ou `"claro"`, com hover e foco visível) e `<app-grafismo tipo cor numero>`, que usa os SVGs de `public/img/grafismos`.
 - **Menu** (`shared/ui/menu`, dentro de `shared/ui/layout`, que envolve todas as páginas): não fica fixo ao rolar. No celular só o logo, o botão "Encontre sua foto" e o hambúrguer ficam à vista; o hambúrguer fecha com Esc (o foco volta ao botão) e ao escolher um item. A barra de baixo, só com o botão, aparece depois que o hero sai da tela (um `IntersectionObserver` confere a cada página; páginas sem hero não têm a barra). No computador os dois somem.
 - **Rodapé** (`shared/ui/rodape`): fundo preto, logo claro, os mesmos links do menu, redes e links legais, e direitos reservados com o ano atual. Rede ou link legal com `url` vazio em `configuracoes.json` não aparece (hoje os links legais estão vazios, até a política de privacidade e os termos existirem).
-- **Itens do menu** vêm de `conteudo/mock/dados/menu.json`: `rota`, `secao` (rola até a seção da home, mesmo partindo de outra página) ou `whatsapp`. Item com `visivel: false` não aparece (Sobre e Projetos, até as páginas existirem). O item Projetos leva à página de portfólio (`/portfolio`).
+- **Itens do menu** vêm de `conteudo/mock/dados/menu.json`: `rota`, `secao` (rola até a seção da home, mesmo partindo de outra página) ou `whatsapp`. Item com `visivel: false` não aparece (use para esconder um item). O item Projetos leva à página `/projetos`.
 - **Vídeos** usam `preload="none"`: só baixam quando alguém passa o mouse no card.
 - **Fontes** Outfit e Manrope vêm do npm (`@fontsource`), sem depender do Google Fonts.
 - **Conteúdo por repository:** as telas não leem JSON direto. Cada rota carrega o conteúdo por um repository assíncrono (`src/app/conteudo/repositorios`), e hoje o adaptador de mock lê os JSON de `conteudo/mock/dados`. Para usar o CMS ou a Fotop, crie os adaptadores e troque só `provideConteudo()` no `app.config.ts`. Os feature toggles ficam em `configuracoes.json`, cada um com valor padrão.

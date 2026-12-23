@@ -37,17 +37,17 @@ describe('conteúdo (mock)', () => {
     expect(decodeURIComponent(url)).toContain(contato.mensagem);
   });
 
-  it('o menu tem Sobre, Serviços, Projetos e Eventos (Sobre e Projetos ocultos até as páginas existirem) e destaca só "Encontre sua foto aqui"', async () => {
+  it('o menu tem, nesta ordem, Sobre, Serviços, Projetos e Eventos, todos visíveis, e destaca só "Encontre sua foto aqui"', async () => {
     const { itens } = await new MockMenuRepository().obter();
-    const ocultos = itens.filter((i) => !i.visivel).map((i) => i.rotulo);
-    expect(ocultos.sort()).toEqual(['Projetos', 'Sobre']);
+    expect(itens.filter((i) => !i.visivel)).toEqual([]);
     expect(itens.filter((i) => !i.destaque).map((i) => i.rotulo)).toEqual([
       'Sobre',
       'Serviços',
       'Projetos',
       'Eventos',
     ]);
-    expect(itens.find((i) => i.rotulo === 'Projetos')?.destino).toBe('/portfolio');
+    expect(itens.find((i) => i.rotulo === 'Projetos')?.destino).toBe('/projetos');
+    expect(itens.find((i) => i.rotulo === 'Sobre')?.destino).toBe('/sobre');
     expect(itens.filter((i) => i.destaque).map((i) => i.rotulo)).toEqual([
       'Encontre sua foto aqui',
     ]);

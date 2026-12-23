@@ -2,9 +2,9 @@
 
 ## O que é este projeto
 
-Landing page da **FAYA LAB**, um laboratório de fotografia e audiovisual focado em esporte e movimento: cobertura de eventos esportivos, conteúdo para marcas, séries editoriais e direção criativa.
+Site da **FAYA LAB**, um laboratório de fotografia e audiovisual focado em esporte e movimento: cobertura de eventos esportivos, conteúdo para marcas, séries editoriais e direção criativa.
 
-O objetivo do site é apresentar o trabalho da FAYA e levar o visitante a entrar em contato (principalmente pelo WhatsApp) para pedir um orçamento.
+O site tem várias páginas (home, eventos realizados, portfólio e sobre). O objetivo nº 1 é levar o atleta até as fotos do seu evento, que ficam à venda na Fotop. Depois vêm apresentar o trabalho da FAYA e levar o visitante a entrar em contato (principalmente pelo WhatsApp) para pedir um orçamento.
 
 ## Público
 
@@ -14,10 +14,10 @@ O objetivo do site é apresentar o trabalho da FAYA e levar o visitante a entrar
 
 ## Princípios
 
-- **Página única, estática e rápida.** O site é pré-renderizado no build e pode ser hospedado em qualquer serviço estático, sem servidor.
-- **Visual em primeiro lugar.** Fotos e vídeos são o centro da página; o texto é curto e direto.
+- **Estático e rápido.** Cada página (rota) é carregada sob demanda e pré-renderizada no build, e o site pode ser hospedado em qualquer serviço estático, sem servidor.
+- **Visual em primeiro lugar.** Fotos e vídeos são o centro de cada página; o texto é curto e direto.
 - **Movimento com moderação.** Animações reforçam a ideia de "movimento", mas respeitam a preferência do usuário por reduzir movimento.
-- **Mobile primeiro.** A maior parte do tráfego vem do celular; o contato precisa estar sempre ao alcance.
+- **Mobile primeiro.** A maior parte do tráfego vem do celular; o caminho para as fotos e o contato precisam estar sempre ao alcance.
 - **Conteúdo separado do código.** Textos, links e dados editáveis ficam em `src/app/conteudo` (tipos, repositories e os JSON do mock), para que possam ser alterados sem mexer na estrutura da página. As telas recebem o conteúdo da rota e nunca guardam texto editável no HTML.
 - **Leve.** Evitar dependências desnecessárias e carregar mídia pesada só quando for preciso.
 

@@ -2,7 +2,9 @@
   "marca": {
     "nome": "FAYA LAB",
     "logoEscuro": "img/logo/logo-horizontal-preto.svg",
-    "logoClaro": "img/logo/logo-horizontal-claro.svg"
+    "logoClaro": "img/logo/logo-horizontal-claro.svg",
+    "logoCompactoEscuro": "img/logo/logo-compacto-preto.svg",
+    "logoCompactoClaro": "img/logo/logo-compacto-claro.svg"
   },
   "contato": {
     "whatsapp": "5500000000000",

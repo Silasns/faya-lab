@@ -1,43 +1,6 @@
 @let c = conteudo();
 @let cfg = configuracoes();
 
-<header class="topo">
-  <a class="logo" routerLink="/">{{ cfg.marca.nome }}</a>
-  <nav>
-    @for (item of itensMenu(); track item.rotulo) {
-      @switch (item.tipo) {
-        @case ('rota') {
-          <a
-            [class.botao]="item.destaque"
-            [class.botao--vermelho]="item.destaque"
-            [routerLink]="item.destino"
-            >{{ item.rotulo }}</a
-          >
-        }
-        @case ('secao') {
-          <a
-            [class.botao]="item.destaque"
-            [class.botao--vermelho]="item.destaque"
-            routerLink="/"
-            [fragment]="item.destino"
-            >{{ item.rotulo }}</a
-          >
-        }
-        @case ('whatsapp') {
-          <a
-            [class.botao]="item.destaque"
-            [class.botao--vermelho]="item.destaque"
-            [href]="whatsapp()"
-            target="_blank"
-            rel="noopener"
-            >{{ item.rotulo }}</a
-          >
-        }
-      }
-    }
-  </nav>
-</header>
-
 <main>
   <!-- 1. Hero: o que a FAYA faz, para quem, e o caminho do atleta já na primeira tela -->
   <section class="hero">
@@ -133,13 +96,3 @@
     <a [href]="rede.url" target="_blank" rel="noopener">{{ rede.nome }}</a>
   }
 </footer>
-
-<!-- Barra fixa do celular: aparece quando o hero sai da tela (ver home.ts) -->
-@if (mostrarBarra()) {
-  <nav class="barra" animate.enter="entrar" animate.leave="sair">
-    <a [href]="cfg.contato.fotop" target="_blank" rel="noopener">{{ c.barraCelular.foto }}</a>
-    <a appBotao="vermelho" [href]="whatsapp()" target="_blank" rel="noopener">{{
-      c.barraCelular.orcamento
-    }}</a>
-  </nav>
-}

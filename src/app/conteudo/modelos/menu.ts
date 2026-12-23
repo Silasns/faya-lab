@@ -1,5 +1,15 @@
 export interface Menu {
   itens: ItemMenu[];
+  textos: TextosMenu;
+}
+
+export interface TextosMenu {
+  /** Nome da navegação para leitores de tela. */
+  navegacao: string;
+  abrirMenu: string;
+  fecharMenu: string;
+  /** Texto do botão que fica sempre à vista no celular (topo e barra de baixo). */
+  botaoCelular: string;
 }
 
 /**

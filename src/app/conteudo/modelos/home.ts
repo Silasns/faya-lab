@@ -8,7 +8,6 @@ export interface ConteudoHome {
   servicos: Secao<Servico>;
   depoimentos: Secao<Depoimento>;
   contato: FaixaContato;
-  barraCelular: BarraCelular;
 }
 
 export interface Hero {
@@ -52,9 +51,4 @@ export interface FaixaContato {
   titulo: string;
   texto: string;
   botao: string;
-}
-
-export interface BarraCelular {
-  foto: string;
-  orcamento: string;
 }

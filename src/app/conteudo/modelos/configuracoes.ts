@@ -10,10 +10,14 @@ export interface Configuracoes {
 
 export interface Marca {
   nome: string;
-  /** Logo para fundo claro. */
+  /** Logo horizontal em preto, para fundo claro. */
   logoEscuro: string;
-  /** Logo para fundo escuro. */
+  /** Logo horizontal em cor clara, para fundo escuro. */
   logoClaro: string;
+  /** Logo compacto (cabe em uma linha), em preto. Usado no menu. */
+  logoCompactoEscuro: string;
+  /** Logo compacto em cor clara. */
+  logoCompactoClaro: string;
 }
 
 export interface Contato {

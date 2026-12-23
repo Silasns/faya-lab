@@ -55,6 +55,8 @@ Componentes digitais do Figma (página 03 — Digital Components), para a histó
 - Não há cards nem etiquetas no Figma.
 - Os textos dos botões no Figma usam uma fonte que parece fora da trinca Anton/Outfit/Manrope. O vermelho de "Ver galerias" é diferente do vermelho de "Entre em contato", e o primeiro não parece ser o Vermelho Endorfina. Confirmar com o Silas antes de copiar.
 
+Peças prontas em `src/app/shared/ui`: botão inclinado (`appBotao`: preto, vermelho e claro), `<app-grafismo>` e as diretivas `appTituloPalavras` e `appRevelar`. Use essas peças em vez de recriar botões, grafismos ou animações nas telas.
+
 Regras:
 
 - Exporte sempre do Figma em SVG, nunca redesenhe nem aproxime à mão.

@@ -7,17 +7,31 @@
     @for (item of itensMenu(); track item.rotulo) {
       @switch (item.tipo) {
         @case ('rota') {
-          <a [class.btn]="item.destaque" [routerLink]="item.destino">{{ item.rotulo }}</a>
+          <a
+            [class.botao]="item.destaque"
+            [class.botao--vermelho]="item.destaque"
+            [routerLink]="item.destino"
+            >{{ item.rotulo }}</a
+          >
         }
         @case ('secao') {
-          <a [class.btn]="item.destaque" routerLink="/" [fragment]="item.destino">{{
-            item.rotulo
-          }}</a>
+          <a
+            [class.botao]="item.destaque"
+            [class.botao--vermelho]="item.destaque"
+            routerLink="/"
+            [fragment]="item.destino"
+            >{{ item.rotulo }}</a
+          >
         }
         @case ('whatsapp') {
-          <a [class.btn]="item.destaque" [href]="whatsapp()" target="_blank" rel="noopener">{{
-            item.rotulo
-          }}</a>
+          <a
+            [class.botao]="item.destaque"
+            [class.botao--vermelho]="item.destaque"
+            [href]="whatsapp()"
+            target="_blank"
+            rel="noopener"
+            >{{ item.rotulo }}</a
+          >
         }
       }
     }
@@ -34,7 +48,7 @@
       <h1>{{ c.hero.titulo }}</h1>
       <p>{{ c.hero.subtitulo }}</p>
       <div class="ctas">
-        <a class="btn" [href]="whatsapp()" target="_blank" rel="noopener">{{
+        <a appBotao [href]="whatsapp()" target="_blank" rel="noopener">{{
           c.hero.botaoOrcamento
         }}</a>
         <a [href]="cfg.contato.fotop" target="_blank" rel="noopener">{{ c.hero.linkFoto }}</a>
@@ -52,10 +66,10 @@
 
   <!-- 2. Projetos: no computador, o vídeo toca ao passar o mouse -->
   <section id="projetos">
-    <h2>{{ c.projetos.titulo }}</h2>
+    <h2 appTituloPalavras>{{ c.projetos.titulo }}</h2>
     <div class="projetos">
       @for (p of c.projetos.itens; track p.titulo) {
-        <article data-reveal>
+        <article appRevelar>
           <div class="midia">
             <img [ngSrc]="p.capa" width="800" height="1000" [alt]="p.titulo" />
             @if (p.video) {
@@ -80,10 +94,10 @@
 
   <!-- 3. Serviços -->
   <section id="servicos">
-    <h2>{{ c.servicos.titulo }}</h2>
+    <h2 appTituloPalavras>{{ c.servicos.titulo }}</h2>
     <ul class="servicos">
       @for (s of c.servicos.itens; track s.nome) {
-        <li data-reveal>
+        <li appRevelar>
           <h3>{{ s.nome }}</h3>
           <p>{{ s.descricao }}</p>
         </li>
@@ -93,10 +107,10 @@
 
   <!-- 4. Depoimentos -->
   <section>
-    <h2>{{ c.depoimentos.titulo }}</h2>
+    <h2 appTituloPalavras>{{ c.depoimentos.titulo }}</h2>
     <div class="depoimentos">
       @for (d of c.depoimentos.itens; track $index) {
-        <blockquote data-reveal>
+        <blockquote appRevelar>
           <p>“{{ d.texto }}”</p>
           <footer>{{ d.nome }} · {{ d.cargo }}</footer>
         </blockquote>
@@ -106,9 +120,9 @@
 
   <!-- 5. Contato -->
   <section class="contato">
-    <h2>{{ c.contato.titulo }}</h2>
+    <h2 appTituloPalavras>{{ c.contato.titulo }}</h2>
     <p>{{ c.contato.texto }}</p>
-    <a class="btn" [href]="whatsapp()" target="_blank" rel="noopener">{{ c.contato.botao }}</a>
+    <a appBotao="claro" [href]="whatsapp()" target="_blank" rel="noopener">{{ c.contato.botao }}</a>
   </section>
 </main>
 
@@ -124,7 +138,7 @@
 @if (mostrarBarra()) {
   <nav class="barra" animate.enter="entrar" animate.leave="sair">
     <a [href]="cfg.contato.fotop" target="_blank" rel="noopener">{{ c.barraCelular.foto }}</a>
-    <a class="btn" [href]="whatsapp()" target="_blank" rel="noopener">{{
+    <a appBotao="vermelho" [href]="whatsapp()" target="_blank" rel="noopener">{{
       c.barraCelular.orcamento
     }}</a>
   </nav>

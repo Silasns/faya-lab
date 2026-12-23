@@ -36,8 +36,7 @@ body {
   background: var(--fundo);
 }
 h3,
-.logo,
-.btn {
+.logo {
   font-family: var(--titulo);
 }
 h1,
@@ -84,23 +83,64 @@ section {
   padding: 5rem 5vw;
 }
 
-/* Botão inclinado da marca */
-.btn {
-  display: inline-block;
-  padding: 0.8rem 1.4rem;
-  border-radius: 0.6rem;
-  background: var(--preto);
-  color: #fff;
-  font-weight: 600;
+/*
+ * Botão inclinado da marca (diretiva appBotao). Três versões: preto (padrão), vermelho e claro.
+ * A inclinação fica só no fundo (::before), para o texto não distorcer.
+ */
+.botao {
+  --botao-fundo: var(--preto-grafite);
+  --botao-fundo-hover: var(--vermelho-endorfina);
+  --botao-texto: var(--bege-base);
+  --botao-texto-hover: var(--bege-base);
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.6rem;
+  color: var(--botao-texto);
+  font: italic 700 1rem/1.2 var(--titulo);
   text-decoration: none;
-  transform: rotate(-2deg);
   transition:
-    background 0.2s,
+    color 0.2s,
     transform 0.2s;
 }
-.btn:hover {
-  background: var(--vermelho);
-  transform: rotate(0);
+.botao::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 0.6rem;
+  background: var(--botao-fundo);
+  transform: skewX(-12deg);
+  transition: background-color 0.2s;
+}
+.botao:hover {
+  color: var(--botao-texto-hover);
+  transform: translateY(-2px);
+}
+.botao:hover::before {
+  background: var(--botao-fundo-hover);
+}
+/* Foco por teclado: anel azul com uma folga clara, que aparece em qualquer fundo */
+.botao:focus-visible {
+  outline: none;
+}
+.botao:focus-visible::before {
+  outline: 3px solid var(--azul-faya);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px var(--bege-base);
+}
+.botao--vermelho {
+  --botao-fundo: var(--vermelho-endorfina);
+  --botao-fundo-hover: var(--roxo-movimento);
+}
+/* Para fundos escuros ou coloridos */
+.botao--claro {
+  --botao-fundo: var(--bege-base);
+  --botao-fundo-hover: var(--amarelo-pulso);
+  --botao-texto: var(--preto-grafite);
+  --botao-texto-hover: var(--preto-grafite);
 }
 
 /* Topo: no celular mostra só o logo (os CTAs ficam no hero e na barra) */
@@ -268,9 +308,6 @@ blockquote p {
   background: var(--preto);
   color: #fff;
 }
-.barra .btn {
-  background: var(--vermelho);
-}
 .entrar {
   animation: subir 0.3s ease-out;
 }
@@ -308,5 +345,6 @@ blockquote p {
   }
   * {
     animation: none !important;
+    transition: none !important;
   }
 }

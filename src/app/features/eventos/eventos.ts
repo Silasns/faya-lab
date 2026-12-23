@@ -1,12 +1,13 @@
 import { Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { Botao } from '../../shared/ui/botao/botao';
 import { Configuracoes } from '../../conteudo/modelos/configuracoes';
 import { Evento } from '../../conteudo/modelos/evento';
 
 // Casca da página "Eventos realizados". A lista de eventos entra no Épico 2.
 @Component({
   selector: 'app-eventos',
-  imports: [RouterLink],
+  imports: [RouterLink, Botao],
   template: `
     @let textos = configuracoes().textos.eventos;
     <main class="pagina">
@@ -20,7 +21,7 @@ import { Evento } from '../../conteudo/modelos/evento';
       } @else {
         <p>{{ textos.texto }}</p>
       }
-      <a class="btn" routerLink="/">{{ textos.voltar }}</a>
+      <a appBotao routerLink="/">{{ textos.voltar }}</a>
     </main>
   `,
 })

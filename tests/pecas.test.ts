@@ -38,6 +38,17 @@ describe('grafismos', () => {
   });
 });
 
+describe('seta do botão', () => {
+  it('as duas versões da seta existem e têm a cor certa', () => {
+    expect(readFileSync('public/img/componentes/seta-diagonal-bege.svg', 'utf8')).toContain(
+      '#F6EDE1',
+    );
+    expect(readFileSync('public/img/componentes/seta-diagonal-preto.svg', 'utf8')).toContain(
+      '#0D0D0D',
+    );
+  });
+});
+
 describe('botão inclinado', () => {
   it('a home usa as três versões do botão', async () => {
     const html = await (await fetch(`${baseUrl}/`)).text();

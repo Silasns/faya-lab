@@ -2,9 +2,9 @@
 
 ## O que é este projeto
 
-Landing page da **FAYA LAB**, um laboratório de fotografia e audiovisual focado em esporte e movimento: cobertura de eventos esportivos, conteúdo para marcas, séries editoriais e direção criativa.
+Site da **FAYA LAB**, um laboratório de fotografia e audiovisual focado em esporte e movimento: cobertura de eventos esportivos, conteúdo para marcas, séries editoriais e direção criativa.
 
-O objetivo do site é apresentar o trabalho da FAYA e levar o visitante a entrar em contato (principalmente pelo WhatsApp) para pedir um orçamento.
+O site tem várias páginas (home, eventos realizados, portfólio e sobre). O objetivo nº 1 é levar o atleta até as fotos do seu evento, que ficam à venda na Fotop. Depois vêm apresentar o trabalho da FAYA e levar o visitante a entrar em contato (principalmente pelo WhatsApp) para pedir um orçamento.
 
 ## Público
 
@@ -14,10 +14,10 @@ O objetivo do site é apresentar o trabalho da FAYA e levar o visitante a entrar
 
 ## Princípios
 
-- **Página única, estática e rápida.** O site é pré-renderizado no build e pode ser hospedado em qualquer serviço estático, sem servidor.
-- **Visual em primeiro lugar.** Fotos e vídeos são o centro da página; o texto é curto e direto.
+- **Estático e rápido.** Cada página (rota) é carregada sob demanda e pré-renderizada no build, e o site pode ser hospedado em qualquer serviço estático, sem servidor.
+- **Visual em primeiro lugar.** Fotos e vídeos são o centro de cada página; o texto é curto e direto.
 - **Movimento com moderação.** Animações reforçam a ideia de "movimento", mas respeitam a preferência do usuário por reduzir movimento.
-- **Mobile primeiro.** A maior parte do tráfego vem do celular; o contato precisa estar sempre ao alcance.
+- **Mobile primeiro.** A maior parte do tráfego vem do celular; o caminho para as fotos e o contato precisam estar sempre ao alcance.
 - **Conteúdo separado do código.** Textos, links e dados editáveis ficam em `src/app/conteudo` (tipos, repositories e os JSON do mock), para que possam ser alterados sem mexer na estrutura da página. As telas recebem o conteúdo da rota e nunca guardam texto editável no HTML.
 - **Leve.** Evitar dependências desnecessárias e carregar mídia pesada só quando for preciso.
 
@@ -51,6 +51,7 @@ Componentes digitais do Figma (página 03 — Digital Components), para a histó
 
 - **CTA "Conheça a FAYA LAB"** (preto) e **CTA "Ver galerias"** (vermelho): botões inclinados (paralelogramo de cantos arredondados), texto em itálico negrito e seta diagonal ↗ à direita.
 - **Navegação:** seta para a esquerda em círculo só com contorno, seta para a direita em círculo preenchido de preto (servem de controle de carrossel) e seta diagonal ↗ dentro de um paralelogramo com contorno.
+- **Seta ↗** (`seta-diagonal-preto.svg` e `seta-diagonal-bege.svg`): vai depois do texto dos botões "Encontre sua foto". Clara nos botões vermelhos, escura no botão claro.
 - **Botão de contato "Entre em contato":** botão vermelho inclinado com ícone de balão de conversa.
 - Não há cards nem etiquetas no Figma.
 - O botão "Ver galerias" usa o vermelho `#EE0121`, que não é o Vermelho Endorfina (`#FF1B1B`, usado no botão de contato). É um erro do Figma, a ser corrigido pela Mundana: ao construir o botão, use `--vermelho-endorfina`.

@@ -10,6 +10,7 @@ import { ConfiguracoesRepository } from '../src/app/conteudo/repositorios/config
 import { EventosRepository } from '../src/app/conteudo/repositorios/eventos.repository';
 import { HomeRepository } from '../src/app/conteudo/repositorios/home.repository';
 import { MenuRepository } from '../src/app/conteudo/repositorios/menu.repository';
+import { comEndereco } from '../src/app/conteudo/links';
 import { urlWhatsapp } from '../src/app/conteudo/whatsapp';
 
 /** Junta todos os textos de um objeto, para conferir que nenhum ficou vazio. */
@@ -36,20 +37,40 @@ describe('conteúdo (mock)', () => {
     expect(decodeURIComponent(url)).toContain(contato.mensagem);
   });
 
-  it('o menu esconde Sobre e Portfólio e destaca só "Encontre sua foto aqui"', async () => {
+  it('o menu tem Sobre, Serviços, Projetos e Eventos (Sobre e Projetos ocultos até as páginas existirem) e destaca só "Encontre sua foto aqui"', async () => {
     const { itens } = await new MockMenuRepository().obter();
     const ocultos = itens.filter((i) => !i.visivel).map((i) => i.rotulo);
-    expect(ocultos.sort()).toEqual(['Portfólio', 'Sobre']);
+    expect(ocultos.sort()).toEqual(['Projetos', 'Sobre']);
+    expect(itens.filter((i) => !i.destaque).map((i) => i.rotulo)).toEqual([
+      'Sobre',
+      'Serviços',
+      'Projetos',
+      'Eventos',
+    ]);
+    expect(itens.find((i) => i.rotulo === 'Projetos')?.destino).toBe('/portfolio');
     expect(itens.filter((i) => i.destaque).map((i) => i.rotulo)).toEqual([
       'Encontre sua foto aqui',
     ]);
-    expect(itens.find((i) => i.rotulo === 'Contato')?.tipo).toBe('whatsapp');
   });
 
   it('o menu traz os textos de acessibilidade e o botão curto do celular', async () => {
     const { textos } = await new MockMenuRepository().obter();
     expect(textosVazios(textos)).toEqual([]);
     expect(textos.botaoCelular).toBe('Encontre sua foto');
+  });
+
+  it('rede e link legal sem endereço não aparecem; com endereço, aparecem', () => {
+    const lista = [
+      { nome: 'A', url: '' },
+      { nome: 'B', url: '   ' },
+      { nome: 'C', url: 'https://exemplo.com' },
+    ];
+    expect(comEndereco(lista).map((i) => i.nome)).toEqual(['C']);
+  });
+
+  it('os links legais do mock ainda não têm endereço', async () => {
+    const { linksLegais } = await new MockConfiguracoesRepository().obter();
+    expect(comEndereco(linksLegais)).toEqual([]);
   });
 
   it('a home não tem nenhum texto vazio (o vídeo é opcional)', async () => {

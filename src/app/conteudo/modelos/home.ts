@@ -42,7 +42,12 @@ export interface Projeto {
 
 export interface Servico {
   nome: string;
+  /** Uma linha de texto. */
   descricao: string;
+  /** Ícone ilustrado (SVG de public/img/icones). */
+  icone: string;
+  /** Mensagem pronta do WhatsApp para quem clica neste serviço. */
+  mensagem: string;
 }
 
 export interface Depoimento {

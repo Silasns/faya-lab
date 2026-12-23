@@ -47,7 +47,7 @@ describe('site buildado', () => {
   it('o botão "Encontre sua foto" tem a seta ↗: clara no menu e escura no rodapé', async () => {
     const html = await (await fetch(`${baseUrl}/`)).text();
     const inicio = html.indexOf('<footer class="rodape"');
-    const menu = html.slice(0, inicio);
+    const menu = html.slice(0, html.indexOf('</header>'));
     const rodape = html.slice(inicio);
     expect(menu).toContain('img/componentes/seta-diagonal-bege.svg');
     expect(menu).not.toContain('seta-diagonal-preto.svg');

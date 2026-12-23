@@ -39,4 +39,9 @@ export class Home {
   /** Os 5 eventos mais recentes. Sem nenhum evento, a seção some. */
   protected readonly ultimos = computed(() => ultimosEventos(this.eventos()));
   protected readonly whatsapp = computed(() => urlWhatsapp(this.configuracoes().contato));
+
+  /** Link do WhatsApp com a mensagem pronta de um serviço. */
+  protected linkServico(mensagem: string): string {
+    return urlWhatsapp(this.configuracoes().contato, mensagem);
+  }
 }

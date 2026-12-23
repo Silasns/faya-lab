@@ -512,7 +512,7 @@ section {
   align-items: center;
 }
 
-/* 2. Projetos */
+/* 4. Projetos */
 .projetos {
   display: grid;
   gap: 1.5rem;
@@ -614,17 +614,53 @@ section {
   background: var(--vermelho-endorfina);
 }
 
-/* 3. Serviços */
+/* 3. Serviços: lista de linhas; a linha inteira é um link para o WhatsApp */
 .servicos {
-  display: grid;
-  gap: 1.5rem;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  margin: 0;
   padding: 0;
+  border-top: 2px solid var(--preto-grafite);
   list-style: none;
 }
-.servicos li {
-  padding-top: 1rem;
-  border-top: 4px solid var(--vermelho);
+.servico {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1rem 1.25rem;
+  padding: 1.25rem 0.5rem;
+  border-bottom: 2px solid var(--preto-grafite);
+  color: inherit;
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+.servico:hover {
+  background: rgb(255 199 0 / 25%);
+}
+.servico:focus-visible {
+  outline: 3px solid var(--azul-faya);
+  outline-offset: -3px;
+}
+.servico__icone {
+  width: 4.5rem;
+  height: 3.5rem;
+  object-fit: contain;
+}
+.servico__texto {
+  display: grid;
+  gap: 0.15rem;
+}
+.servico h3 {
+  margin: 0;
+  font-size: 1.3rem;
+  line-height: 1.2;
+}
+.servico__seta {
+  width: 1.5rem;
+  height: 1.5rem;
+  transition: transform 0.2s;
+}
+.servico:hover .servico__seta,
+.servico:focus-visible .servico__seta {
+  transform: translate(0.25rem, -0.25rem);
 }
 
 /* 4. Depoimentos */

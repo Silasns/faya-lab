@@ -39,6 +39,14 @@ describe('conteúdo (mock)', () => {
     expect(decodeURIComponent(url)).toContain(contato.mensagem);
   });
 
+  it('o link do WhatsApp aceita uma mensagem própria (a do serviço)', async () => {
+    const { contato } = await new MockConfiguracoesRepository().obter();
+    const url = urlWhatsapp(contato, 'Olá, FAYA! Quero saber mais sobre Audiovisual.');
+    expect(url.startsWith(`https://wa.me/${contato.whatsapp}?text=`)).toBe(true);
+    expect(decodeURIComponent(url)).toContain('Quero saber mais sobre Audiovisual.');
+    expect(decodeURIComponent(url)).not.toContain(contato.mensagem);
+  });
+
   it('o menu tem, nesta ordem, Sobre, Serviços, Projetos e Eventos, todos visíveis, e destaca só "Encontre sua foto aqui"', async () => {
     const { itens } = await new MockMenuRepository().obter();
     expect(itens.filter((i) => !i.visivel)).toEqual([]);

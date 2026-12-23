@@ -38,15 +38,29 @@
   "servicos": {
     "titulo": "Nossos serviços.",
     "itens": [
-      { "nome": "Fotografia", "descricao": "Coberturas, ensaios e registros editoriais." },
-      { "nome": "Audiovisual", "descricao": "Vídeos, minidocs e conteúdo de marca." },
+      {
+        "nome": "Fotografia",
+        "descricao": "Coberturas, ensaios e registros editoriais.",
+        "icone": "img/icones/camera.svg",
+        "mensagem": "Olá, FAYA! Quero saber mais sobre Fotografia."
+      },
+      {
+        "nome": "Audiovisual",
+        "descricao": "Vídeos, minidocs e conteúdo de marca.",
+        "icone": "img/icones/filmadora.svg",
+        "mensagem": "Olá, FAYA! Quero saber mais sobre Audiovisual."
+      },
       {
         "nome": "Cobertura de eventos",
-        "descricao": "Registro completo de corridas, treinos e experiências esportivas."
+        "descricao": "Registro completo de corridas, treinos e experiências esportivas.",
+        "icone": "img/icones/tenis.svg",
+        "mensagem": "Olá, FAYA! Quero saber mais sobre Cobertura de eventos."
       },
       {
         "nome": "Direção criativa",
-        "descricao": "Conceito, roteiro e produção para marcas, projetos e eventos."
+        "descricao": "Conceito, roteiro e produção para marcas, projetos e eventos.",
+        "icone": "img/icones/claquete.svg",
+        "mensagem": "Olá, FAYA! Quero saber mais sobre Direção criativa."
       }
     ]
   },

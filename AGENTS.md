@@ -53,7 +53,7 @@ Componentes digitais do Figma (página 03 — Digital Components), para a histó
 - **Navegação:** seta para a esquerda em círculo só com contorno, seta para a direita em círculo preenchido de preto (servem de controle de carrossel) e seta diagonal ↗ dentro de um paralelogramo com contorno.
 - **Botão de contato "Entre em contato":** botão vermelho inclinado com ícone de balão de conversa.
 - Não há cards nem etiquetas no Figma.
-- Os textos dos botões no Figma usam uma fonte que parece fora da trinca Anton/Outfit/Manrope. O vermelho de "Ver galerias" é diferente do vermelho de "Entre em contato", e o primeiro não parece ser o Vermelho Endorfina. Confirmar com o Silas antes de copiar.
+- O botão "Ver galerias" usa o vermelho `#EE0121`, que não é o Vermelho Endorfina (`#FF1B1B`, usado no botão de contato). É um erro do Figma, a ser corrigido pela Mundana: ao construir o botão, use `--vermelho-endorfina`.
 
 Regras:
 

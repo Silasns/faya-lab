@@ -6,7 +6,7 @@ export interface ConteudoHome {
   ultimosEventos: UltimosEventos;
   projetos: Secao<Projeto>;
   servicos: Secao<Servico>;
-  depoimentos: Secao<Depoimento>;
+  depoimentos: Depoimentos;
   faixaFinal: FaixaFinal;
 }
 
@@ -50,10 +50,10 @@ export interface Servico {
   mensagem: string;
 }
 
-export interface Depoimento {
-  texto: string;
-  nome: string;
-  cargo: string;
+export interface Depoimentos {
+  titulo: string;
+  /** Etiqueta de cada tipo de depoimento. */
+  tipos: { atleta: string; contratante: string };
 }
 
 export interface FaixaFinal {

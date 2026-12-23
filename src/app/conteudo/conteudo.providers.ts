@@ -1,12 +1,14 @@
 import { Provider } from '@angular/core';
 import { ApoiadoresRepository } from './repositorios/apoiadores.repository';
 import { ConfiguracoesRepository } from './repositorios/configuracoes.repository';
+import { DepoimentosRepository } from './repositorios/depoimentos.repository';
 import { EventosRepository } from './repositorios/eventos.repository';
 import { HomeRepository } from './repositorios/home.repository';
 import { MenuRepository } from './repositorios/menu.repository';
 import {
   MockApoiadoresRepository,
   MockConfiguracoesRepository,
+  MockDepoimentosRepository,
   MockEventosRepository,
   MockHomeRepository,
   MockMenuRepository,
@@ -23,5 +25,6 @@ export function provideConteudo(): Provider[] {
     { provide: HomeRepository, useFactory: () => new MockHomeRepository() },
     { provide: EventosRepository, useFactory: () => new MockEventosRepository() },
     { provide: ApoiadoresRepository, useFactory: () => new MockApoiadoresRepository() },
+    { provide: DepoimentosRepository, useFactory: () => new MockDepoimentosRepository() },
   ];
 }

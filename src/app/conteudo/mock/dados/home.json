@@ -66,18 +66,7 @@
   },
   "depoimentos": {
     "titulo": "Quem já contou com a FAYA.",
-    "itens": [
-      {
-        "texto": "Depoimento curto de um cliente sobre o trabalho da FAYA.",
-        "nome": "Nome do cliente",
-        "cargo": "Cargo, empresa"
-      },
-      {
-        "texto": "Outro depoimento curto, de preferência com um resultado concreto.",
-        "nome": "Nome do cliente",
-        "cargo": "Cargo, empresa"
-      }
-    ]
+    "tipos": { "atleta": "Atleta", "contratante": "Contratante" }
   },
   "faixaFinal": {
     "titulo": "Tem uma história para contar?",

@@ -1,4 +1,7 @@
 {
+  "site": {
+    "url": "https://SEU-DOMINIO"
+  },
   "marca": {
     "nome": "FAYA LAB",
     "logoEscuro": "img/logo/logo-horizontal-preto.svg",
@@ -41,6 +44,11 @@
       "resultados": { "um": "1 evento encontrado", "varios": "{n} eventos encontrados" },
       "semResultado": "Nenhum evento encontrado com essa busca. Tente outros filtros.",
       "limparFiltros": "Limpar filtros"
+    },
+    "evento": {
+      "botaoFotos": "Ver minhas fotos na Fotop",
+      "fotosEmBreve": "Fotos em breve",
+      "voltar": "Voltar para os eventos"
     },
     "sobre": {
       "titulo": "Sobre a FAYA LAB",

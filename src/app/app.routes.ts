@@ -1,9 +1,11 @@
 import { Routes } from '@angular/router';
 import {
   resolverConfiguracoes,
+  resolverEvento,
   resolverEventos,
   resolverHome,
   resolverMenu,
+  tituloDoEvento,
 } from './conteudo/resolvers';
 import { Layout } from './shared/ui/layout/layout';
 
@@ -34,6 +36,12 @@ export const routes: Routes = [
         title: 'FAYA LAB · Eventos realizados',
         resolve: { eventos: resolverEventos },
         loadComponent: () => import('./features/eventos/eventos').then((m) => m.Eventos),
+      },
+      {
+        path: 'eventos/:slug',
+        title: tituloDoEvento,
+        resolve: { evento: resolverEvento },
+        loadComponent: () => import('./features/eventos/pagina-evento').then((m) => m.PaginaEvento),
       },
       {
         path: 'sobre',

@@ -1,5 +1,5 @@
 import { inject } from '@angular/core';
-import { ResolveFn } from '@angular/router';
+import { RedirectCommand, ResolveFn, Router } from '@angular/router';
 import { Configuracoes } from './modelos/configuracoes';
 import { Evento } from './modelos/evento';
 import { ConteudoHome } from './modelos/home';
@@ -16,3 +16,18 @@ export const resolverConfiguracoes: ResolveFn<Configuracoes> = () =>
 export const resolverMenu: ResolveFn<Menu> = () => inject(MenuRepository).obter();
 export const resolverHome: ResolveFn<ConteudoHome> = () => inject(HomeRepository).obter();
 export const resolverEventos: ResolveFn<Evento[]> = () => inject(EventosRepository).listar();
+
+/** Carrega o evento do endereço (/eventos/<slug>). Endereço sem evento vai para a página de erro. */
+export const resolverEvento: ResolveFn<Evento | RedirectCommand> = async (rota) => {
+  const eventos = inject(EventosRepository);
+  const router = inject(Router);
+  const evento = await eventos.buscarPorSlug(rota.paramMap.get('slug') ?? '');
+  return evento ?? new RedirectCommand(router.parseUrl('/404'));
+};
+
+/** Título da aba: "FAYA LAB · Nome do evento". */
+export const tituloDoEvento: ResolveFn<string> = async (rota) => {
+  const eventos = inject(EventosRepository);
+  const evento = await eventos.buscarPorSlug(rota.paramMap.get('slug') ?? '');
+  return `FAYA LAB · ${evento?.nome ?? 'Evento não encontrado'}`;
+};

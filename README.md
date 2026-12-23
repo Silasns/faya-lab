@@ -31,6 +31,7 @@ npm test         # build + servidor local + checagem das respostas (home e /even
 - [ ] Trocar imagens e vídeo de exemplo. Hero 1200x1500 e cards 800x1000; se mudar a proporção, ajuste `width`/`height` em `features/home/home.html`
 - [ ] Logo do Figma da Mundana no lugar do texto "FAYA LAB" (menu, história 1.3)
 - [ ] `SEU-DOMINIO` nas tags `og:` do `src/index.html` (prévia do link no WhatsApp)
+- [ ] `SEU-DOMINIO` em `site.url` de `configuracoes.json`: é o endereço usado na prévia de compartilhamento (og:image e og:url) da página de cada evento
 - [ ] Números e depoimentos reais
 - [ ] Trocar os 8 eventos de exemplo (nome termina com "(exemplo)") pelos eventos reais em `conteudo/mock/dados/eventos.json`: nome, slug, data (AAAA-MM-DD), cidade, estado, modalidade, texto curto, capa e link da Fotop (vazio quando ainda não há)
 
@@ -45,6 +46,7 @@ npm test         # build + servidor local + checagem das respostas (home e /even
 - **Rodapé** (`shared/ui/rodape`): fundo preto, logo claro, os mesmos links do menu, redes e links legais, e direitos reservados com o ano atual. Rede ou link legal com `url` vazio em `configuracoes.json` não aparece (hoje os links legais estão vazios, até a política de privacidade e os termos existirem).
 - **Últimos eventos** (home): carrossel (`shared/ui/carrossel`) com os 5 eventos mais recentes e um card final "Ver mais" que leva a `/eventos`. No celular arrasta com o dedo; no computador tem setas e barra de progresso; não gira sozinho. Sem eventos cadastrados, a seção some. O card (`shared/ui/card-evento`) é o mesmo que a lista de eventos usa.
 - **Eventos realizados** (`/eventos`): lista todos os eventos do mais recente ao mais antigo, com busca pelo nome (sem depender de acento ou maiúscula) e filtros de estado, cidade e modalidade, que se combinam. As opções dos filtros vêm dos eventos cadastrados; escolher um estado mostra só as cidades dele e limpa a cidade que não pertence a ele. A seleção fica no endereço (`?busca=...&estado=...`), então dá para voltar e compartilhar. A lógica está em `conteudo/filtros-eventos.ts`.
+- **Página do evento** (`/eventos/<slug>`): o build gera uma página por evento cadastrado (`getPrerenderParams` em `app.routes.server.ts`). Mostra capa, nome, data, cidade/UF, modalidade, o botão "Ver minhas fotos na Fotop" (em nova aba; sem link cadastrado vira "Fotos em breve") e o texto curto do evento, sem outras fotos. O título da aba e a prévia do link (og:title, og:image, og:description) são do próprio evento. Endereço de evento que não existe vai para a página de erro.
 - **Itens do menu** vêm de `conteudo/mock/dados/menu.json`: `rota`, `secao` (rola até a seção da home, mesmo partindo de outra página) ou `whatsapp`. Item com `visivel: false` não aparece (use para esconder um item). O item Projetos leva à página `/projetos`.
 - **Vídeos** usam `preload="none"`: só baixam quando alguém passa o mouse no card.
 - **Fontes** Outfit e Manrope vêm do npm (`@fontsource`), sem depender do Google Fonts.

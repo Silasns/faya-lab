@@ -151,6 +151,61 @@ section {
   font-size: 1.15rem;
 }
 
+/* Página do evento: o botão da Fotop aparece sem rolar, no celular e no computador */
+.evento {
+  display: grid;
+  gap: 1.25rem;
+  padding: 1.5rem 5vw 5rem;
+}
+.evento__voltar {
+  justify-self: start;
+  font-weight: 600;
+  text-decoration: none;
+}
+.evento__voltar:hover {
+  text-decoration: underline;
+}
+.evento__conteudo {
+  display: grid;
+  gap: 1.25rem;
+}
+.evento__capa img {
+  width: auto;
+  height: min(40svh, 24rem);
+  aspect-ratio: 4 / 5;
+  border-radius: 1rem;
+  object-fit: cover;
+}
+.evento__info {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+}
+.evento__info h1 {
+  font-size: clamp(2rem, 8vw, 3.5rem);
+}
+.evento__dados {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  font-weight: 600;
+  list-style: none;
+}
+.evento__em-breve {
+  margin: 0;
+  padding: 0.7rem 1.4rem;
+  border: 2px solid var(--preto-grafite);
+  border-radius: 0.6rem;
+  font: 700 1rem var(--titulo);
+}
+.evento__texto {
+  max-width: 38rem;
+  margin: 0;
+  font-size: 1.1rem;
+}
+
 /* Páginas simples (Sobre, Projetos, erro): conteúdo na altura da tela */
 .pagina {
   display: grid;
@@ -615,6 +670,19 @@ blockquote p {
 
 /* Computador: links no topo e sem hambúrguer nem barra de baixo */
 @media (min-width: 768px) {
+  .evento {
+    padding-top: 2.5rem;
+  }
+  .evento__conteudo {
+    grid-template-columns: minmax(0, 26rem) minmax(0, 1fr);
+    align-items: start;
+    gap: 3rem;
+  }
+  .evento__capa img {
+    width: 100%;
+    height: auto;
+    max-height: calc(100svh - 12rem);
+  }
   .filtros {
     grid-template-columns: 2fr 1fr 1.4fr 1.4fr;
     align-items: end;

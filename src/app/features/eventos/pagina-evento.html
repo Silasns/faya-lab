@@ -1,0 +1,35 @@
+@let t = configuracoes().textos.evento;
+@let e = evento();
+
+<main class="evento">
+  <a class="evento__voltar" routerLink="/eventos">← {{ t.voltar }}</a>
+
+  <article class="evento__conteudo">
+    <div class="evento__capa">
+      <img [ngSrc]="e.capa" width="800" height="1000" priority [alt]="e.nome" />
+    </div>
+
+    <div class="evento__info">
+      <h1>{{ e.nome }}</h1>
+
+      <ul class="evento__dados">
+        <li>
+          <time [attr.datetime]="e.data">{{ data() }}</time>
+        </li>
+        <li>{{ local() }}</li>
+        <li>{{ e.modalidade }}</li>
+      </ul>
+
+      @if (e.linkFotop) {
+        <a appBotao="vermelho" [href]="e.linkFotop" target="_blank" rel="noopener">
+          {{ t.botaoFotos }}
+          <img class="botao__seta" [src]="menu().setas.clara" alt="" aria-hidden="true" />
+        </a>
+      } @else {
+        <p class="evento__em-breve">{{ t.fotosEmBreve }}</p>
+      }
+
+      <p class="evento__texto">{{ e.textoCurto }}</p>
+    </div>
+  </article>
+</main>

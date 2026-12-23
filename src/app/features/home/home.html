@@ -1,10 +1,26 @@
+@let c = conteudo();
+@let cfg = configuracoes();
+
 <header class="topo">
-  <a class="logo" href="#">FAYA<small>LAB</small></a>
+  <a class="logo" routerLink="/">{{ cfg.marca.nome }}</a>
   <nav>
-    <a href="#projetos">Projetos</a>
-    <a href="#servicos">Serviços</a>
-    <a [href]="site.contato.fotop" target="_blank">Encontre sua foto</a>
-    <a class="btn" [href]="whatsapp" target="_blank">Orçar meu evento</a>
+    @for (item of itensMenu(); track item.rotulo) {
+      @switch (item.tipo) {
+        @case ('rota') {
+          <a [class.btn]="item.destaque" [routerLink]="item.destino">{{ item.rotulo }}</a>
+        }
+        @case ('secao') {
+          <a [class.btn]="item.destaque" routerLink="/" [fragment]="item.destino">{{
+            item.rotulo
+          }}</a>
+        }
+        @case ('whatsapp') {
+          <a [class.btn]="item.destaque" [href]="whatsapp()" target="_blank" rel="noopener">{{
+            item.rotulo
+          }}</a>
+        }
+      }
+    }
   </nav>
 </header>
 
@@ -13,30 +29,32 @@
   <section class="hero">
     <div>
       <!-- Temporário: sai junto com public/acompanhamento (história 6.8) -->
-      <a class="selo" href="/acompanhamento/index.html">Em Construção</a>
-      <p class="kicker">{{ site.hero.kicker }}</p>
-      <h1>{{ site.hero.titulo }}</h1>
-      <p>{{ site.hero.subtitulo }}</p>
+      <a class="selo" href="/acompanhamento/index.html">{{ c.selo }}</a>
+      <p class="kicker">{{ c.hero.kicker }}</p>
+      <h1>{{ c.hero.titulo }}</h1>
+      <p>{{ c.hero.subtitulo }}</p>
       <div class="ctas">
-        <a class="btn" [href]="whatsapp" target="_blank">Orçar meu evento</a>
-        <a [href]="site.contato.fotop" target="_blank">Correu com a gente? Encontre sua foto ↗</a>
+        <a class="btn" [href]="whatsapp()" target="_blank" rel="noopener">{{
+          c.hero.botaoOrcamento
+        }}</a>
+        <a [href]="cfg.contato.fotop" target="_blank" rel="noopener">{{ c.hero.linkFoto }}</a>
       </div>
       <ul class="numeros">
-        @for (n of site.numeros; track n.rotulo) {
+        @for (n of c.numeros; track n.rotulo) {
           <li>
             <strong>{{ n.valor }}</strong>{{ n.rotulo }}
           </li>
         }
       </ul>
     </div>
-    <img ngSrc="img/hero.jpg" width="1200" height="1500" priority [alt]="site.hero.titulo" />
+    <img ngSrc="img/hero.jpg" width="1200" height="1500" priority [alt]="c.hero.titulo" />
   </section>
 
   <!-- 2. Projetos: no computador, o vídeo toca ao passar o mouse -->
   <section id="projetos">
-    <h2>Histórias em movimento.</h2>
+    <h2>{{ c.projetos.titulo }}</h2>
     <div class="projetos">
-      @for (p of site.projetos; track p.titulo) {
+      @for (p of c.projetos.itens; track p.titulo) {
         <article data-reveal>
           <div class="midia">
             <img [ngSrc]="p.capa" width="800" height="1000" [alt]="p.titulo" />
@@ -62,9 +80,9 @@
 
   <!-- 3. Serviços -->
   <section id="servicos">
-    <h2>Nossos serviços.</h2>
+    <h2>{{ c.servicos.titulo }}</h2>
     <ul class="servicos">
-      @for (s of site.servicos; track s.nome) {
+      @for (s of c.servicos.itens; track s.nome) {
         <li data-reveal>
           <h3>{{ s.nome }}</h3>
           <p>{{ s.descricao }}</p>
@@ -75,9 +93,9 @@
 
   <!-- 4. Depoimentos -->
   <section>
-    <h2>Quem já contou com a FAYA.</h2>
+    <h2>{{ c.depoimentos.titulo }}</h2>
     <div class="depoimentos">
-      @for (d of site.depoimentos; track $index) {
+      @for (d of c.depoimentos.itens; track $index) {
         <blockquote data-reveal>
           <p>“{{ d.texto }}”</p>
           <footer>{{ d.nome }} · {{ d.cargo }}</footer>
@@ -88,23 +106,26 @@
 
   <!-- 5. Contato -->
   <section class="contato">
-    <h2>Tem uma história para contar?</h2>
-    <p>Conte sobre o seu evento ou projeto. A gente responde pelo WhatsApp.</p>
-    <a class="btn" [href]="whatsapp" target="_blank">Falar com a FAYA</a>
+    <h2>{{ c.contato.titulo }}</h2>
+    <p>{{ c.contato.texto }}</p>
+    <a class="btn" [href]="whatsapp()" target="_blank" rel="noopener">{{ c.contato.botao }}</a>
   </section>
 </main>
 
-<!-- 6. Rodapé -->
+<!-- 6. Rodapé (a versão final vem na história 1.4) -->
 <footer class="rodape">
-  <span>© FAYA LAB</span>
-  <a [href]="site.contato.instagram" target="_blank">Instagram</a>
-  <a [href]="site.contato.fotop" target="_blank">Encontre sua foto</a>
+  <span>© {{ ano }} {{ cfg.marca.nome }}. {{ cfg.textos.direitosReservados }}</span>
+  @for (rede of redes(); track rede.nome) {
+    <a [href]="rede.url" target="_blank" rel="noopener">{{ rede.nome }}</a>
+  }
 </footer>
 
-<!-- Barra fixa do celular: aparece quando o hero sai da tela (ver app.ts) -->
+<!-- Barra fixa do celular: aparece quando o hero sai da tela (ver home.ts) -->
 @if (mostrarBarra()) {
   <nav class="barra" animate.enter="entrar" animate.leave="sair">
-    <a [href]="site.contato.fotop" target="_blank">Minhas fotos</a>
-    <a class="btn" [href]="whatsapp" target="_blank">Orçar meu evento</a>
+    <a [href]="cfg.contato.fotop" target="_blank" rel="noopener">{{ c.barraCelular.foto }}</a>
+    <a class="btn" [href]="whatsapp()" target="_blank" rel="noopener">{{
+      c.barraCelular.orcamento
+    }}</a>
   </nav>
 }

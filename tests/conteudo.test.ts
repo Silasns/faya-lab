@@ -1,0 +1,77 @@
+import { describe, expect, it } from 'vitest';
+import { provideConteudo } from '../src/app/conteudo/conteudo.providers';
+import {
+  MockConfiguracoesRepository,
+  MockEventosRepository,
+  MockHomeRepository,
+  MockMenuRepository,
+} from '../src/app/conteudo/mock/mock-repositorios';
+import { ConfiguracoesRepository } from '../src/app/conteudo/repositorios/configuracoes.repository';
+import { EventosRepository } from '../src/app/conteudo/repositorios/eventos.repository';
+import { HomeRepository } from '../src/app/conteudo/repositorios/home.repository';
+import { MenuRepository } from '../src/app/conteudo/repositorios/menu.repository';
+import { urlWhatsapp } from '../src/app/conteudo/whatsapp';
+
+/** Junta todos os textos de um objeto, para conferir que nenhum ficou vazio. */
+function textosVazios(valor: unknown, caminho = ''): string[] {
+  if (typeof valor === 'string') return valor.trim() ? [] : [caminho];
+  if (Array.isArray(valor)) return valor.flatMap((v, i) => textosVazios(v, `${caminho}[${i}]`));
+  if (valor && typeof valor === 'object') {
+    return Object.entries(valor).flatMap(([k, v]) => textosVazios(v, `${caminho}.${k}`));
+  }
+  return [];
+}
+
+describe('conteúdo (mock)', () => {
+  it('as configurações trazem os feature toggles com valor padrão', async () => {
+    const configuracoes = await new MockConfiguracoesRepository().obter();
+    expect(configuracoes.featureToggles).toEqual({ apoiadoresGeraisNoEvento: false });
+    expect(configuracoes.contato.whatsapp).not.toBe('');
+  });
+
+  it('o link do WhatsApp leva a mensagem pronta', async () => {
+    const { contato } = await new MockConfiguracoesRepository().obter();
+    const url = urlWhatsapp(contato);
+    expect(url).toContain(`https://wa.me/${contato.whatsapp}?text=`);
+    expect(decodeURIComponent(url)).toContain(contato.mensagem);
+  });
+
+  it('o menu esconde Sobre e Portfólio e destaca só "Encontre sua foto aqui"', async () => {
+    const { itens } = await new MockMenuRepository().obter();
+    const ocultos = itens.filter((i) => !i.visivel).map((i) => i.rotulo);
+    expect(ocultos.sort()).toEqual(['Portfólio', 'Sobre']);
+    expect(itens.filter((i) => i.destaque).map((i) => i.rotulo)).toEqual([
+      'Encontre sua foto aqui',
+    ]);
+    expect(itens.find((i) => i.rotulo === 'Contato')?.tipo).toBe('whatsapp');
+  });
+
+  it('a home não tem nenhum texto vazio (o vídeo é opcional)', async () => {
+    const home = await new MockHomeRepository().obter();
+    const vazios = textosVazios(home).filter((c) => !c.endsWith('.video'));
+    expect(vazios).toEqual([]);
+  });
+
+  it('os eventos vêm de um repository assíncrono', async () => {
+    const eventos = new MockEventosRepository();
+    expect(Array.isArray(await eventos.listar())).toBe(true);
+    expect(await eventos.buscarPorSlug('nao-existe')).toBeUndefined();
+  });
+
+  it('trocar a fonte do conteúdo é mudar só a lista de providers', () => {
+    const providers = provideConteudo() as {
+      provide: unknown;
+      useFactory: () => unknown;
+    }[];
+    const esperado = new Map<unknown, unknown>([
+      [ConfiguracoesRepository, MockConfiguracoesRepository],
+      [MenuRepository, MockMenuRepository],
+      [HomeRepository, MockHomeRepository],
+      [EventosRepository, MockEventosRepository],
+    ]);
+    expect(providers).toHaveLength(esperado.size);
+    for (const { provide, useFactory } of providers) {
+      expect(useFactory()).toBeInstanceOf(esperado.get(provide));
+    }
+  });
+});

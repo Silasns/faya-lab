@@ -13,22 +13,23 @@ npm test         # build + servidor local + checagem das respostas (home e /even
 
 ## Onde mexer
 
-| O quê                                                    | Arquivo                       |
-| -------------------------------------------------------- | ----------------------------- |
-| Textos, links, números, projetos, serviços e depoimentos | `src/app/content.json`        |
-| Endereços (rotas) do site                                | `src/app/app.routes.ts`       |
-| Home: estrutura, animações e barra de CTAs do celular    | `src/app/features/home`       |
-| Página de eventos (casca)                                | `src/app/features/eventos`    |
-| Página de erro (404) e peças compartilhadas              | `src/app/shared/ui`           |
-| Cores, fontes e layout                                   | `src/styles.css`              |
-| Fotos e vídeos                                           | `public/img` e `public/video` |
+| O quê                                                 | Arquivo                       |
+| ----------------------------------------------------- | ----------------------------- |
+| Textos, links, menu, projetos, serviços e depoimentos | `src/app/conteudo/mock/dados` |
+| Tipos do conteúdo e fonte dos dados (repositories)    | `src/app/conteudo`            |
+| Endereços (rotas) do site                             | `src/app/app.routes.ts`       |
+| Home: estrutura, animações e barra de CTAs do celular | `src/app/features/home`       |
+| Página de eventos (casca)                             | `src/app/features/eventos`    |
+| Página de erro (404) e peças compartilhadas           | `src/app/shared/ui`           |
+| Cores, fontes e layout                                | `src/styles.css`              |
+| Fotos e vídeos                                        | `public/img` e `public/video` |
 
 ## Antes de publicar
 
-- [ ] WhatsApp (55 + DDD + número) e mensagem pronta em `content.json`
-- [ ] Link da FAYA na Fotop e Instagram em `content.json`
-- [ ] Trocar imagens e vídeo de exemplo. Hero 1200x1500 e cards 800x1000; se mudar a proporção, ajuste `width`/`height` no `app.html`
-- [ ] Logo do Figma da Mundana no lugar do texto "FAYA LAB" (`app.html`)
+- [ ] WhatsApp (55 + DDD + número) e mensagem pronta em `configuracoes.json`
+- [ ] Link da FAYA na Fotop e Instagram em `configuracoes.json`
+- [ ] Trocar imagens e vídeo de exemplo. Hero 1200x1500 e cards 800x1000; se mudar a proporção, ajuste `width`/`height` em `features/home/home.html`
+- [ ] Logo do Figma da Mundana no lugar do texto "FAYA LAB" (menu, história 1.3)
 - [ ] `SEU-DOMINIO` nas tags `og:` do `src/index.html` (prévia do link no WhatsApp)
 - [ ] Números e depoimentos reais
 
@@ -42,4 +43,5 @@ npm test         # build + servidor local + checagem das respostas (home e /even
 - **Vídeos** usam `preload="none"`: só baixam quando alguém passa o mouse no card.
 - **Fontes** Outfit e Manrope vêm do npm (`@fontsource`), sem depender do Google Fonts.
 - Quem ativa "reduzir movimento" no sistema vê a página sem animações.
-- Toda mudança no `content.json` precisa de novo build e deploy.
+- **Conteúdo por repository:** as telas não leem JSON direto. Cada rota carrega o conteúdo por um repository assíncrono (`src/app/conteudo/repositorios`), e hoje o adaptador de mock lê os JSON de `conteudo/mock/dados`. Para usar o CMS ou a Fotop, crie os adaptadores e troque só `provideConteudo()` no `app.config.ts`. Os feature toggles ficam em `configuracoes.json`, cada um com valor padrão.
+- Toda mudança nos JSON do conteúdo precisa de novo build e deploy.

@@ -8,6 +8,6 @@ export interface Evento {
   modalidade: string;
   textoCurto: string;
   capa: string;
-  /** Página do evento na Fotop, onde ficam as fotos à venda. */
+  /** Página do evento na Fotop, onde ficam as fotos à venda. Vazio quando ainda não há link. */
   linkFotop: string;
 }

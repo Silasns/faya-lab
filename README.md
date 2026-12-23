@@ -32,6 +32,7 @@ npm test         # build + servidor local + checagem das respostas (home e /even
 - [ ] Logo do Figma da Mundana no lugar do texto "FAYA LAB" (menu, história 1.3)
 - [ ] `SEU-DOMINIO` nas tags `og:` do `src/index.html` (prévia do link no WhatsApp)
 - [ ] Números e depoimentos reais
+- [ ] Trocar os 8 eventos de exemplo (nome termina com "(exemplo)") pelos eventos reais em `conteudo/mock/dados/eventos.json`: nome, slug, data (AAAA-MM-DD), cidade, estado, modalidade, texto curto, capa e link da Fotop (vazio quando ainda não há)
 
 ## Como funciona
 
@@ -42,6 +43,7 @@ npm test         # build + servidor local + checagem das respostas (home e /even
 - **Peças da marca** (`shared/ui`): botão inclinado `appBotao` (preto, `appBotao="vermelho"` ou `"claro"`, com hover e foco visível) e `<app-grafismo tipo cor numero>`, que usa os SVGs de `public/img/grafismos`.
 - **Menu** (`shared/ui/menu`, dentro de `shared/ui/layout`, que envolve todas as páginas): não fica fixo ao rolar. No celular só o logo, o botão "Encontre sua foto" e o hambúrguer ficam à vista; o hambúrguer fecha com Esc (o foco volta ao botão) e ao escolher um item. A barra de baixo, só com o botão, aparece depois que o hero sai da tela (um `IntersectionObserver` confere a cada página; páginas sem hero não têm a barra). No computador os dois somem.
 - **Rodapé** (`shared/ui/rodape`): fundo preto, logo claro, os mesmos links do menu, redes e links legais, e direitos reservados com o ano atual. Rede ou link legal com `url` vazio em `configuracoes.json` não aparece (hoje os links legais estão vazios, até a política de privacidade e os termos existirem).
+- **Últimos eventos** (home): carrossel (`shared/ui/carrossel`) com os 5 eventos mais recentes e um card final "Ver mais" que leva a `/eventos`. No celular arrasta com o dedo; no computador tem setas e barra de progresso; não gira sozinho. Sem eventos cadastrados, a seção some. O card (`shared/ui/card-evento`) é o mesmo que a lista de eventos usa.
 - **Itens do menu** vêm de `conteudo/mock/dados/menu.json`: `rota`, `secao` (rola até a seção da home, mesmo partindo de outra página) ou `whatsapp`. Item com `visivel: false` não aparece (use para esconder um item). O item Projetos leva à página `/projetos`.
 - **Vídeos** usam `preload="none"`: só baixam quando alguém passa o mouse no card.
 - **Fontes** Outfit e Manrope vêm do npm (`@fontsource`), sem depender do Google Fonts.

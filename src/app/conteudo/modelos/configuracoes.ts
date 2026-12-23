@@ -55,6 +55,7 @@ export interface FeatureToggles {
 
 export interface TextosGerais {
   direitosReservados: string;
+  carrossel: { anterior: string; proximo: string };
   eventos: TextosPaginaSimples;
   sobre: TextosPaginaSimples;
   projetos: TextosPaginaSimples;

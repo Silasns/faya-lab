@@ -22,6 +22,12 @@ export class TituloPalavras {
       movimento = gsap.matchMedia();
       movimento.add(SEM_PEDIDO_DE_MENOS_MOVIMENTO, () => {
         const divisao = SplitText.create(elemento, { type: 'words', mask: 'words' });
+        // A máscara corta o que passa da caixa da linha; sem folga em cima, o acento das
+        // maiúsculas (como o Ú de ÚLTIMOS) some.
+        for (const mascara of divisao.masks as HTMLElement[]) {
+          mascara.style.paddingTop = '0.25em';
+          mascara.style.marginTop = '-0.25em';
+        }
         gsap.from(divisao.words, { yPercent: 100, stagger: 0.08, scrollTrigger: elemento });
         return () => divisao.revert();
       });

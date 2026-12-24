@@ -461,6 +461,88 @@ html:has(.ampliador[open]) {
   font-weight: 700;
 }
 
+/* Card de projeto: capa com cantos de câmera, título e categoria */
+.card-projeto {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  transition: opacity 0.25s;
+}
+.card-projeto__midia {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 0.9rem;
+  background: var(--preto-grafite);
+}
+.card-projeto__midia img {
+  width: 100%;
+  height: auto;
+}
+.card-projeto__midia video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.card-projeto--tocando .card-projeto__midia video {
+  opacity: 1;
+}
+/* Cantos de câmera: quatro cantos em L (o enquadramento do visor) desenhados sobre a capa */
+.card-projeto__midia::after {
+  content: '';
+  position: absolute;
+  inset: 0.75rem;
+  background:
+    linear-gradient(var(--bege-base), var(--bege-base)) top left / 1.75rem 2px no-repeat,
+    linear-gradient(var(--bege-base), var(--bege-base)) top left / 2px 1.75rem no-repeat,
+    linear-gradient(var(--bege-base), var(--bege-base)) top right / 1.75rem 2px no-repeat,
+    linear-gradient(var(--bege-base), var(--bege-base)) top right / 2px 1.75rem no-repeat,
+    linear-gradient(var(--bege-base), var(--bege-base)) bottom left / 1.75rem 2px no-repeat,
+    linear-gradient(var(--bege-base), var(--bege-base)) bottom left / 2px 1.75rem no-repeat,
+    linear-gradient(var(--bege-base), var(--bege-base)) bottom right / 1.75rem 2px no-repeat,
+    linear-gradient(var(--bege-base), var(--bege-base)) bottom right / 2px 1.75rem no-repeat;
+  pointer-events: none;
+  transition: inset 0.25s;
+}
+.card-projeto:hover .card-projeto__midia::after,
+.card-projeto:focus-visible .card-projeto__midia::after {
+  inset: 0.35rem;
+}
+.card-projeto h3 {
+  margin: 0 0 0.15rem;
+  font-size: 1.3rem;
+  line-height: 1.2;
+}
+.card-projeto p {
+  margin: 0;
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.card-projeto:focus-visible {
+  outline: 3px solid var(--amarelo-pulso);
+  outline-offset: 6px;
+}
+
+/* Página Projetos: fundo Preto Grafite e grid desencontrado (no celular, uma coluna) */
+.lista-projetos {
+  display: grid;
+  gap: 2rem;
+  padding: 3rem 5vw 5rem;
+  background: var(--preto-grafite);
+  color: var(--bege-base);
+}
+.lista-projetos__grade {
+  display: grid;
+  gap: 3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
 /* Páginas simples (Sobre, Projetos, erro): conteúdo na altura da tela */
 .pagina {
   display: grid;
@@ -1029,6 +1111,15 @@ html:has(.ampliador[open]) {
 
 /* Computador: links no topo e sem hambúrguer nem barra de baixo */
 @media (min-width: 768px) {
+  .lista-projetos__grade {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 4rem 3rem;
+  }
+  /* Desencontrado: a segunda coluna começa mais abaixo */
+  .lista-projetos__grade li:nth-child(even) {
+    margin-top: 6rem;
+  }
   .projeto {
     padding-top: 2.5rem;
   }
@@ -1149,6 +1240,14 @@ html:has(.ampliador[open]) {
     bottom: auto;
     left: auto;
     width: min(30vw, 24rem);
+  }
+}
+
+/* Computador com mouse: passar o mouse (ou o foco) num card apaga um pouco os outros */
+@media (min-width: 768px) and (hover: hover) {
+  .lista-projetos__grade:has(.card-projeto:hover) .card-projeto:not(:hover),
+  .lista-projetos__grade:has(.card-projeto:focus-visible) .card-projeto:not(:focus-visible) {
+    opacity: 0.35;
   }
 }
 

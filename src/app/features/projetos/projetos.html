@@ -1,0 +1,16 @@
+@let t = configuracoes().textos.projetos;
+
+<main class="lista-projetos">
+  <h1>{{ t.titulo }}</h1>
+
+  @if (projetos().length) {
+    <ul class="lista-projetos__grade">
+      @for (projeto of projetos(); track projeto.slug) {
+        <li><app-card-projeto [projeto]="projeto" /></li>
+      }
+    </ul>
+  } @else {
+    <p>{{ t.texto }}</p>
+    <a appBotao="claro" routerLink="/">{{ t.voltar }}</a>
+  }
+</main>

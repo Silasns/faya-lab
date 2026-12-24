@@ -8,6 +8,7 @@ import {
   resolverHome,
   resolverMenu,
   resolverProjeto,
+  resolverProjetos,
   tituloDoEvento,
   tituloDoProjeto,
 } from './conteudo/resolvers';
@@ -67,6 +68,7 @@ export const routes: Routes = [
       {
         path: 'projetos',
         title: 'FAYA LAB · Projetos',
+        resolve: { projetos: resolverProjetos },
         loadComponent: () => import('./features/projetos/projetos').then((m) => m.Projetos),
       },
       // `/404` sai do build como HTML pronto: é a página de erro que a hospedagem estática serve

@@ -53,6 +53,22 @@
       "fotosEmBreve": "Fotos em breve",
       "voltar": "Voltar para os eventos"
     },
+    "ampliador": {
+      "dialogo": "Foto ampliada",
+      "ampliar": "Ampliar foto",
+      "fechar": "Fechar",
+      "anterior": "Foto anterior",
+      "proximo": "Próxima foto",
+      "contador": "{atual} de {total}"
+    },
+    "projeto": {
+      "voltar": "Voltar para os projetos",
+      "creditos": "Créditos",
+      "fotos": "Fotos",
+      "bastidores": "Bastidores",
+      "queroAlgoAssim": "Quero algo assim",
+      "mensagemQueroAlgoAssim": "Olá, FAYA! Vi o projeto {projeto} e quero algo assim."
+    },
     "sobre": {
       "titulo": "Sobre a FAYA LAB",
       "texto": "Em breve você conhece melhor a FAYA LAB por aqui.",

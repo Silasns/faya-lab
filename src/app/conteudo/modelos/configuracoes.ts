@@ -75,6 +75,32 @@ export interface TextosEvento {
   voltar: string;
 }
 
+/** Textos da janela que mostra a foto em tela cheia. */
+export interface TextosAmpliador {
+  /** Nome da janela para leitores de tela. */
+  dialogo: string;
+  /** Rótulo do botão de cada foto da galeria (a descrição da foto vem depois). */
+  ampliar: string;
+  fechar: string;
+  anterior: string;
+  proximo: string;
+  /** `{atual}` e `{total}` viram os números (ex.: "3 de 7"). */
+  contador: string;
+}
+
+/** Textos da página de um projeto. */
+export interface TextosProjeto {
+  voltar: string;
+  creditos: string;
+  /** Títulos das duas galerias. */
+  fotos: string;
+  bastidores: string;
+  /** Botão no fim da página, que abre o WhatsApp. */
+  queroAlgoAssim: string;
+  /** Mensagem pronta do WhatsApp; `{projeto}` vira o título do projeto. */
+  mensagemQueroAlgoAssim: string;
+}
+
 /** Textos de uma página que ainda é só uma casca. */
 export interface TextosPaginaSimples {
   titulo: string;
@@ -95,6 +121,8 @@ export interface TextosGerais {
   apoiadores: { titulo: string };
   eventos: TextosEventos;
   evento: TextosEvento;
+  projeto: TextosProjeto;
+  ampliador: TextosAmpliador;
   sobre: TextosPaginaSimples;
   projetos: TextosPaginaSimples;
   naoEncontrada: { titulo: string; texto: string; irParaHome: string; verEventos: string };

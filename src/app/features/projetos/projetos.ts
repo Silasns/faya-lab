@@ -1,14 +1,21 @@
 import { Component, input } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { Configuracoes } from '../../conteudo/modelos/configuracoes';
-import { PaginaEmBreve } from '../../shared/ui/pagina-em-breve/pagina-em-breve';
+import { Projeto } from '../../conteudo/modelos/projeto';
+import { Botao } from '../../shared/ui/botao/botao';
+import { CardProjeto } from '../../shared/ui/card-projeto/card-projeto';
 
-// Casca da página "Projetos". O conteúdo entra no Épico 4.
+/**
+ * Página Projetos: todos os trabalhos da FAYA, na ordem do conteúdo, em um grid desencontrado
+ * (cards em retrato e paisagem) sobre fundo Preto Grafite. Sem filtros.
+ */
 @Component({
   selector: 'app-projetos',
-  imports: [PaginaEmBreve],
-  template: `<app-pagina-em-breve [textos]="configuracoes().textos.projetos" />`,
+  imports: [RouterLink, Botao, CardProjeto],
+  templateUrl: './projetos.html',
 })
 export class Projetos {
-  // Vem da rota (ver `resolve` em app.routes.ts).
+  // Vêm da rota (ver `resolve` em app.routes.ts) e do layout.
   readonly configuracoes = input.required<Configuracoes>();
+  readonly projetos = input.required<Projeto[]>();
 }

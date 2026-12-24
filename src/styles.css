@@ -267,6 +267,282 @@ section {
   outline-offset: 3px;
 }
 
+/* Página do projeto: imagem grande no topo, texto, créditos e galerias */
+.projeto {
+  display: grid;
+  gap: 1.5rem;
+  padding: 1.5rem 5vw 5rem;
+}
+.projeto__voltar {
+  justify-self: start;
+  font-weight: 600;
+  text-decoration: none;
+}
+.projeto__voltar:hover {
+  text-decoration: underline;
+}
+.projeto__capa {
+  width: 100%;
+  height: auto;
+  max-height: 70svh;
+  aspect-ratio: 16 / 9;
+  border-radius: 1rem;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+.projeto__info {
+  display: grid;
+  gap: 1rem;
+  max-width: 46rem;
+}
+.projeto__info h1 {
+  font-size: clamp(2.2rem, 7vw, 4rem);
+}
+.projeto__meta {
+  margin: 0;
+  font: 700 0.9rem var(--titulo);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.projeto__texto {
+  margin: 0;
+  font-size: 1.15rem;
+}
+.projeto__subtitulo {
+  margin: 0.5rem 0 0.75rem;
+  font: 700 0.9rem var(--titulo);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.projeto__creditos dl {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+}
+.projeto__creditos dl div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.75rem;
+}
+.projeto__creditos dt {
+  min-width: 9rem;
+  font-weight: 700;
+}
+.projeto__creditos dd {
+  margin: 0;
+}
+
+.projeto__acao {
+  margin-top: 3rem;
+}
+
+/* Galeria: duas fotos grandes e três menores, em ciclo de cinco (no celular, as menores vão duas por linha) */
+.galeria {
+  display: grid;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+.galeria h2 {
+  margin: 0;
+}
+.galeria__grade {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(6, 1fr);
+  align-items: start;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.galeria__botao,
+.projeto__capa-botao {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0.75rem;
+  background: none;
+  cursor: zoom-in;
+}
+.galeria__botao:focus-visible,
+.projeto__capa-botao:focus-visible {
+  outline: 3px solid var(--azul-faya);
+  outline-offset: 3px;
+}
+.galeria__foto img {
+  width: 100%;
+  height: auto;
+  border-radius: 0.75rem;
+}
+.galeria__foto--grande,
+.galeria__foto--ultima {
+  grid-column: span 6;
+}
+.galeria__foto--pequena {
+  grid-column: span 3;
+}
+
+/* Foto em tela cheia (janela nativa <dialog>): fundo escuro, foto inteira, botões nos cantos */
+html:has(.ampliador[open]) {
+  overflow: hidden;
+}
+.ampliador {
+  width: 100vw;
+  max-width: none;
+  height: 100svh;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: rgb(13 13 13 / 98%);
+  color: var(--bege-base);
+}
+.ampliador::backdrop {
+  background: transparent;
+}
+.ampliador__palco {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  touch-action: pan-y;
+}
+/* Tamanhos em unidades da tela: porcentagem não funciona aqui e a foto saía maior que a janela */
+.ampliador__foto {
+  width: auto;
+  max-width: 100vw;
+  height: auto;
+  max-height: 100svh;
+  padding: 3.5rem 0.5rem;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.ampliador__botao {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 2px solid var(--bege-base);
+  border-radius: 50%;
+  background: rgb(13 13 13 / 70%);
+  color: var(--bege-base);
+  font: 400 2rem/1 var(--titulo);
+  cursor: pointer;
+}
+.ampliador__botao:hover {
+  background: var(--vermelho-endorfina);
+}
+.ampliador__botao:focus-visible {
+  outline: 3px solid var(--amarelo-pulso);
+  outline-offset: 3px;
+}
+.ampliador__fechar {
+  top: 0.75rem;
+  right: 0.75rem;
+}
+.ampliador__anterior,
+.ampliador__proxima {
+  top: 50%;
+  margin-top: -1.5rem;
+}
+.ampliador__anterior {
+  left: 0.75rem;
+}
+.ampliador__proxima {
+  right: 0.75rem;
+}
+.ampliador__contador {
+  position: absolute;
+  bottom: 1rem;
+  left: 50%;
+  margin: 0;
+  transform: translateX(-50%);
+  font-weight: 700;
+}
+
+/* Card de projeto: capa com cantos de câmera, título e categoria */
+.card-projeto {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  transition: opacity 0.25s;
+}
+.card-projeto__midia {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 0.9rem;
+  background: var(--preto-grafite);
+}
+.card-projeto__midia img {
+  width: 100%;
+  height: auto;
+}
+.card-projeto__midia video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.card-projeto--tocando .card-projeto__midia video {
+  opacity: 1;
+}
+/* Cantos de câmera: quatro cantos em L (o enquadramento do visor) desenhados sobre a capa */
+.card-projeto__midia::after {
+  content: '';
+  position: absolute;
+  inset: 0.75rem;
+  background:
+    linear-gradient(var(--bege-base), var(--bege-base)) top left / 1.75rem 2px no-repeat,
+    linear-gradient(var(--bege-base), var(--bege-base)) top left / 2px 1.75rem no-repeat,
+    linear-gradient(var(--bege-base), var(--bege-base)) top right / 1.75rem 2px no-repeat,
+    linear-gradient(var(--bege-base), var(--bege-base)) top right / 2px 1.75rem no-repeat,
+    linear-gradient(var(--bege-base), var(--bege-base)) bottom left / 1.75rem 2px no-repeat,
+    linear-gradient(var(--bege-base), var(--bege-base)) bottom left / 2px 1.75rem no-repeat,
+    linear-gradient(var(--bege-base), var(--bege-base)) bottom right / 1.75rem 2px no-repeat,
+    linear-gradient(var(--bege-base), var(--bege-base)) bottom right / 2px 1.75rem no-repeat;
+  pointer-events: none;
+  transition: inset 0.25s;
+}
+.card-projeto:hover .card-projeto__midia::after,
+.card-projeto:focus-visible .card-projeto__midia::after {
+  inset: 0.35rem;
+}
+.card-projeto h3 {
+  margin: 0 0 0.15rem;
+  font-size: 1.3rem;
+  line-height: 1.2;
+}
+.card-projeto p {
+  margin: 0;
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.card-projeto:focus-visible {
+  outline: 3px solid var(--amarelo-pulso);
+  outline-offset: 6px;
+}
+
+/* Página Projetos: fundo Preto Grafite e grid desencontrado (no celular, uma coluna) */
+.lista-projetos {
+  display: grid;
+  gap: 2rem;
+  padding: 3rem 5vw 5rem;
+  background: var(--preto-grafite);
+  color: var(--bege-base);
+}
+.lista-projetos__grade {
+  display: grid;
+  gap: 3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
 /* Páginas simples (Sobre, Projetos, erro): conteúdo na altura da tela */
 .pagina {
   display: grid;
@@ -540,28 +816,13 @@ section {
   align-items: center;
 }
 
-/* 4. Projetos */
-.projetos {
+/* 4. Projetos na home: os destaques, em cards desencontrados (no celular, uma coluna) */
+.projetos-home {
   display: grid;
-  gap: 1.5rem;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-}
-.midia {
-  position: relative;
-  overflow: hidden;
-  margin-bottom: 0.8rem;
-  border-radius: 1rem;
-}
-.midia video {
-  position: absolute;
-  inset: 0;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0;
-  transition: opacity 0.3s;
-}
-.midia:hover video {
-  opacity: 1;
+  gap: 2.5rem;
+  margin: 0 0 2.5rem;
+  padding: 0;
+  list-style: none;
 }
 
 /* Carrossel: rolagem horizontal com encaixe (celular arrasta; computador tem setas e barra) */
@@ -835,6 +1096,37 @@ section {
 
 /* Computador: links no topo e sem hambúrguer nem barra de baixo */
 @media (min-width: 768px) {
+  .projetos-home {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    gap: 2rem;
+  }
+  /* Desencontrado: o do meio desce, o da direita fica entre os dois */
+  .projetos-home li:nth-child(2) {
+    margin-top: 4rem;
+  }
+  .projetos-home li:nth-child(3) {
+    margin-top: 2rem;
+  }
+  .lista-projetos__grade {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 4rem 3rem;
+  }
+  /* Desencontrado: a segunda coluna começa mais abaixo */
+  .lista-projetos__grade li:nth-child(even) {
+    margin-top: 6rem;
+  }
+  .projeto {
+    padding-top: 2.5rem;
+  }
+  .galeria__foto--grande {
+    grid-column: span 3;
+  }
+  .galeria__foto--pequena,
+  .galeria__foto--ultima {
+    grid-column: span 2;
+  }
   .evento {
     padding-top: 2.5rem;
   }
@@ -945,6 +1237,14 @@ section {
     bottom: auto;
     left: auto;
     width: min(30vw, 24rem);
+  }
+}
+
+/* Computador com mouse: passar o mouse (ou o foco) num card apaga um pouco os outros */
+@media (min-width: 768px) and (hover: hover) {
+  .lista-projetos__grade:has(.card-projeto:hover) .card-projeto:not(:hover),
+  .lista-projetos__grade:has(.card-projeto:focus-visible) .card-projeto:not(:focus-visible) {
+    opacity: 0.35;
   }
 }
 

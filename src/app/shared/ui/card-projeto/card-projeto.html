@@ -1,0 +1,35 @@
+@let p = projeto();
+
+<a
+  class="card-projeto"
+  [class.card-projeto--paisagem]="paisagem()"
+  [class.card-projeto--tocando]="tocando()"
+  [routerLink]="['/projetos', p.slug]"
+  (mouseenter)="tocar()"
+  (mouseleave)="pausar()"
+  (focus)="tocar()"
+  (blur)="pausar()"
+>
+  <div class="card-projeto__midia">
+    <img
+      [ngSrc]="p.capa.src"
+      [width]="p.capa.largura"
+      [height]="p.capa.altura"
+      [alt]="p.capa.alt"
+    />
+    @if (p.video) {
+      <video
+        #video
+        [src]="p.video"
+        muted
+        loop
+        playsinline
+        preload="none"
+        aria-hidden="true"
+        tabindex="-1"
+      ></video>
+    }
+  </div>
+  <h3>{{ p.titulo }}</h3>
+  <p>{{ p.categoria }}</p>
+</a>

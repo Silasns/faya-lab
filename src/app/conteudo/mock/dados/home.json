@@ -13,27 +13,7 @@
   },
   "projetos": {
     "titulo": "Histórias em movimento.",
-    "itens": [
-      {
-        "titulo": "Trail Run",
-        "tipo": "Cobertura de evento",
-        "capa": "img/trail-run.jpg",
-        "video": "video/trail-run.mp4"
-      },
-      { "titulo": "Judô", "tipo": "Série editorial", "capa": "img/judo.jpg", "video": "" },
-      {
-        "titulo": "Beach Tennis",
-        "tipo": "Conteúdo de marca",
-        "capa": "img/beach-tennis.jpg",
-        "video": ""
-      },
-      {
-        "titulo": "Corrida de Rua",
-        "tipo": "Minidoc",
-        "capa": "img/corrida-de-rua.jpg",
-        "video": ""
-      }
-    ]
+    "verTodos": "Ver todos"
   },
   "servicos": {
     "titulo": "Nossos serviços.",
@@ -66,7 +46,10 @@
   },
   "depoimentos": {
     "titulo": "Quem já contou com a FAYA.",
-    "tipos": { "atleta": "Atleta", "contratante": "Contratante" }
+    "tipos": {
+      "atleta": "Atleta",
+      "contratante": "Contratante"
+    }
   },
   "faixaFinal": {
     "titulo": "Tem uma história para contar?",

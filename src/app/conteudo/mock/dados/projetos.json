@@ -1,0 +1,340 @@
+[
+  {
+    "slug": "cobertura-corrida-da-orla",
+    "titulo": "Cobertura Corrida da Orla (exemplo)",
+    "tipo": "evento",
+    "categoria": "Cobertura de evento",
+    "ano": "2026",
+    "cliente": "Organização Exemplo",
+    "destaque": true,
+    "ordem": 1,
+    "exemplo": true,
+    "capa": {
+      "src": "img/projetos/retrato-1.jpg",
+      "grande": "img/projetos/retrato-1-grande.jpg",
+      "alt": "Foto de exemplo",
+      "largura": 640,
+      "altura": 800
+    },
+    "video": "video/trail-run.mp4",
+    "texto": [
+      "Cobertura completa de uma corrida de rua na orla, da largada à chegada. O trabalho registrou a energia do pelotão, os detalhes do percurso e as emoções de quem cruzou a linha.",
+      "Este é um texto de exemplo: o texto real do projeto entra no cadastro."
+    ],
+    "creditos": [
+      {
+        "funcao": "Fotografia",
+        "nome": "Fotógrafo Exemplo"
+      },
+      {
+        "funcao": "Vídeo",
+        "nome": "Cinegrafista Exemplo"
+      },
+      {
+        "funcao": "Direção criativa",
+        "nome": "Diretora Exemplo"
+      }
+    ],
+    "fotos": [
+      {
+        "src": "img/projetos/retrato-2.jpg",
+        "grande": "img/projetos/retrato-2-grande.jpg",
+        "alt": "Foto de exemplo",
+        "largura": 640,
+        "altura": 800
+      },
+      {
+        "src": "img/projetos/paisagem-1.jpg",
+        "grande": "img/projetos/paisagem-1-grande.jpg",
+        "alt": "Foto de exemplo",
+        "largura": 960,
+        "altura": 600
+      },
+      {
+        "src": "img/projetos/retrato-3.jpg",
+        "grande": "img/projetos/retrato-3-grande.jpg",
+        "alt": "Foto de exemplo",
+        "largura": 640,
+        "altura": 800
+      },
+      {
+        "src": "img/projetos/paisagem-2.jpg",
+        "grande": "img/projetos/paisagem-2-grande.jpg",
+        "alt": "Foto de exemplo",
+        "largura": 960,
+        "altura": 600
+      },
+      {
+        "src": "img/projetos/retrato-4.jpg",
+        "grande": "img/projetos/retrato-4-grande.jpg",
+        "alt": "Foto de exemplo",
+        "largura": 640,
+        "altura": 800
+      },
+      {
+        "src": "img/projetos/paisagem-3.jpg",
+        "grande": "img/projetos/paisagem-3-grande.jpg",
+        "alt": "Foto de exemplo",
+        "largura": 960,
+        "altura": 600
+      },
+      {
+        "src": "img/projetos/retrato-1.jpg",
+        "grande": "img/projetos/retrato-1-grande.jpg",
+        "alt": "Foto de exemplo",
+        "largura": 640,
+        "altura": 800
+      }
+    ],
+    "bastidores": [
+      {
+        "src": "img/projetos/paisagem-4.jpg",
+        "grande": "img/projetos/paisagem-4-grande.jpg",
+        "alt": "Foto de exemplo",
+        "largura": 960,
+        "altura": 600
+      },
+      {
+        "src": "img/projetos/retrato-2.jpg",
+        "grande": "img/projetos/retrato-2-grande.jpg",
+        "alt": "Foto de exemplo",
+        "largura": 640,
+        "altura": 800
+      },
+      {
+        "src": "img/projetos/paisagem-1.jpg",
+        "grande": "img/projetos/paisagem-1-grande.jpg",
+        "alt": "Foto de exemplo",
+        "largura": 960,
+        "altura": 600
+      }
+    ],
+    "linkFotos": ""
+  },
+  {
+    "slug": "minidoc-trail-do-vale",
+    "titulo": "Minidoc Trail do Vale (exemplo)",
+    "tipo": "evento",
+    "categoria": "Minidoc",
+    "ano": "2025",
+    "cliente": "Organização Exemplo",
+    "destaque": true,
+    "ordem": 2,
+    "exemplo": true,
+    "capa": {
+      "src": "img/projetos/paisagem-2.jpg",
+      "grande": "img/projetos/paisagem-2-grande.jpg",
+      "alt": "Foto de exemplo",
+      "largura": 960,
+      "altura": 600
+    },
+    "video": "",
+    "texto": [
+      "Um minidoc sobre a corrida em trilha: a preparação, a prova e os bastidores de quem a faz acontecer."
+    ],
+    "creditos": [
+      {
+        "funcao": "Direção",
+        "nome": "Diretor Exemplo"
+      },
+      {
+        "funcao": "Edição",
+        "nome": "Editora Exemplo"
+      }
+    ],
+    "fotos": [
+      {
+        "src": "img/projetos/paisagem-3.jpg",
+        "grande": "img/projetos/paisagem-3-grande.jpg",
+        "alt": "Foto de exemplo",
+        "largura": 960,
+        "altura": 600
+      },
+      {
+        "src": "img/projetos/retrato-2.jpg",
+        "grande": "img/projetos/retrato-2-grande.jpg",
+        "alt": "Foto de exemplo",
+        "largura": 640,
+        "altura": 800
+      },
+      {
+        "src": "img/projetos/paisagem-4.jpg",
+        "grande": "img/projetos/paisagem-4-grande.jpg",
+        "alt": "Foto de exemplo",
+        "largura": 960,
+        "altura": 600
+      },
+      {
+        "src": "img/projetos/retrato-3.jpg",
+        "grande": "img/projetos/retrato-3-grande.jpg",
+        "alt": "Foto de exemplo",
+        "largura": 640,
+        "altura": 800
+      },
+      {
+        "src": "img/projetos/paisagem-1.jpg",
+        "grande": "img/projetos/paisagem-1-grande.jpg",
+        "alt": "Foto de exemplo",
+        "largura": 960,
+        "altura": 600
+      }
+    ],
+    "bastidores": [],
+    "linkFotos": ""
+  },
+  {
+    "slug": "campanha-marca-esportiva",
+    "titulo": "Campanha Marca Esportiva (exemplo)",
+    "tipo": "marca",
+    "categoria": "Conteúdo de marca",
+    "ano": "2026",
+    "cliente": "Marca Exemplo",
+    "destaque": true,
+    "ordem": 3,
+    "exemplo": true,
+    "capa": {
+      "src": "img/projetos/retrato-3.jpg",
+      "grande": "img/projetos/retrato-3-grande.jpg",
+      "alt": "Foto de exemplo",
+      "largura": 640,
+      "altura": 800
+    },
+    "video": "",
+    "texto": [
+      "Campanha de lançamento de uma marca esportiva, com fotos e vídeos de atletas em movimento.",
+      "Texto de exemplo para mostrar como o projeto aparece na página."
+    ],
+    "creditos": [],
+    "fotos": [
+      {
+        "src": "img/projetos/retrato-4.jpg",
+        "grande": "img/projetos/retrato-4-grande.jpg",
+        "alt": "Foto de exemplo",
+        "largura": 640,
+        "altura": 800
+      },
+      {
+        "src": "img/projetos/paisagem-2.jpg",
+        "grande": "img/projetos/paisagem-2-grande.jpg",
+        "alt": "Foto de exemplo",
+        "largura": 960,
+        "altura": 600
+      },
+      {
+        "src": "img/projetos/retrato-1.jpg",
+        "grande": "img/projetos/retrato-1-grande.jpg",
+        "alt": "Foto de exemplo",
+        "largura": 640,
+        "altura": 800
+      },
+      {
+        "src": "img/projetos/paisagem-3.jpg",
+        "grande": "img/projetos/paisagem-3-grande.jpg",
+        "alt": "Foto de exemplo",
+        "largura": 960,
+        "altura": 600
+      },
+      {
+        "src": "img/projetos/retrato-2.jpg",
+        "grande": "img/projetos/retrato-2-grande.jpg",
+        "alt": "Foto de exemplo",
+        "largura": 640,
+        "altura": 800
+      }
+    ],
+    "bastidores": [
+      {
+        "src": "img/projetos/paisagem-1.jpg",
+        "grande": "img/projetos/paisagem-1-grande.jpg",
+        "alt": "Foto de exemplo",
+        "largura": 960,
+        "altura": 600
+      },
+      {
+        "src": "img/projetos/retrato-3.jpg",
+        "grande": "img/projetos/retrato-3-grande.jpg",
+        "alt": "Foto de exemplo",
+        "largura": 640,
+        "altura": 800
+      },
+      {
+        "src": "img/projetos/paisagem-4.jpg",
+        "grande": "img/projetos/paisagem-4-grande.jpg",
+        "alt": "Foto de exemplo",
+        "largura": 960,
+        "altura": 600
+      },
+      {
+        "src": "img/projetos/retrato-4.jpg",
+        "grande": "img/projetos/retrato-4-grande.jpg",
+        "alt": "Foto de exemplo",
+        "largura": 640,
+        "altura": 800
+      },
+      {
+        "src": "img/projetos/paisagem-2.jpg",
+        "grande": "img/projetos/paisagem-2-grande.jpg",
+        "alt": "Foto de exemplo",
+        "largura": 960,
+        "altura": 600
+      }
+    ],
+    "linkFotos": ""
+  },
+  {
+    "slug": "serie-editorial-judo",
+    "titulo": "Série editorial Judô (exemplo)",
+    "tipo": "marca",
+    "categoria": "Série editorial",
+    "ano": "",
+    "cliente": "Marca Exemplo",
+    "destaque": false,
+    "ordem": 4,
+    "exemplo": true,
+    "capa": {
+      "src": "img/projetos/paisagem-3.jpg",
+      "grande": "img/projetos/paisagem-3-grande.jpg",
+      "alt": "Foto de exemplo",
+      "largura": 960,
+      "altura": 600
+    },
+    "video": "",
+    "texto": ["Série de retratos de atletas de judô, feita para uma marca de equipamentos."],
+    "creditos": [
+      {
+        "funcao": "Fotografia",
+        "nome": "Fotógrafa Exemplo"
+      },
+      {
+        "funcao": "Produção",
+        "nome": "Produtor Exemplo"
+      }
+    ],
+    "fotos": [
+      {
+        "src": "img/projetos/paisagem-4.jpg",
+        "grande": "img/projetos/paisagem-4-grande.jpg",
+        "alt": "Foto de exemplo",
+        "largura": 960,
+        "altura": 600
+      },
+      {
+        "src": "img/projetos/retrato-1.jpg",
+        "grande": "img/projetos/retrato-1-grande.jpg",
+        "alt": "Foto de exemplo",
+        "largura": 640,
+        "altura": 800
+      }
+    ],
+    "bastidores": [
+      {
+        "src": "img/projetos/retrato-4.jpg",
+        "grande": "img/projetos/retrato-4-grande.jpg",
+        "alt": "Foto de exemplo",
+        "largura": 640,
+        "altura": 800
+      }
+    ],
+    "linkFotos": ""
+  }
+]

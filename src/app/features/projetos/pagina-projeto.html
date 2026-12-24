@@ -1,0 +1,76 @@
+@let t = configuracoes().textos.projeto;
+@let p = projeto();
+
+<main class="projeto">
+  <a class="projeto__voltar" routerLink="/projetos">← {{ t.voltar }}</a>
+
+  <button
+    #capaBotao
+    type="button"
+    class="projeto__capa-botao"
+    [attr.aria-label]="configuracoes().textos.ampliador.ampliar + ': ' + p.capa.alt"
+    (click)="capaAmpliador.abrir(0)"
+  >
+    <img
+      class="projeto__capa"
+      [ngSrc]="p.capa.grande"
+      [width]="p.capa.largura"
+      [height]="p.capa.altura"
+      priority
+      [alt]="p.capa.alt"
+    />
+  </button>
+  <app-ampliador
+    #capaAmpliador
+    [imagens]="capaAmpliavel()"
+    [textos]="configuracoes().textos.ampliador"
+    (fechou)="capaBotao.focus()"
+  />
+
+  <article class="projeto__info">
+    <p class="projeto__meta">
+      {{ p.categoria }}
+      @if (p.ano) {
+        · <time [attr.datetime]="p.ano">{{ p.ano }}</time>
+      }
+    </p>
+    <h1>{{ p.titulo }}</h1>
+
+    @for (paragrafo of p.texto; track $index) {
+      <p class="projeto__texto">{{ paragrafo }}</p>
+    }
+
+    @if (p.creditos.length) {
+      <div class="projeto__creditos" role="group" [attr.aria-label]="t.creditos">
+        <h2 class="projeto__subtitulo">{{ t.creditos }}</h2>
+        <dl>
+          @for (credito of p.creditos; track $index) {
+            <div>
+              <dt>{{ credito.funcao }}</dt>
+              <dd>{{ credito.nome }}</dd>
+            </div>
+          }
+        </dl>
+      </div>
+    }
+  </article>
+
+  <app-galeria-fotos
+    [titulo]="t.fotos"
+    [imagens]="p.fotos"
+    [textos]="configuracoes().textos.ampliador"
+  />
+  <app-galeria-fotos
+    [titulo]="t.bastidores"
+    [imagens]="p.bastidores"
+    [textos]="configuracoes().textos.ampliador"
+  />
+
+  <!-- No fim da página: pedir um trabalho parecido, direto no WhatsApp -->
+  <div class="projeto__acao">
+    <a appBotao="vermelho" [href]="whatsapp()" target="_blank" rel="noopener">
+      {{ t.queroAlgoAssim }}
+      <img class="botao__seta" [src]="menu().setas.clara" alt="" aria-hidden="true" />
+    </a>
+  </div>
+</main>

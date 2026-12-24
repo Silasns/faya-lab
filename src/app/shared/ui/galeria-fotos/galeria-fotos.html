@@ -1,0 +1,26 @@
+@if (imagens().length) {
+  <div class="galeria">
+    <h2 appTituloPalavras>{{ titulo() }}</h2>
+    <ul class="galeria__grade">
+      @for (imagem of imagens(); track $index) {
+        <li [class]="classeDaFoto($index)">
+          <button
+            type="button"
+            class="galeria__botao"
+            [attr.data-indice]="$index"
+            [attr.aria-label]="textos().ampliar + ': ' + imagem.alt"
+            (click)="ampliar($index)"
+          >
+            <img
+              [ngSrc]="imagem.src"
+              [width]="imagem.largura"
+              [height]="imagem.altura"
+              [alt]="imagem.alt"
+            />
+          </button>
+        </li>
+      }
+    </ul>
+    <app-ampliador [imagens]="imagens()" [textos]="textos()" (fechou)="voltarPara($event)" />
+  </div>
+}

@@ -7,7 +7,10 @@ import {
   resolverEventos,
   resolverHome,
   resolverMenu,
+  resolverProjeto,
+  resolverProjetos,
   tituloDoEvento,
+  tituloDoProjeto,
 } from './conteudo/resolvers';
 import { Layout } from './shared/ui/layout/layout';
 
@@ -35,6 +38,7 @@ export const routes: Routes = [
           eventos: resolverEventos,
           depoimentos: resolverDepoimentos,
           apoiadores: resolverApoiadores,
+          projetos: resolverProjetos,
         },
         loadComponent: () => import('./features/home/home').then((m) => m.Home),
       },
@@ -56,8 +60,16 @@ export const routes: Routes = [
         loadComponent: () => import('./features/sobre/sobre').then((m) => m.Sobre),
       },
       {
+        path: 'projetos/:slug',
+        title: tituloDoProjeto,
+        resolve: { projeto: resolverProjeto },
+        loadComponent: () =>
+          import('./features/projetos/pagina-projeto').then((m) => m.PaginaProjeto),
+      },
+      {
         path: 'projetos',
         title: 'FAYA LAB · Projetos',
+        resolve: { projetos: resolverProjetos },
         loadComponent: () => import('./features/projetos/projetos').then((m) => m.Projetos),
       },
       // `/404` sai do build como HTML pronto: é a página de erro que a hospedagem estática serve

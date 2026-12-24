@@ -1,0 +1,48 @@
+<dialog
+  #dialogo
+  class="ampliador"
+  tabindex="-1"
+  [attr.aria-label]="textos().dialogo"
+  (close)="aoFechar()"
+  (keydown)="aoTeclar($event)"
+  (click)="aoClicar($event)"
+>
+  @if (aberto()) {
+    <div
+      class="ampliador__palco"
+      (pointerdown)="aoPressionar($event)"
+      (pointerup)="aoSoltar($event)"
+    >
+      <img class="ampliador__foto" [src]="atual().grande" [alt]="atual().alt" />
+    </div>
+
+    <button
+      type="button"
+      class="ampliador__botao ampliador__fechar"
+      [attr.aria-label]="textos().fechar"
+      (click)="fechar()"
+    >
+      <span aria-hidden="true">×</span>
+    </button>
+
+    @if (variasFotos()) {
+      <button
+        type="button"
+        class="ampliador__botao ampliador__anterior"
+        [attr.aria-label]="textos().anterior"
+        (click)="anterior()"
+      >
+        <span aria-hidden="true">‹</span>
+      </button>
+      <button
+        type="button"
+        class="ampliador__botao ampliador__proxima"
+        [attr.aria-label]="textos().proximo"
+        (click)="proxima()"
+      >
+        <span aria-hidden="true">›</span>
+      </button>
+      <p class="ampliador__contador" role="status">{{ contador() }}</p>
+    }
+  }
+</dialog>

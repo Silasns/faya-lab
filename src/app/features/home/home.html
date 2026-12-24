@@ -81,33 +81,21 @@
     </ul>
   </section>
 
-  <!-- 4. Projetos: no computador, o vídeo toca ao passar o mouse -->
-  <section id="projetos">
-    <h2 appTituloPalavras>{{ c.projetos.titulo }}</h2>
-    <div class="projetos">
-      @for (p of c.projetos.itens; track p.titulo) {
-        <article appRevelar>
-          <div class="midia">
-            <img [ngSrc]="p.capa" width="800" height="1000" [alt]="p.titulo" />
-            @if (p.video) {
-              <video
-                #v
-                [src]="p.video"
-                muted
-                loop
-                playsinline
-                preload="none"
-                (mouseenter)="v.play()"
-                (mouseleave)="v.pause()"
-              ></video>
-            }
-          </div>
-          <h3>{{ p.titulo }}</h3>
-          <p>{{ p.tipo }}</p>
-        </article>
-      }
-    </div>
-  </section>
+  <!-- 4. Projetos: os 3 destaques, escolhidos à mão. Sem nenhum, a seção some -->
+  @if (destaques().length) {
+    <section id="projetos">
+      <h2 appTituloPalavras>{{ c.projetos.titulo }}</h2>
+      <ul class="projetos-home">
+        @for (projeto of destaques(); track projeto.slug) {
+          <li appRevelar><app-card-projeto [projeto]="projeto" /></li>
+        }
+      </ul>
+      <a appBotao routerLink="/projetos">
+        {{ c.projetos.verTodos }}
+        <img class="botao__seta" [src]="menu().setas.clara" alt="" aria-hidden="true" />
+      </a>
+    </section>
+  }
 
   <!-- 5. Apoiadores: faixa de logos entre os projetos e os depoimentos. Sem apoiadores, some -->
   @if (apoiadoresDaHome().length) {

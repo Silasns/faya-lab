@@ -4,7 +4,7 @@ export interface ConteudoHome {
   selo: string;
   hero: Hero;
   ultimosEventos: UltimosEventos;
-  projetos: Secao<ProjetoDaHome>;
+  projetos: ProjetosDaHome;
   servicos: Secao<Servico>;
   depoimentos: Depoimentos;
   faixaFinal: FaixaFinal;
@@ -32,13 +32,11 @@ export interface Secao<T> {
   itens: T[];
 }
 
-/** Projeto de exemplo da home antiga; sai quando a home passar a usar os projetos de verdade (4.1). */
-export interface ProjetoDaHome {
+/** Seção de projetos da home (os projetos em si vêm do conteúdo de projetos, os marcados como destaque). */
+export interface ProjetosDaHome {
   titulo: string;
-  tipo: string;
-  capa: string;
-  /** Vazio quando o projeto não tem vídeo. */
-  video: string;
+  /** Link para a página com todos os projetos. */
+  verTodos: string;
 }
 
 export interface Servico {

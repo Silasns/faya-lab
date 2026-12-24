@@ -38,6 +38,7 @@ export const routes: Routes = [
           eventos: resolverEventos,
           depoimentos: resolverDepoimentos,
           apoiadores: resolverApoiadores,
+          projetos: resolverProjetos,
         },
         loadComponent: () => import('./features/home/home').then((m) => m.Home),
       },

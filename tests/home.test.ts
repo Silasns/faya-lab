@@ -1,10 +1,12 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, inject, it } from 'vitest';
 import { destinoNoMenu } from '../src/app/conteudo/menu';
+import { QUANTIDADE_DESTAQUES, projetosEmDestaque } from '../src/app/conteudo/projetos';
 import { MockMenuRepository } from '../src/app/conteudo/mock/mock-repositorios';
 import {
   MockConfiguracoesRepository,
   MockHomeRepository,
+  MockProjetosRepository,
 } from '../src/app/conteudo/mock/mock-repositorios';
 
 const baseUrl = inject('baseUrl');
@@ -158,5 +160,78 @@ describe('Faixa final', () => {
     };
     expect(destinoNoMenu(semSobre, '/sobre')).toBe(false);
     expect(destinoNoMenu(menu, '/nao-existe')).toBe(false);
+  });
+});
+
+describe('Projetos na home', () => {
+  async function secao(): Promise<string> {
+    const html = await home();
+    const inicio = html.indexOf('id="projetos"');
+    return html.slice(inicio, html.indexOf('</section>', inicio));
+  }
+
+  it('mostra os 3 projetos marcados como destaque, na ordem do cadastro, e só eles', async () => {
+    const projetos = await new MockProjetosRepository().listar();
+    const destaques = projetos.filter((p) => p.destaque);
+    const naoDestaques = projetos.filter((p) => !p.destaque);
+    expect(destaques).toHaveLength(3);
+    expect(naoDestaques.length).toBeGreaterThan(0);
+    const trecho = await secao();
+    const posicoes = destaques.map((p) => trecho.indexOf(`href="/projetos/${p.slug}"`));
+    expect(posicoes.every((x) => x > -1)).toBe(true);
+    expect(posicoes).toEqual([...posicoes].sort((a, b) => a - b));
+    for (const p of naoDestaques) expect(trecho, p.slug).not.toContain(p.slug);
+    expect(trecho.match(/class="card-projeto[ "]/g)).toHaveLength(3);
+  });
+
+  it('cada card tem capa, título e categoria, com capas em retrato e em paisagem', async () => {
+    const destaques = (await new MockProjetosRepository().listar()).filter((p) => p.destaque);
+    const trecho = await secao();
+    for (const p of destaques) {
+      expect(trecho, p.slug).toContain(p.capa.src);
+      expect(trecho, p.slug).toContain(`<h3>${p.titulo}</h3>`);
+      expect(trecho, p.slug).toContain(`<p>${p.categoria}</p>`);
+    }
+    const paisagens = destaques.filter((p) => p.capa.largura > p.capa.altura).length;
+    expect(paisagens).toBeGreaterThan(0);
+    expect(paisagens).toBeLessThan(destaques.length);
+    expect(trecho.match(/card-projeto--paisagem/g)).toHaveLength(paisagens);
+  });
+
+  it('"Ver todos" leva à página Projetos', async () => {
+    const trecho = await secao();
+    const link = trecho.match(/<a[^>]*href="\/projetos"[^>]*>[^]*?<\/a>/)?.[0];
+    expect(link).toBeDefined();
+    expect(link).toMatch(/>\s*Ver todos\s*</);
+  });
+
+  it('a seção vem depois dos serviços e antes dos apoiadores', async () => {
+    const html = await home();
+    const posicoes = ['id="servicos"', 'id="projetos"', 'id="apoiadores"'].map((t) =>
+      html.indexOf(t),
+    );
+    expect(posicoes.every((x) => x > -1)).toBe(true);
+    expect(posicoes).toEqual([...posicoes].sort((a, b) => a - b));
+  });
+
+  it('os projetos de exemplo da home antiga (sem página) saíram', async () => {
+    const trecho = await secao();
+    for (const antigo of ['Trail Run', 'Beach Tennis', 'Corrida de Rua', 'Judô', 'class="midia"']) {
+      expect(trecho, antigo).not.toContain(antigo);
+    }
+  });
+
+  it('a regra dos destaques: só os marcados, até 3, na ordem; sem nenhum, a seção some', async () => {
+    const projetos = await new MockProjetosRepository().listar();
+    expect(QUANTIDADE_DESTAQUES).toBe(3);
+    expect(projetosEmDestaque(projetos).map((p) => p.slug)).toEqual([
+      'cobertura-corrida-da-orla',
+      'minidoc-trail-do-vale',
+      'campanha-marca-esportiva',
+    ]);
+    const todosMarcados = projetos.map((p) => ({ ...p, destaque: true }));
+    expect(projetosEmDestaque(todosMarcados)).toHaveLength(3); // o limite da home
+    expect(projetosEmDestaque(projetos.map((p) => ({ ...p, destaque: false })))).toEqual([]);
+    expect(projetosEmDestaque([])).toEqual([]);
   });
 });

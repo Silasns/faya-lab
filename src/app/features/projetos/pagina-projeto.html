@@ -4,13 +4,27 @@
 <main class="projeto">
   <a class="projeto__voltar" routerLink="/projetos">← {{ t.voltar }}</a>
 
-  <img
-    class="projeto__capa"
-    [ngSrc]="p.capa.grande"
-    [width]="p.capa.largura"
-    [height]="p.capa.altura"
-    priority
-    [alt]="p.capa.alt"
+  <button
+    #capaBotao
+    type="button"
+    class="projeto__capa-botao"
+    [attr.aria-label]="configuracoes().textos.ampliador.ampliar + ': ' + p.capa.alt"
+    (click)="capaAmpliador.abrir(0)"
+  >
+    <img
+      class="projeto__capa"
+      [ngSrc]="p.capa.grande"
+      [width]="p.capa.largura"
+      [height]="p.capa.altura"
+      priority
+      [alt]="p.capa.alt"
+    />
+  </button>
+  <app-ampliador
+    #capaAmpliador
+    [imagens]="capaAmpliavel()"
+    [textos]="configuracoes().textos.ampliador"
+    (fechou)="capaBotao.focus()"
   />
 
   <article class="projeto__info">
@@ -41,6 +55,14 @@
     }
   </article>
 
-  <app-galeria-fotos [titulo]="t.fotos" [imagens]="p.fotos" />
-  <app-galeria-fotos [titulo]="t.bastidores" [imagens]="p.bastidores" />
+  <app-galeria-fotos
+    [titulo]="t.fotos"
+    [imagens]="p.fotos"
+    [textos]="configuracoes().textos.ampliador"
+  />
+  <app-galeria-fotos
+    [titulo]="t.bastidores"
+    [imagens]="p.bastidores"
+    [textos]="configuracoes().textos.ampliador"
+  />
 </main>

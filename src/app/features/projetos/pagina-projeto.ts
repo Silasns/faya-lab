@@ -1,9 +1,10 @@
 import { NgOptimizedImage } from '@angular/common';
-import { Component, effect, inject, input } from '@angular/core';
+import { Component, computed, effect, inject, input } from '@angular/core';
 import { Meta } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
 import { Configuracoes } from '../../conteudo/modelos/configuracoes';
 import { Projeto } from '../../conteudo/modelos/projeto';
+import { Ampliador } from '../../shared/ui/ampliador/ampliador';
 import { GaleriaFotos } from '../../shared/ui/galeria-fotos/galeria-fotos';
 
 /**
@@ -13,7 +14,7 @@ import { GaleriaFotos } from '../../shared/ui/galeria-fotos/galeria-fotos';
  */
 @Component({
   selector: 'app-pagina-projeto',
-  imports: [NgOptimizedImage, RouterLink, GaleriaFotos],
+  imports: [NgOptimizedImage, RouterLink, GaleriaFotos, Ampliador],
   templateUrl: './pagina-projeto.html',
 })
 export class PaginaProjeto {
@@ -22,6 +23,9 @@ export class PaginaProjeto {
   readonly projeto = input.required<Projeto>();
 
   private readonly meta = inject(Meta);
+
+  /** A imagem do topo também amplia (uma foto só, sem setas). */
+  protected readonly capaAmpliavel = computed(() => [this.projeto().capa]);
 
   constructor() {
     // Prévia do link ao compartilhar: mostra a imagem e o título do próprio projeto.

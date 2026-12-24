@@ -350,6 +350,21 @@ section {
   padding: 0;
   list-style: none;
 }
+.galeria__botao,
+.projeto__capa-botao {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0.75rem;
+  background: none;
+  cursor: zoom-in;
+}
+.galeria__botao:focus-visible,
+.projeto__capa-botao:focus-visible {
+  outline: 3px solid var(--azul-faya);
+  outline-offset: 3px;
+}
 .galeria__foto img {
   width: 100%;
   height: auto;
@@ -361,6 +376,85 @@ section {
 }
 .galeria__foto--pequena {
   grid-column: span 3;
+}
+
+/* Foto em tela cheia (janela nativa <dialog>): fundo escuro, foto inteira, botões nos cantos */
+html:has(.ampliador[open]) {
+  overflow: hidden;
+}
+.ampliador {
+  width: 100vw;
+  max-width: none;
+  height: 100svh;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: rgb(13 13 13 / 98%);
+  color: var(--bege-base);
+}
+.ampliador::backdrop {
+  background: transparent;
+}
+.ampliador__palco {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  touch-action: pan-y;
+}
+/* Tamanhos em unidades da tela: porcentagem não funciona aqui e a foto saía maior que a janela */
+.ampliador__foto {
+  width: auto;
+  max-width: 100vw;
+  height: auto;
+  max-height: 100svh;
+  padding: 3.5rem 0.5rem;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.ampliador__botao {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 2px solid var(--bege-base);
+  border-radius: 50%;
+  background: rgb(13 13 13 / 70%);
+  color: var(--bege-base);
+  font: 400 2rem/1 var(--titulo);
+  cursor: pointer;
+}
+.ampliador__botao:hover {
+  background: var(--vermelho-endorfina);
+}
+.ampliador__botao:focus-visible {
+  outline: 3px solid var(--amarelo-pulso);
+  outline-offset: 3px;
+}
+.ampliador__fechar {
+  top: 0.75rem;
+  right: 0.75rem;
+}
+.ampliador__anterior,
+.ampliador__proxima {
+  top: 50%;
+  margin-top: -1.5rem;
+}
+.ampliador__anterior {
+  left: 0.75rem;
+}
+.ampliador__proxima {
+  right: 0.75rem;
+}
+.ampliador__contador {
+  position: absolute;
+  bottom: 1rem;
+  left: 50%;
+  margin: 0;
+  transform: translateX(-50%);
+  font-weight: 700;
 }
 
 /* Páginas simples (Sobre, Projetos, erro): conteúdo na altura da tela */

@@ -75,6 +75,19 @@ export interface TextosEvento {
   voltar: string;
 }
 
+/** Textos da janela que mostra a foto em tela cheia. */
+export interface TextosAmpliador {
+  /** Nome da janela para leitores de tela. */
+  dialogo: string;
+  /** Rótulo do botão de cada foto da galeria (a descrição da foto vem depois). */
+  ampliar: string;
+  fechar: string;
+  anterior: string;
+  proximo: string;
+  /** `{atual}` e `{total}` viram os números (ex.: "3 de 7"). */
+  contador: string;
+}
+
 /** Textos da página de um projeto. */
 export interface TextosProjeto {
   voltar: string;
@@ -105,6 +118,7 @@ export interface TextosGerais {
   eventos: TextosEventos;
   evento: TextosEvento;
   projeto: TextosProjeto;
+  ampliador: TextosAmpliador;
   sobre: TextosPaginaSimples;
   projetos: TextosPaginaSimples;
   naoEncontrada: { titulo: string; texto: string; irParaHome: string; verEventos: string };

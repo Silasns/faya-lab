@@ -65,7 +65,9 @@
       "voltar": "Voltar para os projetos",
       "creditos": "Créditos",
       "fotos": "Fotos",
-      "bastidores": "Bastidores"
+      "bastidores": "Bastidores",
+      "queroAlgoAssim": "Quero algo assim",
+      "mensagemQueroAlgoAssim": "Olá, FAYA! Vi o projeto {projeto} e quero algo assim."
     },
     "sobre": {
       "titulo": "Sobre a FAYA LAB",

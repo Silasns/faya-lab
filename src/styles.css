@@ -332,6 +332,10 @@ section {
   margin: 0;
 }
 
+.projeto__acao {
+  margin-top: 3rem;
+}
+
 /* Galeria: duas fotos grandes e três menores, em ciclo de cinco (no celular, as menores vão duas por linha) */
 .galeria {
   display: grid;

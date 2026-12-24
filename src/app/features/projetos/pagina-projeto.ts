@@ -3,8 +3,12 @@ import { Component, computed, effect, inject, input } from '@angular/core';
 import { Meta } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
 import { Configuracoes } from '../../conteudo/modelos/configuracoes';
+import { Menu } from '../../conteudo/modelos/menu';
 import { Projeto } from '../../conteudo/modelos/projeto';
+import { mensagemQueroAlgoAssim } from '../../conteudo/projetos';
+import { urlWhatsapp } from '../../conteudo/whatsapp';
 import { Ampliador } from '../../shared/ui/ampliador/ampliador';
+import { Botao } from '../../shared/ui/botao/botao';
 import { GaleriaFotos } from '../../shared/ui/galeria-fotos/galeria-fotos';
 
 /**
@@ -14,15 +18,27 @@ import { GaleriaFotos } from '../../shared/ui/galeria-fotos/galeria-fotos';
  */
 @Component({
   selector: 'app-pagina-projeto',
-  imports: [NgOptimizedImage, RouterLink, GaleriaFotos, Ampliador],
+  imports: [NgOptimizedImage, RouterLink, GaleriaFotos, Ampliador, Botao],
   templateUrl: './pagina-projeto.html',
 })
 export class PaginaProjeto {
   // Vêm da rota (ver `resolve` em app.routes.ts) e do layout.
   readonly configuracoes = input.required<Configuracoes>();
+  readonly menu = input.required<Menu>();
   readonly projeto = input.required<Projeto>();
 
   private readonly meta = inject(Meta);
+
+  /** WhatsApp com a mensagem pronta: "Olá, FAYA! Vi o projeto [nome] e quero algo assim." */
+  protected readonly whatsapp = computed(() =>
+    urlWhatsapp(
+      this.configuracoes().contato,
+      mensagemQueroAlgoAssim(
+        this.configuracoes().textos.projeto.mensagemQueroAlgoAssim,
+        this.projeto(),
+      ),
+    ),
+  );
 
   /** A imagem do topo também amplia (uma foto só, sem setas). */
   protected readonly capaAmpliavel = computed(() => [this.projeto().capa]);

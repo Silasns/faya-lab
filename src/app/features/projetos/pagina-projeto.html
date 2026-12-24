@@ -65,4 +65,12 @@
     [imagens]="p.bastidores"
     [textos]="configuracoes().textos.ampliador"
   />
+
+  <!-- No fim da página: pedir um trabalho parecido, direto no WhatsApp -->
+  <div class="projeto__acao">
+    <a appBotao="vermelho" [href]="whatsapp()" target="_blank" rel="noopener">
+      {{ t.queroAlgoAssim }}
+      <img class="botao__seta" [src]="menu().setas.clara" alt="" aria-hidden="true" />
+    </a>
+  </div>
 </main>

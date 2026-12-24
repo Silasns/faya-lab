@@ -95,6 +95,10 @@ export interface TextosProjeto {
   /** Títulos das duas galerias. */
   fotos: string;
   bastidores: string;
+  /** Botão no fim da página, que abre o WhatsApp. */
+  queroAlgoAssim: string;
+  /** Mensagem pronta do WhatsApp; `{projeto}` vira o título do projeto. */
+  mensagemQueroAlgoAssim: string;
 }
 
 /** Textos de uma página que ainda é só uma casca. */

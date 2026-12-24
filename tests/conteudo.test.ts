@@ -7,8 +7,10 @@ import {
   MockEventosRepository,
   MockHomeRepository,
   MockMenuRepository,
+  MockProjetosRepository,
 } from '../src/app/conteudo/mock/mock-repositorios';
 import { DepoimentosRepository } from '../src/app/conteudo/repositorios/depoimentos.repository';
+import { ProjetosRepository } from '../src/app/conteudo/repositorios/projetos.repository';
 import { ApoiadoresRepository } from '../src/app/conteudo/repositorios/apoiadores.repository';
 import { ConfiguracoesRepository } from '../src/app/conteudo/repositorios/configuracoes.repository';
 import { EventosRepository } from '../src/app/conteudo/repositorios/eventos.repository';
@@ -109,6 +111,7 @@ describe('conteúdo (mock)', () => {
       [EventosRepository, MockEventosRepository],
       [ApoiadoresRepository, MockApoiadoresRepository],
       [DepoimentosRepository, MockDepoimentosRepository],
+      [ProjetosRepository, MockProjetosRepository],
     ]);
     expect(providers).toHaveLength(esperado.size);
     for (const { provide, useFactory } of providers) {

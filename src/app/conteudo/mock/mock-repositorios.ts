@@ -3,6 +3,7 @@ import { Configuracoes } from '../modelos/configuracoes';
 import { Depoimento } from '../modelos/depoimento';
 import { Evento } from '../modelos/evento';
 import { ConteudoHome } from '../modelos/home';
+import { Projeto } from '../modelos/projeto';
 import { Menu } from '../modelos/menu';
 import { ApoiadoresRepository } from '../repositorios/apoiadores.repository';
 import { ConfiguracoesRepository } from '../repositorios/configuracoes.repository';
@@ -10,6 +11,7 @@ import { DepoimentosRepository } from '../repositorios/depoimentos.repository';
 import { EventosRepository } from '../repositorios/eventos.repository';
 import { HomeRepository } from '../repositorios/home.repository';
 import { MenuRepository } from '../repositorios/menu.repository';
+import { ProjetosRepository } from '../repositorios/projetos.repository';
 
 // Adaptadores de mock: leem os JSON de `dados/`. Cada JSON vira um pedaço carregado sob demanda.
 
@@ -50,5 +52,16 @@ export class MockApoiadoresRepository extends ApoiadoresRepository {
 export class MockDepoimentosRepository extends DepoimentosRepository {
   override async listar(): Promise<Depoimento[]> {
     return (await import('./dados/depoimentos.json')).default as Depoimento[];
+  }
+}
+
+export class MockProjetosRepository extends ProjetosRepository {
+  override async listar(): Promise<Projeto[]> {
+    const projetos = (await import('./dados/projetos.json')).default as Projeto[];
+    return [...projetos].sort((a, b) => a.ordem - b.ordem);
+  }
+
+  override async buscarPorSlug(slug: string): Promise<Projeto | undefined> {
+    return (await this.listar()).find((projeto) => projeto.slug === slug);
   }
 }

@@ -1,0 +1,46 @@
+@let t = configuracoes().textos.projeto;
+@let p = projeto();
+
+<main class="projeto">
+  <a class="projeto__voltar" routerLink="/projetos">← {{ t.voltar }}</a>
+
+  <img
+    class="projeto__capa"
+    [ngSrc]="p.capa.grande"
+    [width]="p.capa.largura"
+    [height]="p.capa.altura"
+    priority
+    [alt]="p.capa.alt"
+  />
+
+  <article class="projeto__info">
+    <p class="projeto__meta">
+      {{ p.categoria }}
+      @if (p.ano) {
+        · <time [attr.datetime]="p.ano">{{ p.ano }}</time>
+      }
+    </p>
+    <h1>{{ p.titulo }}</h1>
+
+    @for (paragrafo of p.texto; track $index) {
+      <p class="projeto__texto">{{ paragrafo }}</p>
+    }
+
+    @if (p.creditos.length) {
+      <div class="projeto__creditos" role="group" [attr.aria-label]="t.creditos">
+        <h2 class="projeto__subtitulo">{{ t.creditos }}</h2>
+        <dl>
+          @for (credito of p.creditos; track $index) {
+            <div>
+              <dt>{{ credito.funcao }}</dt>
+              <dd>{{ credito.nome }}</dd>
+            </div>
+          }
+        </dl>
+      </div>
+    }
+  </article>
+
+  <app-galeria-fotos [titulo]="t.fotos" [imagens]="p.fotos" />
+  <app-galeria-fotos [titulo]="t.bastidores" [imagens]="p.bastidores" />
+</main>

@@ -5,6 +5,7 @@ import { DepoimentosRepository } from './repositorios/depoimentos.repository';
 import { EventosRepository } from './repositorios/eventos.repository';
 import { HomeRepository } from './repositorios/home.repository';
 import { MenuRepository } from './repositorios/menu.repository';
+import { ProjetosRepository } from './repositorios/projetos.repository';
 import {
   MockApoiadoresRepository,
   MockConfiguracoesRepository,
@@ -12,6 +13,7 @@ import {
   MockEventosRepository,
   MockHomeRepository,
   MockMenuRepository,
+  MockProjetosRepository,
 } from './mock/mock-repositorios';
 
 /**
@@ -26,5 +28,6 @@ export function provideConteudo(): Provider[] {
     { provide: EventosRepository, useFactory: () => new MockEventosRepository() },
     { provide: ApoiadoresRepository, useFactory: () => new MockApoiadoresRepository() },
     { provide: DepoimentosRepository, useFactory: () => new MockDepoimentosRepository() },
+    { provide: ProjetosRepository, useFactory: () => new MockProjetosRepository() },
   ];
 }

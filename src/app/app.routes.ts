@@ -7,7 +7,9 @@ import {
   resolverEventos,
   resolverHome,
   resolverMenu,
+  resolverProjeto,
   tituloDoEvento,
+  tituloDoProjeto,
 } from './conteudo/resolvers';
 import { Layout } from './shared/ui/layout/layout';
 
@@ -54,6 +56,13 @@ export const routes: Routes = [
         path: 'sobre',
         title: 'FAYA LAB · Sobre',
         loadComponent: () => import('./features/sobre/sobre').then((m) => m.Sobre),
+      },
+      {
+        path: 'projetos/:slug',
+        title: tituloDoProjeto,
+        resolve: { projeto: resolverProjeto },
+        loadComponent: () =>
+          import('./features/projetos/pagina-projeto').then((m) => m.PaginaProjeto),
       },
       {
         path: 'projetos',

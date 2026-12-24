@@ -53,6 +53,12 @@
       "fotosEmBreve": "Fotos em breve",
       "voltar": "Voltar para os eventos"
     },
+    "projeto": {
+      "voltar": "Voltar para os projetos",
+      "creditos": "Créditos",
+      "fotos": "Fotos",
+      "bastidores": "Bastidores"
+    },
     "sobre": {
       "titulo": "Sobre a FAYA LAB",
       "texto": "Em breve você conhece melhor a FAYA LAB por aqui.",

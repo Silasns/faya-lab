@@ -1,0 +1,17 @@
+@if (imagens().length) {
+  <div class="galeria">
+    <h2 appTituloPalavras>{{ titulo() }}</h2>
+    <ul class="galeria__grade">
+      @for (imagem of imagens(); track $index) {
+        <li [class]="classeDaFoto($index)">
+          <img
+            [ngSrc]="imagem.src"
+            [width]="imagem.largura"
+            [height]="imagem.altura"
+            [alt]="imagem.alt"
+          />
+        </li>
+      }
+    </ul>
+  </div>
+}

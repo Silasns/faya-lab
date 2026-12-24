@@ -4,7 +4,7 @@ export interface ConteudoHome {
   selo: string;
   hero: Hero;
   ultimosEventos: UltimosEventos;
-  projetos: Secao<Projeto>;
+  projetos: Secao<ProjetoDaHome>;
   servicos: Secao<Servico>;
   depoimentos: Depoimentos;
   faixaFinal: FaixaFinal;
@@ -32,7 +32,8 @@ export interface Secao<T> {
   itens: T[];
 }
 
-export interface Projeto {
+/** Projeto de exemplo da home antiga; sai quando a home passar a usar os projetos de verdade (4.1). */
+export interface ProjetoDaHome {
   titulo: string;
   tipo: string;
   capa: string;

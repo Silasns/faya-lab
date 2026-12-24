@@ -75,6 +75,15 @@ export interface TextosEvento {
   voltar: string;
 }
 
+/** Textos da página de um projeto. */
+export interface TextosProjeto {
+  voltar: string;
+  creditos: string;
+  /** Títulos das duas galerias. */
+  fotos: string;
+  bastidores: string;
+}
+
 /** Textos de uma página que ainda é só uma casca. */
 export interface TextosPaginaSimples {
   titulo: string;
@@ -95,6 +104,7 @@ export interface TextosGerais {
   apoiadores: { titulo: string };
   eventos: TextosEventos;
   evento: TextosEvento;
+  projeto: TextosProjeto;
   sobre: TextosPaginaSimples;
   projetos: TextosPaginaSimples;
   naoEncontrada: { titulo: string; texto: string; irParaHome: string; verEventos: string };
